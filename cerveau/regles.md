@@ -29,6 +29,8 @@ Les règles que toute évolution doit respecter. Si une demande les contredit, l
 - Mouvement façon Apple (v4.1) : ressorts courts, entrées de cartes échelonnées, anneaux et barres qui se remplissent, chiffres qui défilent, pastille d'onglet qui glisse, feuilles qui montent. Toujours moins d'une seconde, jamais d'écran de démarrage ni de confettis, et tout s'arrête si l'iPhone demande de réduire les animations.
 - Icônes au trait, pas d'emojis. Pas de bulles flottantes. Pas de jeu.
 - **Textes courts.**
+- **Aujourd'hui v5 (29/11)** : Miroir (verdict en mots + bandes « ta normale sur 4 semaines »), Fil (ligne du temps du jour), ordre des blocs selon le moment. Voir [la décision](decisions/2026-11-29-miroir-fil-moments.md).
+- **Confort (29/11)** : taille du texte, contraste renforcé, animations réduites, lumière douce le soir, bouton « Écouter ».
 - Comportement d'app native : pas de zoom, pas de rebond, pas de barre de défilement, portrait uniquement.
 
 ## Contenu

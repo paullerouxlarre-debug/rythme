@@ -28,20 +28,13 @@ V.today=function(){
   const r3=ctx.work?{p:wmn/wtg,c1:'#FFFFFF',k:'Boulot',v:fmtH(wmn)+' / '+fmtH(wtg)}:{p:pl.length?pld/pl.length:1,c1:'#FFFFFF',k:'Planning',v:pld+' / '+pl.length};
   const RG=[{p:g?min/g:0,c1:'#FFC078',k:'Bouger',v:min+' / '+g+' min'},{p:S.goals.weekSessions?wsess.length/S.goals.weekSessions:0,c1:'#8CE99A',k:'Séances',v:wsess.length+' / '+S.goals.weekSessions+' cette sem.'},r3];
   RG.forEach(r=>r.c2=r.c1);
-  ui.say=sayable(['Aujourd\'hui, '+dtxt,...RG.map(r=>r.k+' : '+r.v),ev0.length?'Au planning : '+ev0.map(e=>(e.time?e.time.replace(':',' heures ')+', ':'')+e.title).join(', '):'Rien de prévu au planning',ev1.length?'Demain : '+ev1.map(e=>e.title).join(', '):'',streak()?'Série de '+streak()+' jours':''].filter(Boolean).join('. ')+'.');
-  return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}</p>
-  ${dueBanner()}
-  <div class="hero2 tday"><div class="tday-top"><div class="tsum">${RG.map(r=>`<div><small><i style="background:${r.c1}"></i>${r.k}</small><b>${esc(r.v)}</b></div>`).join('')}</div>${actRings(RG,112)}</div>
-    <div class="chips" style="margin-top:14px"><button class="chip say ${ui.saying?'on':''}" data-act="say" aria-pressed="${!!ui.saying}" aria-label="Écouter le résumé de ma journée"><span class="wv" aria-hidden="true"><i></i><i></i><i></i></span><span>${ui.saying?'Stop':'Écouter'}</span></button><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div></div>
-
-  ${workCard()}
-
-  <div class="section-head"><h2 class="section-title">Planning</h2><a class="section-sub" href="#" data-act="gopl" data-id="${td}">Voir le mois</a></div>
-  <div class="row-list">${ev0.map(e=>evRow(e,td)).join('')||'<div class="empty">Rien de prévu aujourd\'hui.</div>'}</div>
+  ui.say=sayable(['Aujourd\'hui, '+dtxt,mirrorVerdict(mirrorRows()).join('. '),...RG.map(r=>r.k+' : '+r.v),ev0.length?'Au planning : '+ev0.map(e=>(e.time?e.time.replace(':',' heures ')+', ':'')+e.title).join(', '):'Rien de prévu au planning',ev1.length?'Demain : '+ev1.map(e=>e.title).join(', '):'',streak()?'Série de '+streak()+' jours':''].filter(Boolean).join('. ')+'.');
+  const mo=momentOf(),B={fil:`  <div class="section-head"><h2 class="section-title">Ton fil</h2><a class="section-sub" href="#" data-act="gopl" data-id="${td}">Voir le mois</a></div>
+  ${filCard()}${ev0.filter(e=>e.kind==='Sport'&&!e.end).length?`<div class="row-list" style="margin-top:12px">${ev0.filter(e=>e.kind==='Sport'&&!e.end).map(e=>evRow(e,td)).join('')}</div>`:''}
   ${ev1.length?`<div class="sublabel">Demain</div><div class="row-list">${ev1.map(e=>evRow(e,tm)).join('')}</div>`:''}
   <div style="margin-top:12px">${weekDots()}</div>
 
-  <div class="section-head"><h2 class="section-title">Sport</h2><span class="section-sub">${min} sur ${g} min</span></div>
+`,work:workCard(),sport:`  <div class="section-head"><h2 class="section-title">Sport</h2><span class="section-sub">${min} sur ${g} min</span></div>
   <div class="card"><div style="display:flex;align-items:center;gap:16px">
     <div class="rw" style="width:96px;height:96px;flex:none">${ring(g?min/g:0,'var(--c-sport)',96,10)}<div class="rc" style="flex-direction:column;font-size:22px;font-weight:700">${min}<small class="muted" style="font-size:12px;font-weight:600">min</small></div></div>
     <div style="flex:1;min-width:0"><div style="font-weight:650;font-size:16px">${min>=g?'Objectif atteint':min>0?'Encore '+(g-min)+' min':'Pas encore de séance'}</div>
@@ -49,7 +42,11 @@ V.today=function(){
     <button class="btn btn-primary" style="width:100%" data-act="gosport">Ajouter une séance</button></div></div>
     <div style="margin-top:12px">${barChart(bars,{h:90,goal:g,goalLabel:g+' min'})}</div></div>
 
-  ${stepsCard()}
+`,steps:stepsCard()};
+  return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}<span class="moment">${MOMENT_LABEL[mo]}</span></p>
+  ${dueBanner()}
+  ${mirrorCard(RG,`<div class="chips" style="margin-top:14px"><button class="chip say ${ui.saying?'on':''}" data-act="say" aria-pressed="${!!ui.saying}" aria-label="Écouter le résumé de ma journée"><span class="wv" aria-hidden="true"><i></i><i></i><i></i></span><span>${ui.saying?'Stop':'Écouter'}</span></button><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div>`)}
+  ${MOMENT_ORDER[mo].map(k=>B[k]).join('')}
 `;
 };
 

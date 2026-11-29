@@ -648,6 +648,51 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 .chip.say .wv i{ width:2.5px; height:4px; border-radius:2px; background:currentColor; }
 .chip.say.on .wv i{ animation:wv .8s ease-in-out infinite; } .chip.say.on .wv i:nth-child(2){ animation-delay:.15s; } .chip.say.on .wv i:nth-child(3){ animation-delay:.3s; }
 @keyframes wv{ 50%{ height:12px; } }
+
+/* =====================================================================
+   v5 : Aujourd'hui réinventé. Miroir (ta normale), Fil (ligne du temps), Moments.
+   ===================================================================== */
+.pdate .moment{ display:inline-block; margin-left:8px; padding:2px 9px; border-radius:999px; font-size:12.5px; font-weight:650; color:var(--accent-ink); background:var(--accent-soft); vertical-align:1px; text-transform:none; }
+.mirror .mv{ flex:1; min-width:0; }
+.mirror .mv small{ display:block; font-size:12.5px; font-weight:650; letter-spacing:.04em; text-transform:uppercase; color:rgba(255,255,255,.72); }
+.mirror .mv b{ display:block; font-family:var(--font-display); font-size:27px; line-height:1.1; letter-spacing:-.02em; margin:4px 0 4px; }
+.mirror .mv span{ display:block; font-size:14.5px; line-height:1.35; color:rgba(255,255,255,.86); }
+.mrows{ display:grid; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,.2); }
+.mrh{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.mrh span{ font-size:13.5px; font-weight:600; color:rgba(255,255,255,.8); } .mrh b{ font-size:17px; font-weight:700; }
+.mrow small{ display:block; margin-top:5px; font-size:13px; font-weight:600; color:rgba(255,255,255,.86); }
+.mrow small.t-up{ color:#B9F6CA; } .mrow small.t-low{ color:#FFD6A5; }
+.mband{ position:relative; height:8px; margin-top:7px; border-radius:999px; background:rgba(255,255,255,.16); }
+.mband .nz{ position:absolute; top:0; bottom:0; border-radius:999px; background:rgba(255,255,255,.38); }
+.mband .md{ position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; border-radius:2px; background:rgba(255,255,255,.75); }
+.mband b{ position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:#fff; box-shadow:0 0 0 3px color-mix(in srgb,var(--deep) 70%,transparent),0 2px 8px rgba(0,0,0,.25); transition:left .8s var(--ease); }
+.mband b.t-up{ background:#B9F6CA; } .mband b.t-low,.mband b.t-soon{ background:#FFE3C2; }
+.mband.none{ background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 6px,transparent 6px 10px); }
+.mirror .chips{ flex-wrap:nowrap; overflow-x:auto; margin:14px -18px 0; padding:0 18px; scroll-padding:0 18px; } .mirror .chips>*{ flex:none; }
+.mleg{ display:flex; align-items:center; gap:7px; margin:12px 0 0; font-size:12.5px; color:rgba(255,255,255,.72); }
+.mleg i{ width:18px; height:7px; border-radius:999px; background:rgba(255,255,255,.38); }
+:root[data-fsl] .mirror .mv b{ font-size:23px; }
+/* le Fil */
+.fil{ padding:16px 14px 16px 10px; }
+.fwrap{ position:relative; margin-left:48px; }
+.ftk{ position:absolute; left:-48px; width:40px; text-align:right; transform:translateY(-50%); font-size:11.5px; font-weight:600; color:var(--faint); }
+.ftk::after{ content:""; position:absolute; left:48px; top:50%; width:calc(100vw); max-width:480px; height:1px; background:var(--sep); }
+.fil{ overflow:hidden; }
+.fcol{ position:absolute; inset:0; }
+.fpast{ position:absolute; left:0; right:0; top:0; background:linear-gradient(to bottom,color-mix(in srgb,var(--surface-3) 0%,transparent),color-mix(in srgb,var(--surface-3) 55%,transparent)); border-radius:10px; pointer-events:none; }
+.fblk{ position:absolute; left:0; right:0; z-index:2; display:flex; flex-direction:column; justify-content:center; gap:1px; text-align:left; border:none; border-left:4px solid var(--c); border-radius:12px; padding:4px 10px; background:color-mix(in srgb,var(--c) 18%,var(--panel)); color:var(--text); font:inherit; overflow:hidden; }
+.fblk b{ font-size:14px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .fblk small{ font-size:12px; color:var(--muted); white-space:nowrap; }
+.fblk.thin{ flex-direction:row; align-items:center; gap:8px; }
+.fblk.past{ opacity:.62; }
+.fblk.live{ box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--c) 70%,transparent); background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,var(--panel)),color-mix(in srgb,var(--c) 12%,var(--panel)),color-mix(in srgb,var(--c) 26%,var(--panel))); background-size:200% 100%; animation:flive 2.4s linear infinite; }
+@keyframes flive{ to{ background-position:-200% 0; } }
+.fnow{ position:absolute; left:-6px; right:0; z-index:3; height:0; pointer-events:none; }
+.fnow::before{ content:""; position:absolute; left:6px; right:0; top:-1px; height:2px; background:var(--negative); border-radius:2px; }
+.fnow i{ position:absolute; left:0; top:-6px; width:12px; height:12px; border-radius:50%; background:var(--negative); box-shadow:0 0 0 4px color-mix(in srgb,var(--negative) 22%,transparent); animation:fpulse 2s ease-in-out infinite; }
+.fnow span{ position:absolute; right:0; top:-22px; font-size:11.5px; font-weight:700; color:var(--negative); background:var(--panel); padding:1px 7px; border-radius:999px; }
+@keyframes fpulse{ 50%{ box-shadow:0 0 0 8px color-mix(in srgb,var(--negative) 0%,transparent); } }
+.fil .chip.static .dot{ width:8px; height:8px; }
+@media (prefers-reduced-motion:reduce){ .fblk.live,.fnow i{ animation:none; } }
 </style>
 </head>
 <body>

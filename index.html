@@ -658,6 +658,51 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 .chip.say .wv i{ width:2.5px; height:4px; border-radius:2px; background:currentColor; }
 .chip.say.on .wv i{ animation:wv .8s ease-in-out infinite; } .chip.say.on .wv i:nth-child(2){ animation-delay:.15s; } .chip.say.on .wv i:nth-child(3){ animation-delay:.3s; }
 @keyframes wv{ 50%{ height:12px; } }
+
+/* =====================================================================
+   v5 : Aujourd'hui réinventé. Miroir (ta normale), Fil (ligne du temps), Moments.
+   ===================================================================== */
+.pdate .moment{ display:inline-block; margin-left:8px; padding:2px 9px; border-radius:999px; font-size:12.5px; font-weight:650; color:var(--accent-ink); background:var(--accent-soft); vertical-align:1px; text-transform:none; }
+.mirror .mv{ flex:1; min-width:0; }
+.mirror .mv small{ display:block; font-size:12.5px; font-weight:650; letter-spacing:.04em; text-transform:uppercase; color:rgba(255,255,255,.72); }
+.mirror .mv b{ display:block; font-family:var(--font-display); font-size:27px; line-height:1.1; letter-spacing:-.02em; margin:4px 0 4px; }
+.mirror .mv span{ display:block; font-size:14.5px; line-height:1.35; color:rgba(255,255,255,.86); }
+.mrows{ display:grid; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid rgba(255,255,255,.2); }
+.mrh{ display:flex; justify-content:space-between; align-items:baseline; gap:10px; }
+.mrh span{ font-size:13.5px; font-weight:600; color:rgba(255,255,255,.8); } .mrh b{ font-size:17px; font-weight:700; }
+.mrow small{ display:block; margin-top:5px; font-size:13px; font-weight:600; color:rgba(255,255,255,.86); }
+.mrow small.t-up{ color:#B9F6CA; } .mrow small.t-low{ color:#FFD6A5; }
+.mband{ position:relative; height:8px; margin-top:7px; border-radius:999px; background:rgba(255,255,255,.16); }
+.mband .nz{ position:absolute; top:0; bottom:0; border-radius:999px; background:rgba(255,255,255,.38); }
+.mband .md{ position:absolute; top:-3px; bottom:-3px; width:2px; margin-left:-1px; border-radius:2px; background:rgba(255,255,255,.75); }
+.mband b{ position:absolute; top:50%; width:16px; height:16px; margin:-8px 0 0 -8px; border-radius:50%; background:#fff; box-shadow:0 0 0 3px color-mix(in srgb,var(--deep) 70%,transparent),0 2px 8px rgba(0,0,0,.25); transition:left .8s var(--ease); }
+.mband b.t-up{ background:#B9F6CA; } .mband b.t-low,.mband b.t-soon{ background:#FFE3C2; }
+.mband.none{ background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 6px,transparent 6px 10px); }
+.mirror .chips{ flex-wrap:nowrap; overflow-x:auto; margin:14px -18px 0; padding:0 18px; scroll-padding:0 18px; } .mirror .chips>*{ flex:none; }
+.mleg{ display:flex; align-items:center; gap:7px; margin:12px 0 0; font-size:12.5px; color:rgba(255,255,255,.72); }
+.mleg i{ width:18px; height:7px; border-radius:999px; background:rgba(255,255,255,.38); }
+:root[data-fsl] .mirror .mv b{ font-size:23px; }
+/* le Fil */
+.fil{ padding:16px 14px 16px 10px; }
+.fwrap{ position:relative; margin-left:48px; }
+.ftk{ position:absolute; left:-48px; width:40px; text-align:right; transform:translateY(-50%); font-size:11.5px; font-weight:600; color:var(--faint); }
+.ftk::after{ content:""; position:absolute; left:48px; top:50%; width:calc(100vw); max-width:480px; height:1px; background:var(--sep); }
+.fil{ overflow:hidden; }
+.fcol{ position:absolute; inset:0; }
+.fpast{ position:absolute; left:0; right:0; top:0; background:linear-gradient(to bottom,color-mix(in srgb,var(--surface-3) 0%,transparent),color-mix(in srgb,var(--surface-3) 55%,transparent)); border-radius:10px; pointer-events:none; }
+.fblk{ position:absolute; left:0; right:0; z-index:2; display:flex; flex-direction:column; justify-content:center; gap:1px; text-align:left; border:none; border-left:4px solid var(--c); border-radius:12px; padding:4px 10px; background:color-mix(in srgb,var(--c) 18%,var(--panel)); color:var(--text); font:inherit; overflow:hidden; }
+.fblk b{ font-size:14px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .fblk small{ font-size:12px; color:var(--muted); white-space:nowrap; }
+.fblk.thin{ flex-direction:row; align-items:center; gap:8px; }
+.fblk.past{ opacity:.62; }
+.fblk.live{ box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--c) 70%,transparent); background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,var(--panel)),color-mix(in srgb,var(--c) 12%,var(--panel)),color-mix(in srgb,var(--c) 26%,var(--panel))); background-size:200% 100%; animation:flive 2.4s linear infinite; }
+@keyframes flive{ to{ background-position:-200% 0; } }
+.fnow{ position:absolute; left:-6px; right:0; z-index:3; height:0; pointer-events:none; }
+.fnow::before{ content:""; position:absolute; left:6px; right:0; top:-1px; height:2px; background:var(--negative); border-radius:2px; }
+.fnow i{ position:absolute; left:0; top:-6px; width:12px; height:12px; border-radius:50%; background:var(--negative); box-shadow:0 0 0 4px color-mix(in srgb,var(--negative) 22%,transparent); animation:fpulse 2s ease-in-out infinite; }
+.fnow span{ position:absolute; right:0; top:-22px; font-size:11.5px; font-weight:700; color:var(--negative); background:var(--panel); padding:1px 7px; border-radius:999px; }
+@keyframes fpulse{ 50%{ box-shadow:0 0 0 8px color-mix(in srgb,var(--negative) 0%,transparent); } }
+.fil .chip.static .dot{ width:8px; height:8px; }
+@media (prefers-reduced-motion:reduce){ .fblk.live,.fnow i{ animation:none; } }
 </style>
 </head>
 <body>
@@ -721,7 +766,7 @@ const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['P
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */
 const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1]];
 const KEY='rythme_v4';
-const BUILD='29/11 22:10';
+const BUILD='29/11 22:20';
 
 const blankGame=()=>({pts:0,life:0,taps:0,skin:0,skins:[0],claimed:{},myg:[],mig:0,chest:{last:'',streak:0,best:0},own:[],eq:{head:'',face:'',bg:''},badges:{},circle:0,wb:'',sprint:{day:'',plays:0,best:0},goal:{wT:'',wS:'',dT:'',dFrom:''}});
 const blank=()=>({lines:[],ret:{ETF:6.5,Actions:8,Crypto:12},spread:{ETF:2.5,Actions:3.5,Crypto:8},dca:0,scen:null,
@@ -1279,20 +1324,13 @@ V.today=function(){
   const r3=ctx.work?{p:wmn/wtg,c1:'#FFFFFF',k:'Boulot',v:fmtH(wmn)+' / '+fmtH(wtg)}:{p:pl.length?pld/pl.length:1,c1:'#FFFFFF',k:'Planning',v:pld+' / '+pl.length};
   const RG=[{p:g?min/g:0,c1:'#FFC078',k:'Bouger',v:min+' / '+g+' min'},{p:S.goals.weekSessions?wsess.length/S.goals.weekSessions:0,c1:'#8CE99A',k:'Séances',v:wsess.length+' / '+S.goals.weekSessions+' cette sem.'},r3];
   RG.forEach(r=>r.c2=r.c1);
-  ui.say=sayable(['Aujourd\'hui, '+dtxt,...RG.map(r=>r.k+' : '+r.v),ev0.length?'Au planning : '+ev0.map(e=>(e.time?e.time.replace(':',' heures ')+', ':'')+e.title).join(', '):'Rien de prévu au planning',ev1.length?'Demain : '+ev1.map(e=>e.title).join(', '):'',streak()?'Série de '+streak()+' jours':''].filter(Boolean).join('. ')+'.');
-  return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}</p>
-  ${dueBanner()}
-  <div class="hero2 tday"><div class="tday-top"><div class="tsum">${RG.map(r=>`<div><small><i style="background:${r.c1}"></i>${r.k}</small><b>${esc(r.v)}</b></div>`).join('')}</div>${actRings(RG,112)}</div>
-    <div class="chips" style="margin-top:14px"><button class="chip say ${ui.saying?'on':''}" data-act="say" aria-pressed="${!!ui.saying}" aria-label="Écouter le résumé de ma journée"><span class="wv" aria-hidden="true"><i></i><i></i><i></i></span><span>${ui.saying?'Stop':'Écouter'}</span></button><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div></div>
-
-  ${workCard()}
-
-  <div class="section-head"><h2 class="section-title">Planning</h2><a class="section-sub" href="#" data-act="gopl" data-id="${td}">Voir le mois</a></div>
-  <div class="row-list">${ev0.map(e=>evRow(e,td)).join('')||'<div class="empty">Rien de prévu aujourd\'hui.</div>'}</div>
+  ui.say=sayable(['Aujourd\'hui, '+dtxt,mirrorVerdict(mirrorRows()).join('. '),...RG.map(r=>r.k+' : '+r.v),ev0.length?'Au planning : '+ev0.map(e=>(e.time?e.time.replace(':',' heures ')+', ':'')+e.title).join(', '):'Rien de prévu au planning',ev1.length?'Demain : '+ev1.map(e=>e.title).join(', '):'',streak()?'Série de '+streak()+' jours':''].filter(Boolean).join('. ')+'.');
+  const mo=momentOf(),B={fil:`  <div class="section-head"><h2 class="section-title">Ton fil</h2><a class="section-sub" href="#" data-act="gopl" data-id="${td}">Voir le mois</a></div>
+  ${filCard()}${ev0.filter(e=>e.kind==='Sport'&&!e.end).length?`<div class="row-list" style="margin-top:12px">${ev0.filter(e=>e.kind==='Sport'&&!e.end).map(e=>evRow(e,td)).join('')}</div>`:''}
   ${ev1.length?`<div class="sublabel">Demain</div><div class="row-list">${ev1.map(e=>evRow(e,tm)).join('')}</div>`:''}
   <div style="margin-top:12px">${weekDots()}</div>
 
-  <div class="section-head"><h2 class="section-title">Sport</h2><span class="section-sub">${min} sur ${g} min</span></div>
+`,work:workCard(),sport:`  <div class="section-head"><h2 class="section-title">Sport</h2><span class="section-sub">${min} sur ${g} min</span></div>
   <div class="card"><div style="display:flex;align-items:center;gap:16px">
     <div class="rw" style="width:96px;height:96px;flex:none">${ring(g?min/g:0,'var(--c-sport)',96,10)}<div class="rc" style="flex-direction:column;font-size:22px;font-weight:700">${min}<small class="muted" style="font-size:12px;font-weight:600">min</small></div></div>
     <div style="flex:1;min-width:0"><div style="font-weight:650;font-size:16px">${min>=g?'Objectif atteint':min>0?'Encore '+(g-min)+' min':'Pas encore de séance'}</div>
@@ -1300,7 +1338,11 @@ V.today=function(){
     <button class="btn btn-primary" style="width:100%" data-act="gosport">Ajouter une séance</button></div></div>
     <div style="margin-top:12px">${barChart(bars,{h:90,goal:g,goalLabel:g+' min'})}</div></div>
 
-  ${stepsCard()}
+`,steps:stepsCard()};
+  return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}<span class="moment">${MOMENT_LABEL[mo]}</span></p>
+  ${dueBanner()}
+  ${mirrorCard(RG,`<div class="chips" style="margin-top:14px"><button class="chip say ${ui.saying?'on':''}" data-act="say" aria-pressed="${!!ui.saying}" aria-label="Écouter le résumé de ma journée"><span class="wv" aria-hidden="true"><i></i><i></i><i></i></span><span>${ui.saying?'Stop':'Écouter'}</span></button><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div>`)}
+  ${MOMENT_ORDER[mo].map(k=>B[k]).join('')}
 `;
 };
 
@@ -1605,6 +1647,97 @@ function duePopup(){
     <button class="btn btn-primary" style="width:100%" data-act="punchpop">Pointer maintenant · ${hhmm()}</button>
     <button class="btn" style="width:100%;margin-top:8px" data-act="cfno">Plus tard</button></div>`);
 }
+
+/* ================= Aujourd'hui v5 : Miroir, Fil, Moments =================
+   Miroir : chaque chiffre est situé dans TA normale (28 derniers jours), avec un mot.
+   Fil : la journée sur une ligne du temps, boulot pointé + événements + maintenant.
+   Moments : l'ordre des blocs suit l'heure (matin, journée, soir). */
+
+/* quartiles d'une série (valeurs vides exclues : une case vide n'est pas un 0) */
+function qrt(a){a=a.filter(v=>v!=null&&isFinite(v)).sort((x,y)=>x-y);if(a.length<5||!(a[a.length-1]>0))return null;const q=p=>{const i=(a.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);};return {lo:q(.25),mid:q(.5),hi:q(.75),max:a[a.length-1],n:a.length};}
+const pastDays=(n,from)=>{const r=[];for(let i=1;i<=n;i++)r.push(addD(from||todayK(),-i));return r;};
+
+/* les lignes du miroir pour aujourd'hui */
+function mirrorRows(){
+  const td=todayK(),h=new Date().getHours(),rows=[],past=pastDays(28);
+  const early=h<18; /* avant 18 h, « en dessous » n'est pas un verdict */
+  const word=(v,q,unit)=>{
+    if(!q)return {w:'Pas encore de repère',t:'new'};
+    if(v>q.hi)return {w:'Au-dessus de ta normale',t:'up'};
+    if(v>=q.lo)return {w:'Dans ta normale',t:'ok'};
+    return early?{w:'Encore '+Math.max(Math.round(q.lo-v),1)+' '+unit+' pour ta normale',t:'soon'}:{w:'Sous ta normale',t:'low'};
+  };
+  /* bouger : minutes de sport + part des pas */
+  const mv=moveMin(td),qm=qrt(past.map(k=>moveMin(k)));
+  rows.push(Object.assign({k:'Bouger',v:mv+' min',x:mv,q:qm},word(mv,qm,'min')));
+  /* pas : seulement les jours renseignés */
+  const st=daySteps(td);
+  if(st!=null||Object.keys(S.steps||{}).length){const qs=qrt(past.map(k=>daySteps(k)));const v=st||0;
+    rows.push(Object.assign({k:'Pas',v:v.toLocaleString('fr-FR'),x:v,q:qs},word(v,qs,'pas').w.startsWith('Encore')?{w:'Encore '+Math.max(Math.round(qs.lo-v),1).toLocaleString('fr-FR')+' pas pour ta normale',t:'soon'}:word(v,qs,'pas')));}
+  /* boulot : jours pointés seulement */
+  const rec=S.work.days[td];
+  if(dayCtx(td).work||(rec&&rec.in)){const v=workDay(td),qw=qrt(past.filter(k=>S.work.days[k]&&S.work.days[k].in).map(k=>workMin(S.work.days[k],false)));
+    const r=word(v,qw,'min');if(r.t==='soon')r.w='Encore '+fmtH(qw.lo-v)+' pour ta normale';
+    rows.push(Object.assign({k:'Boulot',v:fmtH(v),x:v,q:qw},r));}
+  return rows.slice(0,3);
+}
+
+/* verdict du jour, en mots */
+function mirrorVerdict(rows){
+  const h=new Date().getHours(),t=rows.map(r=>r.t).filter(x=>x!=='new');
+  if(!t.length)return ['Ton miroir se règle','Quelques jours de données et Rythme te situera dans ta normale.'];
+  const up=t.filter(x=>x==='up').length,ok=t.filter(x=>x==='ok').length,low=t.filter(x=>x==='low').length;
+  if(up&&!low)return ['Grosse journée','Tu dépasses ta normale sur '+(up>1?up+' plans':'un plan')+'.'];
+  if(up+ok===t.length)return ['Dans ton rythme','Tout est dans ta normale.'];
+  if(h<11)return ['La journée démarre','Ta normale est à portée.'];
+  if(h<18)return ['En route','Il reste de la marge d\'ici ce soir.'];
+  if(low===t.length)return ['Journée calme','En dessous de ta normale, ça arrive.'];
+  return ['Journée en demi-teinte','Une partie dans ta normale, une partie en dessous.'];
+}
+
+/* bande façon Bevel : zone normale ombrée, repère médian, point du jour */
+function mirrorBand(r){
+  if(!r.q)return '<div class="mband none"><i></i></div>';
+  const top=Math.max(r.q.max,r.x,r.q.hi*1.25,1),p=v=>Math.min(Math.max(v/top*100,0),100);
+  return `<div class="mband" aria-hidden="true"><span class="nz" style="left:${p(r.q.lo)}%;width:${Math.max(p(r.q.hi)-p(r.q.lo),2)}%"></span><span class="md" style="left:${p(r.q.mid)}%"></span><b class="t-${r.t}" style="left:${p(r.x)}%"></b></div>`;
+}
+
+function mirrorCard(RG,chips){
+  const rows=mirrorRows(),[h1,sub]=mirrorVerdict(rows);
+  return `<div class="hero2 tday mirror">
+    <div class="tday-top"><div class="mv"><small>Miroir du jour</small><b>${h1}</b><span>${sub}</span></div>${actRings(RG,96)}</div>
+    <div class="mrows">${rows.map(r=>`<div class="mrow"><div class="mrh"><span>${r.k}</span><b>${esc(r.v)}</b></div>${mirrorBand(r)}<small class="t-${r.t}">${r.w}</small></div>`).join('')}</div>
+    ${rows.some(r=>r.q)?'<p class="mleg"><i></i>ta normale sur 4 semaines</p>':''}
+    ${chips}</div>`;
+}
+
+/* ---- le Fil : ligne du temps verticale ---- */
+function filCard(){
+  const td=todayK(),rec=S.work.days[td]||{},now=new Date(),nm=now.getHours()*60+now.getMinutes();
+  const items=[];
+  /* boulot pointé : matin puis après-midi */
+  if(rec.in){const a=tmin(rec.in),lo=rec.lo?tmin(rec.lo):null,li=rec.li?tmin(rec.li):null,out=rec.out?tmin(rec.out):null;
+    const e1=lo!=null?lo:(out!=null?out:nm);items.push({a,b:Math.max(e1,a+15),t:'Boulot',s:rec.in+' – '+(lo!=null?rec.lo:out!=null?rec.out:'en cours'),c:EK.Boulot,live:lo==null&&out==null});
+    if(li!=null){const e2=out!=null?out:nm;items.push({a:li,b:Math.max(e2,li+15),t:'Boulot',s:rec.li+' – '+(out!=null?rec.out:'en cours'),c:EK.Boulot,live:out==null});}}
+  evOn(td).filter(e=>e.time&&!e.end).forEach(e=>{const a=tmin(e.time),d=e.dur>0?e.dur:30;items.push({a,b:a+d,t:e.title,s:hm(e),c:EK[e.kind]||EK.Perso,done:e.done&&e.done[td]});});
+  const allDay=evOn(td).filter(e=>!e.time||e.end),ws=wOn(td);
+  const lo=Math.min(7*60,...items.map(i=>i.a))/60|0,hi=Math.ceil(Math.max(21*60,...items.map(i=>i.b))/60),PX=26,H=(hi-lo)*PX;
+  const y=m=>(m/60-lo)*PX;
+  /* chevauchements : deux colonnes au plus */
+  items.sort((p,q)=>p.a-q.a);let lastEnd=-1,col=0;items.forEach(i=>{if(i.a<lastEnd){col=1-col;i.col=col;}else{col=0;i.col=0;}lastEnd=Math.max(lastEnd,i.b);});
+  const ov=items.some(i=>i.col);
+  const ticks=[];for(let hh=lo;hh<=hi;hh+=2)ticks.push(`<span class="ftk" style="top:${y(hh*60)}px">${pad(hh)}:00</span>`);
+  const nowIn=nm>=lo*60&&nm<=hi*60;
+  const blocks=items.map(i=>{const top=y(i.a),hgt=Math.max(y(i.b)-top,22);return `<button class="fblk ${i.b<=nm?'past':''} ${i.live?'live':''} ${hgt<38?'thin':''}" data-act="gopl" data-id="${td}" style="top:${top}px;height:${hgt}px;--c:${i.c};${ov?`left:calc(${i.col?'50% + 3px':'0px'});right:${i.col?'0px':'calc(50% + 3px)'}`:''}"><b>${esc(i.t)}${i.done?' ✓':''}</b><small>${esc(i.s)}</small></button>`;}).join('');
+  const top=`${allDay.length||ws.length?`<div class="chips" style="margin-bottom:12px">${allDay.map(e=>`<span class="chip static"><i class="dot" style="background:${EK[e.kind]||EK.Perso}"></i>${esc(e.title)}</span>`).join('')}${ws.map(w=>`<span class="chip static"><i class="dot" style="background:${(SPORTS[w.type]||{}).col||'var(--c-sport)'}"></i>${esc(w.prog?progName(w.prog):(SPORTS[w.type]||{name:'Séance'}).name)} · ${w.min} min</span>`).join('')}</div>`:''}`;
+  return `<div class="card fil">${top}<div class="fwrap" style="height:${H}px">${ticks.join("")}<div class="fcol">${blocks}${nowIn?`<div class="fnow" style="top:${y(nm)}px"><i></i><span>${pad(now.getHours())}:${pad(now.getMinutes())}</span></div><div class="fpast" style="height:${y(nm)}px"></div>`:''}</div></div>
+    ${items.length?'':'<p class="note" style="margin:8px 0 0">Rien d\'horodaté aujourd\'hui. Pointe ou ajoute un événement avec une heure, il apparaîtra ici.</p>'}</div>`;
+}
+
+/* ---- Moments : quel bloc passe en premier ---- */
+function momentOf(){const h=new Date().getHours();return h<11?'matin':h<18?'journee':'soir';}
+const MOMENT_ORDER={matin:['fil','work','sport','steps'],journee:['work','fil','sport','steps'],soir:['sport','steps','fil','work']};
+const MOMENT_LABEL={matin:'Ce matin',journee:'En journée',soir:'Ce soir'};
 
 /* ================= Tendance ================= */
 

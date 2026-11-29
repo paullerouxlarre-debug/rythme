@@ -22,5 +22,6 @@ Une note par choix structurant : ce qui a été décidé, et pourquoi. Nom de fi
 - [Verre liquide et six ambiances](2026-11-03-verre-liquide.md) : 2026-11-03
 - [Logo « Aube »](2026-11-03-logo-aube.md) : 2026-11-03
 - [Planning façon Outlook](2026-11-05-planning-outlook.md) : 2026-11-05
+- [Aujourd'hui v5 : Miroir, Fil, Moments](2026-11-29-miroir-fil-moments.md) : 2026-11-29
 
 Up: [Accueil](../README.md)
