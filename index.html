@@ -842,7 +842,7 @@ const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['P
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */
 const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1]];
 const KEY='rythme_v4';
-const BUILD='29/11 23:11';
+const BUILD='29/11 23:16';
 
 const blankGame=()=>({pts:0,life:0,taps:0,skin:0,skins:[0],claimed:{},myg:[],mig:0,chest:{last:'',streak:0,best:0},own:[],eq:{head:'',face:'',bg:''},badges:{},circle:0,wb:'',sprint:{day:'',plays:0,best:0},goal:{wT:'',wS:'',dT:'',dFrom:''}});
 const blank=()=>({lines:[],ret:{ETF:6.5,Actions:8,Crypto:12},spread:{ETF:2.5,Actions:3.5,Crypto:8},dca:0,scen:null,
@@ -2029,6 +2029,7 @@ M.alloc=function(){
     <div class="field wide"><label>Rendement annuel supposé (%), facultatif</label><input id="l-r" type="number" inputmode="decimal" step="any" placeholder="par défaut selon le type"></div></div>
     <div class="form-actions"><button class="btn btn-primary" data-act="addline">Ajouter</button><button class="btn btn-ghost" data-act="toggle" data-id="fl">Annuler</button></div></div>`:''}
   <div class="row-list">${rows||'<div class="empty">Pas encore de placement. Ajoute un ETF, une action ou une crypto avec le montant investi.</div>'}</div>
+  ${ui.rv?revolutPanel():`<button class="toolrow" data-act="rvopen"><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1;min-width:0;text-align:left"><b>Importer un relevé Revolut</b><small>${S.rvAt?'Dernier import : relevé du '+esc(S.rvAt):'PDF « Relevé personnalisé », lu dans le téléphone'}</small></span><span class="chev">›</span></button>`}
   ${m.tot>0&&dca>0?`<div class="section-head"><h2 class="section-title">Où part mon DCA</h2><span class="section-sub">${fmt(dca)} / mois</span></div>
   <div class="card">${barChart(sorted.map(l=>({l:l.name.slice(0,7),v:dca*lw(l)/m.tot,c:CCOL[l.cls]})).slice(0,10),{h:140,fy:v=>fmtN(v)})}</div>`:''}
   <p class="note">Les parts du portefeuille sont calculées à partir des montants, et la valeur totale sert de capital de départ dans Évolution. Chaque placement peut avoir son propre rendement supposé. Sinon on utilise la valeur par défaut de son type, modifiable dans Évolution.</p>`;
@@ -2301,6 +2302,81 @@ function payStats(){
     ${d.rtt!=null?`<div class="stat box"><div class="k">RTT</div><div class="v">${fmtN(d.rtt,2)} j</div></div>`:''}
   </div>`;
 }
+
+/* ================= Relevé Revolut : import des placements =================
+   Lit le « Relevé personnalisé » PDF de Revolut, entièrement dans le téléphone :
+   achats d'actions et d'ETF (moins les unités vendues), Robo-Advisor regroupé,
+   cryptos à leur valeur au relevé. Rien n'est envoyé ailleurs. */
+async function pdfAllLines(blob){
+  const L=await loadPdfJs(),doc=await L.getDocument({data:await blob.arrayBuffer()}).promise,out=[];
+  for(let i=1;i<=doc.numPages;i++){
+    const tc=await (await doc.getPage(i)).getTextContent(),rows=[];
+    tc.items.forEach(it=>{if(!it.str||!it.str.trim())return;const y=it.transform[5],x=it.transform[4];
+      let r=rows.find(r=>Math.abs(r.y-y)<2.5);if(!r){r={y,it:[]};rows.push(r);}r.it.push({x,s:it.str});});
+    rows.sort((a,b)=>b.y-a.y).forEach(r=>out.push(r.it.sort((a,b)=>a.x-b.x).map(o=>o.s).join(' ').replace(/\s+/g,' ').trim()));
+  }
+  return out;
+}
+const RV_NAMES={EUNL:'iShares Core MSCI World',VUAA:'Vanguard S&P 500',XAMZ:'Amundi MSCI World',NVDA:'Nvidia',BTC:'Bitcoin',ETH:'Ethereum',SOL:'Solana'};
+function parseRevolut(lines){
+  if(!lines.some(l=>/Revolut/i.test(l))||!lines.some(l=>/Relev[ée] personnalis[ée]/i.test(l)))return null;
+  const eur=s=>{const m=s.match(/€\s?([\d,]+(?:\.\d+)?)/);return m?parseFloat(m[1].replace(/,/g,'')):null;};
+  const fr=s=>parseFloat(String(s).replace(/\s/g,'').replace(',','.'));
+  const pos={},sold={},cry=[];let txn=false,robo=false,sale=false,hold=false,pendUnits=null,date='';
+  const ISIN=/\b([A-Z]{2}[A-Z0-9]{9}\d)\b/;
+  lines.forEach((l,i)=>{
+    const g=l.match(/G[ée]n[ée]r[ée] le (.+)$/);if(g)date=g[1];
+    if(/Relev[ée]s? de transactions/i.test(l)&&/Investment|Services/i.test(l)){txn=true;robo=false;}
+    if(/^Cryptos Relev[ée]s de transactions/i.test(l))txn=false;
+    if(txn&&/^Robo-Advisor$/i.test(l))robo=true;
+    if(/^Unit[ée]s vendues/i.test(l)){sale=true;return;}
+    if(/^Autres transactions de compte/i.test(l)){sale=false;return;}
+    if(/Relev[ée] de fin d.ann[ée]e des avoirs/i.test(l)){hold=true;return;}
+    if(hold&&/^Total\b/.test(l)){hold=false;return;}
+    if(hold){const m=l.match(/^([A-Z0-9]{2,10}) ([\d\s]+(?:,\d+)?) ([\d\s]+,\d+)€ ([\d\s]+,\d+)€$/);if(m)cry.push({sym:m[1],val:fr(m[4])});return;}
+    if(!txn)return;
+    if(sale){
+      const u=l.match(/\b\d+\s+(?:days?|months?|years?)\b.*?\s([\d.]+)\s+[+-]?€/);if(u)pendUnits=parseFloat(u[1]);
+      const is=l.match(/^([A-Z]{2}[A-Z0-9]{9}\d)$/);if(is&&pendUnits!=null){sold[is[1]]=(sold[is[1]]||0)+pendUnits;pendUnits=null;}
+      return;}
+    const b=l.match(/^\d{1,2} \S+(?: \d{4})? ([A-Z0-9]{2,6}) ([A-Z]{2}[A-Z0-9]{9}\d) ([\d.]+) /);
+    if(b){let v=/US\$/.test(l)?eur(lines[i+1]||''):eur(l);if(v==null)return;
+      const k=b[2],p=pos[k]||(pos[k]={sym:b[1],isin:k,qty:0,cost:0,robo});p.qty+=parseFloat(b[3]);p.cost+=v;}
+  });
+  const out=[];let roboAmt=0;
+  Object.values(pos).forEach(p=>{const left=Math.max(p.qty-(sold[p.isin]||0),0),amt=p.qty>0?p.cost*left/p.qty:0;
+    if(amt<.01||left<1e-6)return;
+    if(p.robo){roboAmt+=amt;return;}
+    out.push({key:'rv:'+p.isin,name:RV_NAMES[p.sym]?RV_NAMES[p.sym]+' ('+p.sym+')':p.sym,cls:/^US/.test(p.isin)?'Actions':'ETF',amt:Math.round(amt*100)/100});});
+  if(roboAmt>0)out.push({key:'rv:robo',name:'Robo-Advisor Revolut',cls:'ETF',amt:Math.round(roboAmt*100)/100});
+  let small=0;cry.forEach(c=>{if(c.val>=1)out.push({key:'rv:c:'+c.sym,name:RV_NAMES[c.sym]?RV_NAMES[c.sym]+' ('+c.sym+')':c.sym,cls:'Crypto',amt:c.val});else small+=c.val;});
+  if(!out.length)return null;
+  out.sort((a,b)=>b.amt-a.amt);
+  return {date,lines:out,small:Math.round(small*100)/100,soldN:Object.keys(sold).length};
+}
+function revolutPanel(){
+  const p=ui.rv,tot=p&&p.lines?sum(p.lines.map(l=>l.amt)):0;
+  return `<div class="form-panel rvp"><div class="row-title" style="margin-bottom:4px">Importer un relevé Revolut</div>
+    <p class="note" style="margin:0 0 10px">Dans Revolut : ta photo › Documents › Relevé personnalisé (PDF). Rythme lit tes achats d'actions et d'ETF, retire ce qui a été vendu, regroupe le Robo-Advisor et prend tes cryptos à leur valeur du jour du relevé. Le fichier reste dans ton téléphone.</p>
+    ${p&&p.lines?`<div class="row-list" style="box-shadow:none;margin-bottom:8px">${p.lines.map(l=>`<div class="row"><div class="row-title"><span class="dot" style="background:${CCOL[l.cls]}"></span> ${esc(l.name)}</div><div class="row-value">${fmt(l.amt)}</div></div>`).join('')}</div>
+      <p class="note" style="margin:0 0 4px">Total ${fmt(tot)}${p.date?' · relevé du '+esc(p.date):''}. Actions et ETF au montant investi, cryptos à leur valeur au relevé${p.small?' (poussières de moins d\'1 € ignorées : '+fmt(p.small)+')':''}.</p>
+      <p class="note" style="margin:0">Les placements d'un précédent relevé Revolut seront remplacés ; tes lignes saisies à la main restent. Vérifie qu'il n'y a pas de doublon avec elles.</p>
+      <div class="form-actions"><button class="btn btn-primary" data-act="rvok">Importer ${p.lines.length} placement${p.lines.length>1?'s':''}</button><button class="btn btn-ghost" data-act="rvno">Annuler</button></div>`
+    :`<input id="rv-f" type="file" accept=".pdf,application/pdf"><div class="form-actions"><button class="btn btn-primary" data-act="rvread">Lire le relevé</button><button class="btn btn-ghost" data-act="rvno">Fermer</button></div>${p&&p.msg?`<p class="note" style="color:var(--text);font-weight:600">${esc(p.msg)}</p>`:''}`}</div>`;
+}
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(a==='rvopen'){ui.rv={};render();setTimeout(()=>{const p=$('.rvp');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});},60);}
+  else if(a==='rvno'){ui.rv=null;render();}
+  else if(a==='rvread'){const f=$('#rv-f')&&$('#rv-f').files[0];if(!f){ui.rv={msg:'Choisis d\'abord le PDF du relevé.'};render();return;}
+    ui.rv={msg:'Lecture du relevé…'};render();
+    pdfAllLines(f).then(L=>{const r=parseRevolut(L);ui.rv=r||{msg:'Ce fichier ne ressemble pas à un relevé personnalisé Revolut.'};render();})
+      .catch(()=>{ui.rv={msg:'Lecture impossible. Vérifie ta connexion (le lecteur PDF se charge la première fois) et le fichier.'};render();});}
+  else if(a==='rvok'){const p=ui.rv;if(!p||!p.lines)return;
+    S.lines=S.lines.filter(l=>!(l.src==='revolut'));
+    p.lines.forEach(l=>S.lines.push({id:uid(),name:l.name,cls:l.cls,pct:0,amt:l.amt,r:null,src:'revolut',key:l.key}));
+    S.rvAt=p.date||'';syncInit();ui.rv=null;save();render();toast(p.lines.length+' placements importés');}
+});
 
 /* ================= Muscle ================= */
 V.sport=function(){

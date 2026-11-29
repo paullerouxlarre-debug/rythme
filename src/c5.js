@@ -145,6 +145,7 @@ M.alloc=function(){
     <div class="field wide"><label>Rendement annuel supposé (%), facultatif</label><input id="l-r" type="number" inputmode="decimal" step="any" placeholder="par défaut selon le type"></div></div>
     <div class="form-actions"><button class="btn btn-primary" data-act="addline">Ajouter</button><button class="btn btn-ghost" data-act="toggle" data-id="fl">Annuler</button></div></div>`:''}
   <div class="row-list">${rows||'<div class="empty">Pas encore de placement. Ajoute un ETF, une action ou une crypto avec le montant investi.</div>'}</div>
+  ${ui.rv?revolutPanel():`<button class="toolrow" data-act="rvopen"><span class="tico"><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></span><span style="flex:1;min-width:0;text-align:left"><b>Importer un relevé Revolut</b><small>${S.rvAt?'Dernier import : relevé du '+esc(S.rvAt):'PDF « Relevé personnalisé », lu dans le téléphone'}</small></span><span class="chev">›</span></button>`}
   ${m.tot>0&&dca>0?`<div class="section-head"><h2 class="section-title">Où part mon DCA</h2><span class="section-sub">${fmt(dca)} / mois</span></div>
   <div class="card">${barChart(sorted.map(l=>({l:l.name.slice(0,7),v:dca*lw(l)/m.tot,c:CCOL[l.cls]})).slice(0,10),{h:140,fy:v=>fmtN(v)})}</div>`:''}
   <p class="note">Les parts du portefeuille sont calculées à partir des montants, et la valeur totale sert de capital de départ dans Évolution. Chaque placement peut avoir son propre rendement supposé. Sinon on utilise la valeur par défaut de son type, modifiable dans Évolution.</p>`;

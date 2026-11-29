@@ -19,6 +19,7 @@ Le backlog. Coche quand c'est fait, ajoute tes idées en bas ; Claude relit cett
 - [ ] Export de sauvegarde automatique mensuel.
 
 ## Fait récemment
+- [x] Import du relevé personnalisé Revolut (PDF) dans Argent › Placements, lu dans le téléphone (29/11).
 - [x] Nouveau logo « Aube » (03/11).
 - [x] Refonte v3 : jeu supprimé, nouveau style et logo (03/11).
 - [x] Bouton « Journée complète » (7 h 48) et stats boulot détaillées (03/11).
