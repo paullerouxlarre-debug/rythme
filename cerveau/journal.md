@@ -10,6 +10,7 @@ Chaque mise en ligne sur GitHub, de la plus récente à la plus ancienne. Le cod
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-11-29 | [`3e07ef5`](https://github.com/paullerouxlarre-debug/rythme/commit/3e07ef5) | Miroir dans Sport (semaine vs tes 8 précédentes au même jour), Nutrition (poids dans ta plage, selon l'objectif) et Argent (revenus vs tes 12 mois) ; bouton « Écouter » retiré |
 | 2026-11-29 | [`6d4947b`](https://github.com/paullerouxlarre-debug/rythme/commit/6d4947b) | Aujourd'hui v5 : Miroir (verdict en mots, chaque chiffre situé dans ta normale des 4 semaines), Fil (journée sur une ligne du temps avec « maintenant »), blocs réordonnés selon le moment |
 | 2026-11-29 | [`1441684`](https://github.com/paullerouxlarre-debug/rythme/commit/1441684) | Confort : taille du texte en 4 crans, contraste renforcé (panneaux opaques), réduire les animations, lumière douce le soir (21 h–6 h), bouton « Écouter » qui lit le résumé de la journée |
 | 2026-11-05 | [`3289fe1`](https://github.com/paullerouxlarre-debug/rythme/commit/3289fe1) | Pas : la course est isolée dans les pas Santé (iPhone porté en courant) ; seule la marche compte dans l'objectif sport ; graphique marche / course |
