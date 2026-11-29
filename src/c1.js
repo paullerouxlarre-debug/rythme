@@ -192,7 +192,7 @@ function multiLine(series,xl,fy){
 function donut(segs,center){
   const tot=sum(segs.map(x=>x.v));const r=44,C=2*Math.PI*r;let off=0;
   const arcs=tot>0?segs.filter(s=>s.v>0).map(s=>{const l=s.v/tot*C;const a=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s.c}" stroke-width="14" stroke-dasharray="${Math.max(l-1.5,0)} ${C}" stroke-dashoffset="${-off}"/>`;off+=l;return a;}).join(''):'';
-  return `<div style="position:relative;width:128px;height:128px;flex:none"><svg viewBox="0 0 120 120" width="128" height="128" style="transform:rotate(-90deg)"><circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--surface-3)" stroke-width="14"/>${arcs}</svg>${center?`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted)">${center}</div>`:''}</div>`;
+  return `<div style="position:relative;width:128px;height:128px;flex:none"><svg viewBox="0 0 120 120" width="128" height="128" style="transform:rotate(-90deg)"><circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--surface-3)" stroke-width="14"/>${arcs}</svg>${center?`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted)">${center}</div>`:''}</div>`;
 }
 function ring(p,col,size=104,sw=10,track){
   const r=40,C=2*Math.PI*r,v=Math.max(Math.min(p,1),0);

@@ -111,7 +111,7 @@ a.section-sub{ color:var(--accent-ink); font-weight:600; padding:8px 0; }
 .row-change{ font-size:13px; margin-top:2px; text-align:right; }
 .row-del{ width:36px; height:36px; border:none; background:none; color:var(--faint); font-size:22px; line-height:1; border-radius:50%; flex:none; }
 .evbar{ width:4px; align-self:stretch; border-radius:2px; flex:none; }
-.src{ font-size:11.5px; font-weight:700; color:#E8590C; margin-left:6px; }
+.src{ font-size:12px; font-weight:700; color:#E8590C; margin-left:6px; }
 .dot{ width:10px; height:10px; border-radius:50%; flex:none; display:inline-block; }
 .tag{ font-size:12.5px; font-weight:650; padding:3px 8px; border-radius:7px; }
 .tag.pos{ background:color-mix(in srgb,var(--positive) 14%,transparent); color:var(--positive); }
@@ -270,7 +270,7 @@ textarea.code{ font:13px ui-monospace,Menlo,monospace; resize:none; word-break:b
 .wkmini{ width:100%; display:flex; align-items:center; gap:12px; text-align:left; color:var(--text); font:inherit; padding:14px 16px; }
 .wkmini b{ display:block; font-family:var(--font-display); font-weight:700; font-size:26px; letter-spacing:-.01em; } .wkmini small{ display:block; font-size:14px; color:var(--muted); margin-top:2px; }
 details.wdet{ margin-top:12px; }
-details.wdet summary{ list-style:none; font-weight:600; display:flex; justify-content:space-between; align-items:center; min-height:28px; cursor:pointer; }
+details.wdet summary{ list-style:none; font-weight:600; display:flex; justify-content:space-between; align-items:center; min-height:44px; cursor:pointer; }
 details.wdet summary::-webkit-details-marker{ display:none; }
 .mxgo{ display:block; margin-top:12px; font-size:14.5px; font-weight:600; color:var(--accent-ink); }
 
@@ -589,7 +589,7 @@ body::before{ height:calc(env(safe-area-inset-top,0px) * 1.25); background:var(-
 .bgfx,.sheet{ background:linear-gradient(180deg,var(--base) 0,color-mix(in srgb,var(--base) 0%,transparent) 180px),var(--bgimg); }
 body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(env(safe-area-inset-bottom,0px) + 96px); z-index:49; pointer-events:none; background:linear-gradient(0deg,var(--base) 0,color-mix(in srgb,var(--base) 88%,transparent) 45%,color-mix(in srgb,var(--base) 0%,transparent) 100%); }
 .tab[data-id=today]{ flex:1.35; }
-.tab span{ font-size:10.5px; letter-spacing:-.01em; }
+.tab span{ font-size:12px; letter-spacing:-.02em; }
 
 /* ===== v4.4 : planning façon Outlook ===== */
 .plq{ flex-wrap:nowrap; overflow-x:auto; margin:0 -16px 12px; padding:2px 16px; scrollbar-width:none; }
@@ -679,21 +679,21 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 /* le Fil */
 .fil{ padding:16px 14px 16px 10px; }
 .fwrap{ position:relative; margin-left:48px; }
-.ftk{ position:absolute; left:-48px; width:40px; text-align:right; transform:translateY(-50%); font-size:11.5px; font-weight:600; color:var(--faint); }
+.ftk{ position:absolute; left:-48px; width:40px; text-align:right; transform:translateY(-50%); font-size:12px; font-weight:600; color:var(--faint); }
 .ftk::after{ content:""; position:absolute; left:48px; top:50%; width:calc(100vw); max-width:480px; height:1px; background:var(--sep); }
 .fil{ overflow:hidden; }
 .fcol{ position:absolute; inset:0; }
 .fpast{ position:absolute; left:0; right:0; top:0; background:linear-gradient(to bottom,color-mix(in srgb,var(--surface-3) 0%,transparent),color-mix(in srgb,var(--surface-3) 55%,transparent)); border-radius:10px; pointer-events:none; }
 .fblk{ position:absolute; left:0; right:0; z-index:2; display:flex; flex-direction:column; justify-content:center; gap:1px; text-align:left; border:none; border-left:4px solid var(--c); border-radius:12px; padding:4px 10px; background:color-mix(in srgb,var(--c) 18%,var(--panel)); color:var(--text); font:inherit; overflow:hidden; }
 .fblk b{ font-size:14px; font-weight:650; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } .fblk small{ font-size:12px; color:var(--muted); white-space:nowrap; }
-.fblk.thin{ flex-direction:row; align-items:center; gap:8px; }
+.fblk.thin{ flex-direction:row; align-items:center; justify-content:flex-start; gap:8px; }
 .fblk.past{ opacity:.62; }
 .fblk.live{ box-shadow:inset 0 -3px 0 color-mix(in srgb,var(--c) 70%,transparent); background:linear-gradient(90deg,color-mix(in srgb,var(--c) 26%,var(--panel)),color-mix(in srgb,var(--c) 12%,var(--panel)),color-mix(in srgb,var(--c) 26%,var(--panel))); background-size:200% 100%; animation:flive 2.4s linear infinite; }
 @keyframes flive{ to{ background-position:-200% 0; } }
 .fnow{ position:absolute; left:-6px; right:0; z-index:3; height:0; pointer-events:none; }
 .fnow::before{ content:""; position:absolute; left:6px; right:0; top:-1px; height:2px; background:var(--negative); border-radius:2px; }
 .fnow i{ position:absolute; left:0; top:-6px; width:12px; height:12px; border-radius:50%; background:var(--negative); box-shadow:0 0 0 4px color-mix(in srgb,var(--negative) 22%,transparent); animation:fpulse 2s ease-in-out infinite; }
-.fnow span{ position:absolute; right:0; top:-22px; font-size:11.5px; font-weight:700; color:var(--negative); background:var(--panel); padding:1px 7px; border-radius:999px; }
+.fnow span{ position:absolute; right:0; top:-22px; font-size:12px; font-weight:700; color:var(--negative); background:var(--panel); padding:1px 7px; border-radius:999px; }
 @keyframes fpulse{ 50%{ box-shadow:0 0 0 8px color-mix(in srgb,var(--negative) 0%,transparent); } }
 .fil .chip.static .dot{ width:8px; height:8px; }
 @media (prefers-reduced-motion:reduce){ .fblk.live,.fnow i{ animation:none; } }
@@ -713,6 +713,72 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 .mpanel .mband b.t-up{ box-shadow:0 0 0 3px var(--positive),0 2px 8px rgba(0,0,0,.18); } .mpanel .mband b.t-low,.mpanel .mband b.t-soon{ box-shadow:0 0 0 3px var(--warning),0 2px 8px rgba(0,0,0,.18); }
 .mpanel .mband.none{ background:repeating-linear-gradient(90deg,var(--surface-3) 0 6px,transparent 6px 10px); }
 .mpanel .mleg{ color:var(--muted); } .mpanel .mleg i{ background:color-mix(in srgb,var(--tc) 32%,transparent); }
+
+/* =====================================================================
+   v6 : 10 conseils UX (pulsation, agrandir, flou, élastique, masque, point focal,
+   fréquent = moins d'animation, Fitts, Hick, Doherty)
+   ===================================================================== */
+/* 1 pulsation qui confirme */
+.fb-pulse{ animation:fbpulse .55s var(--bounce); }
+@keyframes fbpulse{ 0%{ transform:scale(1); box-shadow:0 0 0 0 color-mix(in srgb,var(--accent) 45%,transparent); } 35%{ transform:scale(1.05); } 100%{ transform:none; box-shadow:0 0 0 14px color-mix(in srgb,var(--accent) 0%,transparent); } }
+.tgl.fb-pulse{ animation:fbpulse .55s var(--bounce); border-radius:999px; }
+/* 3 icône / état qui change avec un flou */
+.fb-swap{ animation:fbswap .38s var(--spring); }
+@keyframes fbswap{ from{ filter:blur(4px); opacity:.35; transform:scale(.86); } to{ filter:none; opacity:1; transform:none; } }
+.tab.on svg{ animation:tabblur .42s var(--spring); }
+@keyframes tabblur{ 0%{ filter:blur(3px); transform:scale(.8); opacity:.5; } 60%{ filter:none; transform:scale(1.1); opacity:1; } 100%{ transform:none; } }
+/* 2 agrandir au lieu de remplacer */
+nav.tabbar{ view-transition-name:tabbar; }
+::view-transition-group(grow){ animation-duration:.5s; animation-timing-function:var(--spring); }
+::view-transition-old(grow),::view-transition-new(grow){ height:100%; width:100%; object-fit:cover; object-position:top; overflow:hidden; border-radius:24px; }
+::view-transition-old(grow){ animation:.22s ease both vtout; } ::view-transition-new(grow){ animation:.36s ease .06s both vtin; }
+@keyframes vtout{ to{ opacity:0; } } @keyframes vtin{ from{ opacity:0; } }
+::view-transition-old(root),::view-transition-new(root){ animation-duration:.3s; }
+/* 5 révéler avec un masque : les grandes cartes se dévoilent de haut en bas */
+#main.enter>.hero2,#main.enter>.mpanel,#main.enter>.card.fil{ animation:maskin .7s var(--spring) both; }
+#main.enter>.mpanel + .hero2{ animation-delay:.08s; }
+@keyframes maskin{ from{ clip-path:inset(0 0 100% 0 round 26px); transform:translateY(10px); } to{ clip-path:inset(0 0 0 0 round 26px); transform:none; } }
+/* 7 fréquent = moins d'animation : revenir sur une vue déjà vue est quasi instantané */
+#main.quick{ animation:quickin .16s ease both; } #main.quick>*{ animation:none; }
+#main.quick svg .rg,#main.quick .arc,#main.quick rect.bar{ animation:none; }
+@keyframes quickin{ from{ opacity:.6; } }
+/* 6 un seul point focal : le fond s'efface sous les fenêtres */
+.cfm{ background:rgba(8,8,16,.42); -webkit-backdrop-filter:blur(10px) saturate(120%); backdrop-filter:blur(10px) saturate(120%); }
+body:has(.cfm:not(.out)) .app{ filter:saturate(.7); }
+/* 8 loi de Fitts : toutes les cibles font au moins 44 px */
+.iconbtn,.navbtn,.avbtn{ width:44px; height:44px; }
+.row-del,.mxs{ width:44px; height:44px; }
+.seg button,.bseg button{ min-height:40px; }
+.chip{ min-height:40px; } .chip.static{ min-height:30px; }
+a.section-sub{ display:inline-flex; align-items:center; min-height:44px; padding:0 4px; margin:-8px -4px; }
+.back{ min-height:44px; }
+/* 10 seuil de Doherty : réaction au doigt sans délai */
+button,[data-act],a,summary,label{ touch-action:manipulation; }
+.btn:active,.chip:active,.iconbtn:active,.toolrow:active,.tile:active,.mtile:active,.qtile:active,.daycell:active,.fblk:active{ transition-duration:.06s; }
+.mtile:active,.fblk:active{ transform:scale(.97); }
+/* 9 loi de Hick : sections rares regroupées dans les Réglages */
+details.setg{ margin-top:20px; border-radius:24px; background:var(--glass); border:1px solid var(--edge); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); }
+details.setg>summary{ list-style:none; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:60px; padding:12px 16px; cursor:pointer; }
+details.setg>summary::-webkit-details-marker{ display:none; }
+details.setg>summary b{ display:block; font-size:16px; font-weight:650; } details.setg>summary small{ display:block; font-size:13px; color:var(--muted); margin-top:2px; }
+details.setg>summary::after{ content:""; width:8px; height:8px; flex:none; border-right:2px solid var(--faint); border-bottom:2px solid var(--faint); transform:rotate(45deg); transition:transform .3s var(--spring); margin-right:4px; }
+details.setg[open]>summary::after{ transform:rotate(225deg); }
+details.setg>:not(summary){ margin-left:12px; margin-right:12px; }
+details.setg>:last-child{ margin-bottom:14px; }
+details.setg>.sublabel:first-of-type{ margin-top:4px; }
+details.setg.danger>summary b{ color:var(--negative); }
+details.setg[open]>:not(summary){ animation:rise .4s var(--spring) both; }
+.bdue button{ min-height:44px; padding:8px 14px; }
+.stmore{ min-height:44px; }
+.seg button,.bseg button{ min-height:42px; } .chip:not(.static){ min-height:44px; }
+.tgl{ position:relative; } .tgl::before{ content:""; position:absolute; inset:-7px -4px; }
+.fblk::before{ content:""; position:absolute; inset:-4px 0; } .fblk.thin::before{ inset:-11px 0; }
+.fblk.thin b{ min-width:0; } .fblk small{ flex:none; overflow:visible; }
+.fblk{ overflow:visible; } .fblk b,.fblk small{ overflow:hidden; }
+.mxin input,.mini,.wform input{ min-height:44px; }
+input[type=file]{ min-height:44px; padding:10px 0; }
+.bdg{ font-size:12px; }
+@media (prefers-reduced-motion:reduce){ .fb-pulse,.fb-swap,#main.enter>*{ animation:none!important; } }
 </style>
 </head>
 <body>
@@ -776,7 +842,7 @@ const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['P
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */
 const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1]];
 const KEY='rythme_v4';
-const BUILD='29/11 22:51';
+const BUILD='29/11 23:11';
 
 const blankGame=()=>({pts:0,life:0,taps:0,skin:0,skins:[0],claimed:{},myg:[],mig:0,chest:{last:'',streak:0,best:0},own:[],eq:{head:'',face:'',bg:''},badges:{},circle:0,wb:'',sprint:{day:'',plays:0,best:0},goal:{wT:'',wS:'',dT:'',dFrom:''}});
 const blank=()=>({lines:[],ret:{ETF:6.5,Actions:8,Crypto:12},spread:{ETF:2.5,Actions:3.5,Crypto:8},dca:0,scen:null,
@@ -932,7 +998,7 @@ function multiLine(series,xl,fy){
 function donut(segs,center){
   const tot=sum(segs.map(x=>x.v));const r=44,C=2*Math.PI*r;let off=0;
   const arcs=tot>0?segs.filter(s=>s.v>0).map(s=>{const l=s.v/tot*C;const a=`<circle cx="60" cy="60" r="${r}" fill="none" stroke="${s.c}" stroke-width="14" stroke-dasharray="${Math.max(l-1.5,0)} ${C}" stroke-dashoffset="${-off}"/>`;off+=l;return a;}).join(''):'';
-  return `<div style="position:relative;width:128px;height:128px;flex:none"><svg viewBox="0 0 120 120" width="128" height="128" style="transform:rotate(-90deg)"><circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--surface-3)" stroke-width="14"/>${arcs}</svg>${center?`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;color:var(--muted)">${center}</div>`:''}</div>`;
+  return `<div style="position:relative;width:128px;height:128px;flex:none"><svg viewBox="0 0 120 120" width="128" height="128" style="transform:rotate(-90deg)"><circle cx="60" cy="60" r="${r}" fill="none" style="stroke:var(--surface-3)" stroke-width="14"/>${arcs}</svg>${center?`<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;font-size:12px;color:var(--muted)">${center}</div>`:''}</div>`;
 }
 function ring(p,col,size=104,sw=10,track){
   const r=40,C=2*Math.PI*r,v=Math.max(Math.min(p,1),0);
@@ -1579,7 +1645,7 @@ function stepsCard(){
     </div>`:'';
   return `<div class="section-head"><h2 class="section-title">Pas</h2><span class="section-sub">${last===td?'aujourd\'hui':esc(dShort(last))}</span></div>
   <div class="card"><div style="display:flex;align-items:center;gap:16px">
-    <div class="rw" style="width:96px;height:96px;flex:none">${ring(g?v/g:0,'var(--accent)',96,10)}<div class="rc" style="flex-direction:column;font-size:${fs}px;font-weight:700;letter-spacing:-.02em">${big}<small class="muted" style="font-size:11px;font-weight:600;letter-spacing:0">pas</small></div></div>
+    <div class="rw" style="width:96px;height:96px;flex:none">${ring(g?v/g:0,'var(--accent)',96,10)}<div class="rc" style="flex-direction:column;font-size:${fs}px;font-weight:700;letter-spacing:-.02em">${big}<small class="muted" style="font-size:12px;font-weight:600;letter-spacing:0">pas</small></div></div>
     <div style="flex:1;min-width:0"><div style="font-weight:650;font-size:15.5px">${v>=g?'Objectif atteint':'Encore '+fmtN(g-v)+' pas'}</div>
       <div class="muted" style="font-size:13px;margin:3px 0 8px">${r>0?(runMode()==='add'?fmtN(h)+' Santé + '+fmtN(r)+' course':'dont ~'+fmtN(Math.round(r/100)*100)+' en course · ~'+fmtN(Math.round((v-r)/100)*100)+' de marche'):'Moyenne 7 j : '+(S7.a7!=null?fmtN(Math.round(S7.a7)):'–')+' · objectif '+fmtN(g)}</div>
       ${gist?`<button class="stsync" data-act="stepsync">${IC('clock',14)}<span>Synchro auto${ago?' · '+ago:''}</span></button>`:`${stale&&ago?`<div class="stale">${IC('clock',14)}Mis à jour ${ago}</div>`:''}<button class="btn ${stale?'btn-primary':'btn-ghost'}" style="width:100%" data-act="stepspaste">Actualiser mes pas</button>`}</div></div>
@@ -1724,14 +1790,15 @@ function filCard(){
     if(li!=null){const e2=out!=null?out:nm;items.push({a:li,b:Math.max(e2,li+15),t:'Boulot',s:rec.li+' – '+(out!=null?rec.out:'en cours'),c:EK.Boulot,live:out==null});}}
   evOn(td).filter(e=>e.time&&!e.end).forEach(e=>{const a=tmin(e.time),d=e.dur>0?e.dur:30;items.push({a,b:a+d,t:e.title,s:hm(e),c:EK[e.kind]||EK.Perso,done:e.done&&e.done[td]});});
   const allDay=evOn(td).filter(e=>!e.time||e.end),ws=wOn(td);
-  const lo=Math.min(7*60,...items.map(i=>i.a))/60|0,hi=Math.ceil(Math.max(21*60,...items.map(i=>i.b))/60),PX=26,H=(hi-lo)*PX;
+  const lo=Math.min(7*60,...items.map(i=>i.a))/60|0,hi=Math.min(24,Math.ceil(Math.max(21*60,nm+30,...items.map(i=>i.b))/60)),PX=26,H=(hi-lo)*PX;
   const y=m=>(m/60-lo)*PX;
   /* chevauchements : deux colonnes au plus */
   items.sort((p,q)=>p.a-q.a);let lastEnd=-1,col=0;items.forEach(i=>{if(i.a<lastEnd){col=1-col;i.col=col;}else{col=0;i.col=0;}lastEnd=Math.max(lastEnd,i.b);});
-  const ov=items.some(i=>i.col);
+  /* seuls les blocs qui se chevauchent passent en demi-largeur */
+  items.forEach(i=>{i.ov=items.some(o=>o!==i&&o.a<i.b&&i.a<o.b);});
   const ticks=[];for(let hh=lo;hh<=hi;hh+=2)ticks.push(`<span class="ftk" style="top:${y(hh*60)}px">${pad(hh)}:00</span>`);
   const nowIn=nm>=lo*60&&nm<=hi*60;
-  const blocks=items.map(i=>{const top=y(i.a),hgt=Math.max(y(i.b)-top,22);return `<button class="fblk ${i.b<=nm?'past':''} ${i.live?'live':''} ${hgt<38?'thin':''}" data-act="gopl" data-id="${td}" style="top:${top}px;height:${hgt}px;--c:${i.c};${ov?`left:calc(${i.col?'50% + 3px':'0px'});right:${i.col?'0px':'calc(50% + 3px)'}`:''}"><b>${esc(i.t)}${i.done?' ✓':''}</b><small>${esc(i.s)}</small></button>`;}).join('');
+  const blocks=items.map(i=>{const top=y(i.a),hgt=Math.max(y(i.b)-top,22);return `<button class="fblk ${i.b<=nm?'past':''} ${i.live?'live':''} ${hgt<46?'thin':''}" data-act="gopl" data-id="${td}" style="top:${top}px;height:${hgt}px;--c:${i.c};${i.ov?`left:calc(${i.col?'50% + 3px':'0px'});right:${i.col?'0px':'calc(50% + 3px)'}`:''}"><b>${esc(i.t)}${i.done?' ✓':''}</b><small>${esc(i.s)}</small></button>`;}).join('');
   const top=`${allDay.length||ws.length?`<div class="chips" style="margin-bottom:12px">${allDay.map(e=>`<span class="chip static"><i class="dot" style="background:${EK[e.kind]||EK.Perso}"></i>${esc(e.title)}</span>`).join('')}${ws.map(w=>`<span class="chip static"><i class="dot" style="background:${(SPORTS[w.type]||{}).col||'var(--c-sport)'}"></i>${esc(w.prog?progName(w.prog):(SPORTS[w.type]||{name:'Séance'}).name)} · ${w.min} min</span>`).join('')}</div>`:''}`;
   return `<div class="card fil">${top}<div class="fwrap" style="height:${H}px">${ticks.join("")}<div class="fcol">${blocks}${nowIn?`<div class="fnow" style="top:${y(nm)}px"><i></i><span>${pad(now.getHours())}:${pad(now.getMinutes())}</span></div><div class="fpast" style="height:${y(nm)}px"></div>`:''}</div></div>
     ${items.length?'':'<p class="note" style="margin:8px 0 0">Rien d\'horodaté aujourd\'hui. Pointe ou ajoute un événement avec une heure, il apparaîtra ici.</p>'}</div>`;
@@ -1855,7 +1922,7 @@ M.hub=function(){
   return `${moneyMirror()}<div class="hero2"><div class="sm">Je mets de côté</div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="big" style="min-width:0">${cu(dca,'eur')}<span style="font-size:18px;font-weight:700;opacity:.85"> / mois</span></div><div class="stp"><button data-act="dcastep" data-id="-50" aria-label="Moins 50 euros">−</button><button data-act="dcastep" data-id="50" aria-label="Plus 50 euros">+</button></div></div>
     <div class="mini3"><div><small>Revenu moyen</small><b>${mean>0?fmtK(mean):'—'}</b></div><div><small>Épargne</small><b>${rate!=null?fmtN(rate*100)+' %':'—'}</b></div><div><small>Dans ${y} ans</small><b>${fmtK(ev.mid[y])}</b></div></div></div>
-  <div class="card insight"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:84px;height:84px;flex:none">${ring(rp,good?'#34C759':'#F5B400',84,10)}<div class="rc" style="font-size:17px">${rate!=null?fmtN(rate*100)+'<small style="font-size:10px">%</small>':'—'}</div></div>
+  <div class="card insight"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:84px;height:84px;flex:none">${ring(rp,good?'#34C759':'#F5B400',84,10)}<div class="rc" style="font-size:17px">${rate!=null?fmtN(rate*100)+'<small style="font-size:12px">%</small>':'—'}</div></div>
     <div style="flex:1;min-width:0">${rate!=null?`<div class="row-title">${good?'Épargne solide':'Taux d\'épargne'}</div><div class="row-sub">Repère : 20 % de tes revenus</div>`:`<div class="row-title">Taux d'épargne</div><div class="row-sub">Ajoute tes revenus pour le voir</div>`}
     ${nt&&nty?`<div class="chip static on" style="margin-top:8px;display:inline-block">${fmtK(nt)} dans ${nty} an${nty>1?'s':''}</div>`:''}</div></div></div>
   <div class="section-head"><h2 class="section-title">Mes finances</h2></div>
@@ -2140,7 +2207,7 @@ function simUpdate(){
     <div class="stat"><div class="k">Coût des intérêts</div><div class="v">${fmt(m.interets)}</div></div>
     <div class="stat"><div class="k">Coût total du crédit</div><div class="v">${fmt(m.interets+m.assuTot)}</div></div></div>
   <div class="alloc-bar" style="margin-top:14px"><div style="width:${m.emprunt/tot*100}%;background:var(--gold)"></div><div style="width:${(m.interets+m.assuTot)/tot*100}%;background:var(--negative)"></div></div>
-  <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:7px"><span>Capital</span><span>Intérêts + assurance</span></div>`;
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:7px"><span>Capital</span><span>Intérêts + assurance</span></div>`;
   const c=$('#capOut');if(!c)return;
   const tm=monthTotals().slice(-3),ai=avg(tm.map(i=>i.amount));
   if(!(ai>0)){c.innerHTML='';return;}
@@ -2329,7 +2396,7 @@ SP.over=function(){
     const f=runs.filter(w=>w.dist>=3);if(f.length){const bp=f.reduce((a,b)=>b.min/b.dist<a.min/a.dist?b:a);rec.push(['Meilleure allure',mmss(bp.min/bp.dist)+'/km',dShort(bp.date),'#FF2D55']);}}
   const all=S.workouts.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0),jr=ui.open.jall?all:all.slice(0,5);
   const lab=ui.per==='all'?'depuis le début':ui.per+' derniers jours';
-  return `<div class="hero2"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:96px;height:96px;flex:none">${ring(goal?wsess.length/goal:0,'#fff',96,11,'rgba(255,255,255,.28)')}<div class="rc" style="flex-direction:column;font-size:26px;font-weight:800">${wsess.length}<small style="font-size:11px;font-weight:600;opacity:.85">/ ${goal}</small></div></div>
+  return `<div class="hero2"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:96px;height:96px;flex:none">${ring(goal?wsess.length/goal:0,'#fff',96,11,'rgba(255,255,255,.28)')}<div class="rc" style="flex-direction:column;font-size:26px;font-weight:800">${wsess.length}<small style="font-size:12px;font-weight:600;opacity:.85">/ ${goal}</small></div></div>
     <div style="flex:1;min-width:0"><div class="sm">Cette semaine</div><div style="font-size:22px;font-weight:800;line-height:1.15;margin:2px 0">${wsess.length>=goal?'Objectif atteint':'Encore '+(goal-wsess.length)+' séance'+(goal-wsess.length>1?'s':'')}</div><div class="sm">${streak()} jour${streak()>1?'s':''} d'affilée</div></div></div>
     <div class="mini3"><div><small>Effort</small><b>${cu(wmin,'h')}</b></div><div><small>Course</small><b>${cu(wkm,'km')}</b></div><div><small>Pas / jour</small><b>${(()=>{const ds=lastDays(7).map(k=>(S.steps||{})[k]||0).filter(x=>x>0);return ds.length?fmtN(Math.round(avg(ds))):'—';})()}</b></div></div></div>
   <div style="height:4px"></div>${per}
@@ -2478,7 +2545,7 @@ V.food=function(){
     <div class="chips" style="margin:8px 0 14px">${tags.map(x=>`<span class="chip static on">${x}</span>`).join('')}</div>
     <div class="bignum">${fmtN(n.kc)} <span class="muted" style="font-size:16px;font-weight:600">kcal</span></div>
     <div class="alloc-bar" style="margin:14px 0 8px;height:12px">${macro('c',n.carbs,n.carbs*4,'#FF9500')}${macro('p',n.prot,n.prot*4,'#0A84FF')}${macro('l',n.fat,n.fat*9,'#FFCC00')}</div>
-    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)"><span>Glucides ${fmtN(n.carbs*4/tot*100)} %</span><span>Protéines ${fmtN(n.prot*4/tot*100)} %</span><span>Lipides ${fmtN(n.fat*9/tot*100)} %</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Glucides ${fmtN(n.carbs*4/tot*100)} %</span><span>Protéines ${fmtN(n.prot*4/tot*100)} %</span><span>Lipides ${fmtN(n.fat*9/tot*100)} %</span></div>
     <div class="grid2" style="margin-top:14px">
       <div class="stat"><div class="k">Glucides</div><div class="v">${n.carbs} g</div><div class="s">fourchette ${n.carbLo} à ${n.carbHi} g</div></div>
       <div class="stat"><div class="k">Protéines</div><div class="v">${n.prot} g</div><div class="s">fourchette ${n.protLo} à ${n.protHi} g</div></div>
@@ -2803,6 +2870,72 @@ function mxAnalysis(){
   <p class="note">Âge physiologique : ton rang moyen face aux hommes de ton âge (sportifs ou non), sur les seuls max renseignés ; un rang médian donne ton âge réel, chaque tranche de 10 % au-dessus retire 2 ans. Aucun calcul sur tes pas, ton poids ou ta régularité. Indicatif, pas un avis médical.</p>`;
 }
 
+/* ================= v6 : 10 conseils UX =================
+   1 pulsation pour confirmer · 2 agrandir au lieu de remplacer · 3 icône qui change avec un flou
+   4 effet élastique au bout · 5 révéler avec un masque · 6 un seul point focal
+   7 fréquent = moins d'animation (dans render) · 8 loi de Fitts (cibles de 44 px, CSS)
+   9 loi de Hick (réglages regroupés) · 10 seuil de Doherty (réponse immédiate) */
+
+/* 1 + 3 : après une action, l'élément touché confirme (pulsation) ou change d'état avec un flou */
+let _fb=null,_vtOn=false;
+const FB_SWAP='.iconbtn,.chip,.seg button,.skin,.mxs,.navbtn,.bseg button';
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el||_vtOn)return;
+  const a=el.dataset.act;if(a==='tab')return;
+  _fb={a,id:el.dataset.id||'',k:el.dataset.k||'',kind:el.matches(FB_SWAP)?'swap':'pulse',t:Date.now()};
+  setTimeout(applyFb,0);
+},true);
+function applyFb(){
+  if(!_fb||Date.now()-_fb.t>800)return;const f=_fb;_fb=null;if(reduceMo())return;
+  const q=v=>String(v).replace(/["\\]/g,'\\$&');
+  const sel=`[data-act="${q(f.a)}"]`+(f.id?`[data-id="${q(f.id)}"]`:'')+(f.k?`[data-k="${q(f.k)}"]`:'');
+  const el=document.querySelector(sel);if(!el)return;
+  el.classList.remove('fb-pulse','fb-swap');void el.offsetWidth;el.classList.add('fb-'+f.kind);
+  setTimeout(()=>el.classList.remove('fb-'+f.kind),700);
+}
+
+/* 2 : agrandir au lieu de remplacer. Ouvrir un outil, le planning ou les réglages fait grandir
+   l'élément touché jusqu'à la nouvelle vue (View Transitions, Safari 18 et plus). */
+const GROW=el=>{const a=el.dataset.act,id=el.dataset.id;
+  if(a==='money')return id&&id!=='hub';if(a==='tl')return !!id;return a==='gopl';};
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');
+  if(!el||_vtOn||!document.startViewTransition||reduceMo()||!GROW(el))return;
+  e.preventDefault();e.stopImmediatePropagation();
+  el.style.viewTransitionName='grow';
+  _vtOn=true;
+  const vt=document.startViewTransition(()=>{
+    el.dispatchEvent(new MouseEvent('click',{bubbles:true,cancelable:true}));
+    el.style.viewTransitionName='';
+    const tgt=$('#sh')||$('#main');if(tgt)tgt.style.viewTransitionName='grow';
+  });
+  const done=()=>{_vtOn=false;document.querySelectorAll('#main,#sh').forEach(x=>x.style.viewTransitionName='');};
+  vt.finished.then(done,done);vt.updateCallbackDone.catch(done);
+},true);
+
+/* 4 : effet élastique quand on tire au-delà du haut ou du bas de la page */
+(function(){
+  let y0=null,mode=0,app=null,last=0;
+  const skip=t=>t.closest('input,textarea,select,svg[data-scrub],.mxpans,.chips,.skins,.wkstrip,.qk,#sheet,.cfm,.fwrap');
+  const rub=d=>Math.sign(d)*70*(1-Math.exp(-Math.abs(d)/180));
+  document.addEventListener('touchstart',e=>{
+    if(e.touches.length!==1||skip(e.target)||reduceMo()){y0=null;return;}
+    y0=e.touches[0].clientY;mode=0;app=$('.app');
+  },{passive:true});
+  document.addEventListener('touchmove',e=>{
+    if(y0==null||!app)return;const dy=e.touches[0].clientY-y0;
+    const top=scrollY<=0,bot=innerHeight+scrollY>=document.documentElement.scrollHeight-1;
+    if(!mode){if(top&&dy>6)mode=1;else if(bot&&dy<-6)mode=-1;else if(Math.abs(dy)>6){y0=null;return;}else return;}
+    last=rub(mode===1?Math.max(dy,0):Math.min(dy,0));
+    app.style.transition='none';app.style.transform=`translateY(${last}px)`;
+  },{passive:true});
+  const end=()=>{if(app&&mode){app.style.transition='transform .55s cubic-bezier(.34,1.5,.64,1)';app.style.transform='';setTimeout(()=>{if(app)app.style.transition='';},600);}y0=null;mode=0;};
+  document.addEventListener('touchend',end,{passive:true});document.addEventListener('touchcancel',end,{passive:true});
+})();
+
+/* 9 : les sections repliées des Réglages gardent leur état quand la feuille se redessine */
+document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.keep)ui.open[d.dataset.keep]=d.open;},true);
+
 /* ================= réglages ================= */
 function sheetInner(){
   const act=R.profiles.find(p=>p.id===R.active),pf=R.prefs;
@@ -2833,6 +2966,7 @@ function sheetInner(){
     <div class="field"><label>Séances par semaine</label><input type="number" inputmode="numeric" value="${S.goals.weekSessions}" data-goal="weekSessions"></div>
     <div class="field wide"><label>Heures de boulot par semaine</label><input type="number" inputmode="decimal" value="${S.work.target}" data-wtarget="1"></div></div></div>
 
+  <details class="setg" data-keep="sgimp" ${ui.open.sgimp?'open':''}><summary><span><b>Imports et synchronisation</b><small>Strava, heures travaillées, pas Santé</small></span></summary>
   <div class="sublabel">Strava</div>
   <div class="card"><p class="note" style="margin:0 0 10px">La connexion directe n'est pas possible depuis une page comme celle-ci. Sur strava.com, ouvre Paramètres, Mon compte, puis « Télécharger ou supprimer votre compte » pour demander l'export. Dépose ici le fichier <b>activities.csv</b> du dossier reçu. Les courses, la musculation, le padel et le surf sont importés, sans doublon.</p>
     <input id="sv-f" type="file" accept=".csv,text/csv"><div class="form-actions"><button class="btn btn-primary" data-act="svimport">Importer</button></div>
@@ -2853,6 +2987,9 @@ function sheetInner(){
     <div class="field" style="margin-top:10px"><label>Objectif de pas par jour</label><input type="number" inputmode="numeric" value="${S.stepGoal||10000}" data-stepgoal="1"></div>
     <div class="field" style="margin-top:10px"><label>Pas de mes courses</label><select data-runmode="1"><option value="in"${runMode()==='in'?' selected':''}>Je cours avec mon iPhone</option><option value="add"${runMode()==='add'?' selected':''}>Je cours sans iPhone : les ajouter</option></select></div><p class="note" style="margin:4px 0 0">Avec l'iPhone, Rythme isole la course dans tes pas (environ 160 pas par minute) : seule la marche remplit la part pas de ton objectif sport. Sans iPhone, l'estimation s'ajoute à tes pas du jour.</p></div>
 
+  </details>
+
+  <details class="setg" data-keep="sgnot" ${ui.open.sgnot?'open':''}><summary><span><b>Rappels et installation</b><small>Calendrier, app sur l\'iPhone</small></span></summary>
   <div class="sublabel">Notifications</div>
   <div class="card"><p class="note" style="margin:0 0 10px">L'app étant 100 % locale, les notifications passent par le Calendrier de ton iPhone : ajoute les rappels une fois, il te prévient tout seul, même app fermée.</p>
     <button class="btn btn-primary" style="width:100%" data-act="icspt">Rappels de pointage (lun–ven)</button>
@@ -2863,15 +3000,18 @@ function sheetInner(){
   <div class="sublabel">Sur ton iPhone</div>
   <div class="card"><p class="note" style="margin:0">${(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'Rythme est installée comme une app sur cet appareil. Tes données restent sur le téléphone.'+'<br>Version du '+BUILD+'. <button class="chip" style="margin-top:8px" data-act="appupd">Rechercher une mise à jour</button>':'Pour une vraie app (icône, plein écran, hors ligne), installe la version autonome de Rythme depuis Safari : Partager, puis <b>Sur l\'écran d\'accueil</b>. Pour passer tes données, utilise « Enregistrer une copie » ici puis « Restaurer » dans l\'app.'}</p></div>
 
+  </details>
+
   <div class="sublabel">Sauvegarde</div>
   <div class="card"><p class="note" style="margin:0 0 10px">Tes données vivent dans ce navigateur. Enregistre une copie pour les garder ou les passer sur un autre appareil.</p>
     <div class="form-actions" style="margin-top:0"><button class="btn btn-ghost" data-act="backup">Enregistrer une copie</button></div>
     <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><input id="rs-f" type="file" accept=".json,application/json" style="flex:1;min-width:0"><button class="btn btn-ghost" data-act="restore">Restaurer</button></div></div>
-  <div class="sublabel">Effacer les données</div>
+  <details class="setg danger" data-keep="sgdel" ${ui.open.sgdel?'open':''}><summary><span><b>Effacer les données</b><small>Profil ou tout Rythme</small></span></summary>
   <div class="card"><p class="note" style="margin:0 0 10px">Pense à enregistrer une copie avant. Ce qui est effacé ne peut pas être récupéré.</p>
     <button class="btn btn-ghost danger" style="width:100%" data-act="wipeprof">Remettre ce profil à zéro</button>
     <button class="btn danger" style="width:100%;margin-top:10px;background:var(--negative);color:#fff" data-act="wipeall">Tout effacer (tous les profils)</button></div>
   ${ui.msg&&ui.sheet?`<p class="note" style="color:var(--text)">${esc(ui.msg)}</p>`:''}
+  </details>
   </div>`;
 }
 function renderSheet(){
@@ -2999,9 +3139,11 @@ function render(){
   main.innerHTML=V[ui.tab]();
   document.body.setAttribute('data-tab',ui.tab);
   const chg=key!==lastKey;
-  main.className=chg?'enter':'';ui._dir=0;
-  if(chg){clearTimeout(_en);_en=setTimeout(()=>{main.className='';},1200);}
-  if(chg&&!reduceMo())animateCounts();
+  /* fréquent = moins d'animation : l'entrée complète seulement la première fois qu'on ouvre une vue */
+  ui._seen=ui._seen||{};const first=chg&&!ui._seen[key];if(chg)ui._seen[key]=1;
+  main.className=chg?(first?'enter':'quick'):'';ui._dir=0;
+  if(chg){clearTimeout(_en);_en=setTimeout(()=>{main.className='';},first?1200:300);}
+  if(first&&!reduceMo())animateCounts();
   lastKey=key;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id===ui.tab));
   if(ui.tab==='money'&&ui.money==='immo')simUpdate();

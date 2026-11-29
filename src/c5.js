@@ -38,7 +38,7 @@ M.hub=function(){
   return `${moneyMirror()}<div class="hero2"><div class="sm">Je mets de côté</div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="big" style="min-width:0">${cu(dca,'eur')}<span style="font-size:18px;font-weight:700;opacity:.85"> / mois</span></div><div class="stp"><button data-act="dcastep" data-id="-50" aria-label="Moins 50 euros">−</button><button data-act="dcastep" data-id="50" aria-label="Plus 50 euros">+</button></div></div>
     <div class="mini3"><div><small>Revenu moyen</small><b>${mean>0?fmtK(mean):'—'}</b></div><div><small>Épargne</small><b>${rate!=null?fmtN(rate*100)+' %':'—'}</b></div><div><small>Dans ${y} ans</small><b>${fmtK(ev.mid[y])}</b></div></div></div>
-  <div class="card insight"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:84px;height:84px;flex:none">${ring(rp,good?'#34C759':'#F5B400',84,10)}<div class="rc" style="font-size:17px">${rate!=null?fmtN(rate*100)+'<small style="font-size:10px">%</small>':'—'}</div></div>
+  <div class="card insight"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:84px;height:84px;flex:none">${ring(rp,good?'#34C759':'#F5B400',84,10)}<div class="rc" style="font-size:17px">${rate!=null?fmtN(rate*100)+'<small style="font-size:12px">%</small>':'—'}</div></div>
     <div style="flex:1;min-width:0">${rate!=null?`<div class="row-title">${good?'Épargne solide':'Taux d\'épargne'}</div><div class="row-sub">Repère : 20 % de tes revenus</div>`:`<div class="row-title">Taux d'épargne</div><div class="row-sub">Ajoute tes revenus pour le voir</div>`}
     ${nt&&nty?`<div class="chip static on" style="margin-top:8px;display:inline-block">${fmtK(nt)} dans ${nty} an${nty>1?'s':''}</div>`:''}</div></div></div>
   <div class="section-head"><h2 class="section-title">Mes finances</h2></div>
@@ -323,7 +323,7 @@ function simUpdate(){
     <div class="stat"><div class="k">Coût des intérêts</div><div class="v">${fmt(m.interets)}</div></div>
     <div class="stat"><div class="k">Coût total du crédit</div><div class="v">${fmt(m.interets+m.assuTot)}</div></div></div>
   <div class="alloc-bar" style="margin-top:14px"><div style="width:${m.emprunt/tot*100}%;background:var(--gold)"></div><div style="width:${(m.interets+m.assuTot)/tot*100}%;background:var(--negative)"></div></div>
-  <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted);margin-top:7px"><span>Capital</span><span>Intérêts + assurance</span></div>`;
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:7px"><span>Capital</span><span>Intérêts + assurance</span></div>`;
   const c=$('#capOut');if(!c)return;
   const tm=monthTotals().slice(-3),ai=avg(tm.map(i=>i.amount));
   if(!(ai>0)){c.innerHTML='';return;}

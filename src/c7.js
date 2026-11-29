@@ -29,6 +29,7 @@ function sheetInner(){
     <div class="field"><label>Séances par semaine</label><input type="number" inputmode="numeric" value="${S.goals.weekSessions}" data-goal="weekSessions"></div>
     <div class="field wide"><label>Heures de boulot par semaine</label><input type="number" inputmode="decimal" value="${S.work.target}" data-wtarget="1"></div></div></div>
 
+  <details class="setg" data-keep="sgimp" ${ui.open.sgimp?'open':''}><summary><span><b>Imports et synchronisation</b><small>Strava, heures travaillées, pas Santé</small></span></summary>
   <div class="sublabel">Strava</div>
   <div class="card"><p class="note" style="margin:0 0 10px">La connexion directe n'est pas possible depuis une page comme celle-ci. Sur strava.com, ouvre Paramètres, Mon compte, puis « Télécharger ou supprimer votre compte » pour demander l'export. Dépose ici le fichier <b>activities.csv</b> du dossier reçu. Les courses, la musculation, le padel et le surf sont importés, sans doublon.</p>
     <input id="sv-f" type="file" accept=".csv,text/csv"><div class="form-actions"><button class="btn btn-primary" data-act="svimport">Importer</button></div>
@@ -49,6 +50,9 @@ function sheetInner(){
     <div class="field" style="margin-top:10px"><label>Objectif de pas par jour</label><input type="number" inputmode="numeric" value="${S.stepGoal||10000}" data-stepgoal="1"></div>
     <div class="field" style="margin-top:10px"><label>Pas de mes courses</label><select data-runmode="1"><option value="in"${runMode()==='in'?' selected':''}>Je cours avec mon iPhone</option><option value="add"${runMode()==='add'?' selected':''}>Je cours sans iPhone : les ajouter</option></select></div><p class="note" style="margin:4px 0 0">Avec l'iPhone, Rythme isole la course dans tes pas (environ 160 pas par minute) : seule la marche remplit la part pas de ton objectif sport. Sans iPhone, l'estimation s'ajoute à tes pas du jour.</p></div>
 
+  </details>
+
+  <details class="setg" data-keep="sgnot" ${ui.open.sgnot?'open':''}><summary><span><b>Rappels et installation</b><small>Calendrier, app sur l\'iPhone</small></span></summary>
   <div class="sublabel">Notifications</div>
   <div class="card"><p class="note" style="margin:0 0 10px">L'app étant 100 % locale, les notifications passent par le Calendrier de ton iPhone : ajoute les rappels une fois, il te prévient tout seul, même app fermée.</p>
     <button class="btn btn-primary" style="width:100%" data-act="icspt">Rappels de pointage (lun–ven)</button>
@@ -59,15 +63,18 @@ function sheetInner(){
   <div class="sublabel">Sur ton iPhone</div>
   <div class="card"><p class="note" style="margin:0">${(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'Rythme est installée comme une app sur cet appareil. Tes données restent sur le téléphone.'+'<br>Version du '+BUILD+'. <button class="chip" style="margin-top:8px" data-act="appupd">Rechercher une mise à jour</button>':'Pour une vraie app (icône, plein écran, hors ligne), installe la version autonome de Rythme depuis Safari : Partager, puis <b>Sur l\'écran d\'accueil</b>. Pour passer tes données, utilise « Enregistrer une copie » ici puis « Restaurer » dans l\'app.'}</p></div>
 
+  </details>
+
   <div class="sublabel">Sauvegarde</div>
   <div class="card"><p class="note" style="margin:0 0 10px">Tes données vivent dans ce navigateur. Enregistre une copie pour les garder ou les passer sur un autre appareil.</p>
     <div class="form-actions" style="margin-top:0"><button class="btn btn-ghost" data-act="backup">Enregistrer une copie</button></div>
     <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><input id="rs-f" type="file" accept=".json,application/json" style="flex:1;min-width:0"><button class="btn btn-ghost" data-act="restore">Restaurer</button></div></div>
-  <div class="sublabel">Effacer les données</div>
+  <details class="setg danger" data-keep="sgdel" ${ui.open.sgdel?'open':''}><summary><span><b>Effacer les données</b><small>Profil ou tout Rythme</small></span></summary>
   <div class="card"><p class="note" style="margin:0 0 10px">Pense à enregistrer une copie avant. Ce qui est effacé ne peut pas être récupéré.</p>
     <button class="btn btn-ghost danger" style="width:100%" data-act="wipeprof">Remettre ce profil à zéro</button>
     <button class="btn danger" style="width:100%;margin-top:10px;background:var(--negative);color:#fff" data-act="wipeall">Tout effacer (tous les profils)</button></div>
   ${ui.msg&&ui.sheet?`<p class="note" style="color:var(--text)">${esc(ui.msg)}</p>`:''}
+  </details>
   </div>`;
 }
 function renderSheet(){
@@ -195,9 +202,11 @@ function render(){
   main.innerHTML=V[ui.tab]();
   document.body.setAttribute('data-tab',ui.tab);
   const chg=key!==lastKey;
-  main.className=chg?'enter':'';ui._dir=0;
-  if(chg){clearTimeout(_en);_en=setTimeout(()=>{main.className='';},1200);}
-  if(chg&&!reduceMo())animateCounts();
+  /* fréquent = moins d'animation : l'entrée complète seulement la première fois qu'on ouvre une vue */
+  ui._seen=ui._seen||{};const first=chg&&!ui._seen[key];if(chg)ui._seen[key]=1;
+  main.className=chg?(first?'enter':'quick'):'';ui._dir=0;
+  if(chg){clearTimeout(_en);_en=setTimeout(()=>{main.className='';},first?1200:300);}
+  if(first&&!reduceMo())animateCounts();
   lastKey=key;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id===ui.tab));
   if(ui.tab==='money'&&ui.money==='immo')simUpdate();

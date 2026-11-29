@@ -74,14 +74,15 @@ function filCard(){
     if(li!=null){const e2=out!=null?out:nm;items.push({a:li,b:Math.max(e2,li+15),t:'Boulot',s:rec.li+' – '+(out!=null?rec.out:'en cours'),c:EK.Boulot,live:out==null});}}
   evOn(td).filter(e=>e.time&&!e.end).forEach(e=>{const a=tmin(e.time),d=e.dur>0?e.dur:30;items.push({a,b:a+d,t:e.title,s:hm(e),c:EK[e.kind]||EK.Perso,done:e.done&&e.done[td]});});
   const allDay=evOn(td).filter(e=>!e.time||e.end),ws=wOn(td);
-  const lo=Math.min(7*60,...items.map(i=>i.a))/60|0,hi=Math.ceil(Math.max(21*60,...items.map(i=>i.b))/60),PX=26,H=(hi-lo)*PX;
+  const lo=Math.min(7*60,...items.map(i=>i.a))/60|0,hi=Math.min(24,Math.ceil(Math.max(21*60,nm+30,...items.map(i=>i.b))/60)),PX=26,H=(hi-lo)*PX;
   const y=m=>(m/60-lo)*PX;
   /* chevauchements : deux colonnes au plus */
   items.sort((p,q)=>p.a-q.a);let lastEnd=-1,col=0;items.forEach(i=>{if(i.a<lastEnd){col=1-col;i.col=col;}else{col=0;i.col=0;}lastEnd=Math.max(lastEnd,i.b);});
-  const ov=items.some(i=>i.col);
+  /* seuls les blocs qui se chevauchent passent en demi-largeur */
+  items.forEach(i=>{i.ov=items.some(o=>o!==i&&o.a<i.b&&i.a<o.b);});
   const ticks=[];for(let hh=lo;hh<=hi;hh+=2)ticks.push(`<span class="ftk" style="top:${y(hh*60)}px">${pad(hh)}:00</span>`);
   const nowIn=nm>=lo*60&&nm<=hi*60;
-  const blocks=items.map(i=>{const top=y(i.a),hgt=Math.max(y(i.b)-top,22);return `<button class="fblk ${i.b<=nm?'past':''} ${i.live?'live':''} ${hgt<38?'thin':''}" data-act="gopl" data-id="${td}" style="top:${top}px;height:${hgt}px;--c:${i.c};${ov?`left:calc(${i.col?'50% + 3px':'0px'});right:${i.col?'0px':'calc(50% + 3px)'}`:''}"><b>${esc(i.t)}${i.done?' ✓':''}</b><small>${esc(i.s)}</small></button>`;}).join('');
+  const blocks=items.map(i=>{const top=y(i.a),hgt=Math.max(y(i.b)-top,22);return `<button class="fblk ${i.b<=nm?'past':''} ${i.live?'live':''} ${hgt<46?'thin':''}" data-act="gopl" data-id="${td}" style="top:${top}px;height:${hgt}px;--c:${i.c};${i.ov?`left:calc(${i.col?'50% + 3px':'0px'});right:${i.col?'0px':'calc(50% + 3px)'}`:''}"><b>${esc(i.t)}${i.done?' ✓':''}</b><small>${esc(i.s)}</small></button>`;}).join('');
   const top=`${allDay.length||ws.length?`<div class="chips" style="margin-bottom:12px">${allDay.map(e=>`<span class="chip static"><i class="dot" style="background:${EK[e.kind]||EK.Perso}"></i>${esc(e.title)}</span>`).join('')}${ws.map(w=>`<span class="chip static"><i class="dot" style="background:${(SPORTS[w.type]||{}).col||'var(--c-sport)'}"></i>${esc(w.prog?progName(w.prog):(SPORTS[w.type]||{name:'Séance'}).name)} · ${w.min} min</span>`).join('')}</div>`:''}`;
   return `<div class="card fil">${top}<div class="fwrap" style="height:${H}px">${ticks.join("")}<div class="fcol">${blocks}${nowIn?`<div class="fnow" style="top:${y(nm)}px"><i></i><span>${pad(now.getHours())}:${pad(now.getMinutes())}</span></div><div class="fpast" style="height:${y(nm)}px"></div>`:''}</div></div>
     ${items.length?'':'<p class="note" style="margin:8px 0 0">Rien d\'horodaté aujourd\'hui. Pointe ou ajoute un événement avec une heure, il apparaîtra ici.</p>'}</div>`;

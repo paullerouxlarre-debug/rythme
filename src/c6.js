@@ -93,7 +93,7 @@ SP.over=function(){
     const f=runs.filter(w=>w.dist>=3);if(f.length){const bp=f.reduce((a,b)=>b.min/b.dist<a.min/a.dist?b:a);rec.push(['Meilleure allure',mmss(bp.min/bp.dist)+'/km',dShort(bp.date),'#FF2D55']);}}
   const all=S.workouts.slice().sort((a,b)=>a.date<b.date?1:a.date>b.date?-1:0),jr=ui.open.jall?all:all.slice(0,5);
   const lab=ui.per==='all'?'depuis le début':ui.per+' derniers jours';
-  return `<div class="hero2"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:96px;height:96px;flex:none">${ring(goal?wsess.length/goal:0,'#fff',96,11,'rgba(255,255,255,.28)')}<div class="rc" style="flex-direction:column;font-size:26px;font-weight:800">${wsess.length}<small style="font-size:11px;font-weight:600;opacity:.85">/ ${goal}</small></div></div>
+  return `<div class="hero2"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:96px;height:96px;flex:none">${ring(goal?wsess.length/goal:0,'#fff',96,11,'rgba(255,255,255,.28)')}<div class="rc" style="flex-direction:column;font-size:26px;font-weight:800">${wsess.length}<small style="font-size:12px;font-weight:600;opacity:.85">/ ${goal}</small></div></div>
     <div style="flex:1;min-width:0"><div class="sm">Cette semaine</div><div style="font-size:22px;font-weight:800;line-height:1.15;margin:2px 0">${wsess.length>=goal?'Objectif atteint':'Encore '+(goal-wsess.length)+' séance'+(goal-wsess.length>1?'s':'')}</div><div class="sm">${streak()} jour${streak()>1?'s':''} d'affilée</div></div></div>
     <div class="mini3"><div><small>Effort</small><b>${cu(wmin,'h')}</b></div><div><small>Course</small><b>${cu(wkm,'km')}</b></div><div><small>Pas / jour</small><b>${(()=>{const ds=lastDays(7).map(k=>(S.steps||{})[k]||0).filter(x=>x>0);return ds.length?fmtN(Math.round(avg(ds))):'—';})()}</b></div></div></div>
   <div style="height:4px"></div>${per}
@@ -242,7 +242,7 @@ V.food=function(){
     <div class="chips" style="margin:8px 0 14px">${tags.map(x=>`<span class="chip static on">${x}</span>`).join('')}</div>
     <div class="bignum">${fmtN(n.kc)} <span class="muted" style="font-size:16px;font-weight:600">kcal</span></div>
     <div class="alloc-bar" style="margin:14px 0 8px;height:12px">${macro('c',n.carbs,n.carbs*4,'#FF9500')}${macro('p',n.prot,n.prot*4,'#0A84FF')}${macro('l',n.fat,n.fat*9,'#FFCC00')}</div>
-    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:var(--muted)"><span>Glucides ${fmtN(n.carbs*4/tot*100)} %</span><span>Protéines ${fmtN(n.prot*4/tot*100)} %</span><span>Lipides ${fmtN(n.fat*9/tot*100)} %</span></div>
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--muted)"><span>Glucides ${fmtN(n.carbs*4/tot*100)} %</span><span>Protéines ${fmtN(n.prot*4/tot*100)} %</span><span>Lipides ${fmtN(n.fat*9/tot*100)} %</span></div>
     <div class="grid2" style="margin-top:14px">
       <div class="stat"><div class="k">Glucides</div><div class="v">${n.carbs} g</div><div class="s">fourchette ${n.carbLo} à ${n.carbHi} g</div></div>
       <div class="stat"><div class="k">Protéines</div><div class="v">${n.prot} g</div><div class="s">fourchette ${n.protLo} à ${n.protHi} g</div></div>
