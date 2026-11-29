@@ -21,8 +21,7 @@ function sheetInner(){
     <div class="field" style="margin:0"><label>Taille du texte</label>
       <div class="fsprev" style="--fsp:${pf.fs||1}"><b>Aa</b><span>${{1:'Standard',1.1:'Grand',1.2:'Très grand',1.32:'Maxi'}[pf.fs||1]}</span></div>
       <div class="seg" style="margin:0">${[[1,'A'],[1.1,'A+'],[1.2,'A++'],[1.32,'A+++']].map(([k,l])=>`<button class="${(pf.fs||1)===k?'on':''}" data-act="fs" data-id="${k}" aria-pressed="${(pf.fs||1)===k}" aria-label="Taille ${l}">${l}</button>`).join('')}</div></div>
-    <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div>
-    <p class="note" style="margin:8px 0 0">Sur la carte Aujourd'hui, touche « Écouter » pour entendre le résumé de ta journée.</p></div>
+    <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div></div>
 
   <div class="sublabel">Objectifs</div>
   <div class="card"><div class="form-grid">
@@ -239,7 +238,6 @@ document.addEventListener('click',e=>{
   if(a==='accent'){R.prefs.accent=id;applyPrefs();save();renderSheet();render();return;}
   if(a==='fs'){R.prefs.fs=+id||1;applyPrefs();save();renderSheet();render();return;}
   if(a==='pref'){const p=R.prefs;if(id==='hc')p.hc=p.hc?0:1;else if(id==='rmt')p.rm=p.rm==='reduce'?'auto':'reduce';else if(id==='warm'){p.warm=p.warm?0:1;if(p.warm&&!warmNow())toast('Actif de 21 h à 6 h');}applyPrefs();save();renderSheet();return;}
-  if(a==='say'){if(ui.saying){speechSynthesis.cancel();ui.saying=false;render();return;}const ok=speakText(ui.say||'',()=>{ui.saying=false;const b=document.querySelector('.chip.say');if(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');b.querySelector('span:last-child').textContent='Écouter';}});if(!ok){toast('Lecture vocale indisponible ici');return;}ui.saying=true;render();return;}
   if(a==='theme'){R.prefs.theme=id;applyPrefs();save();renderSheet();return;}
   if(a==='switchprof'){R.active=id;afterProfile();return;}
   if(a==='renprof'){const n=val('pr-name').trim();if(!n)return;R.profiles.find(p=>p.id===R.active).name=n;save();renderSheet();render();return;}

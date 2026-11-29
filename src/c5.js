@@ -35,7 +35,7 @@ M.hub=function(){
   let nty=null;if(nt){for(let i=1;i<=y;i++){if(ev.mid[i]>=nt){nty=i;break;}}}
   const tool=(k,c1,c2,t,s)=>`<button class="toolrow" data-act="money" data-id="${k}"><span class="tico" style="background:linear-gradient(135deg,${c1},${c2})">${TI[k]}</span><span style="flex:1;min-width:0;text-align:left"><b>${t}</b><small>${s}</small></span><span class="chev">›</span></button>`;
   const rp=rate==null?0:Math.min(rate/.2,1),good=rate!=null&&rate>=.2;
-  return `<div class="hero2"><div class="sm">Je mets de côté</div>
+  return `${moneyMirror()}<div class="hero2"><div class="sm">Je mets de côté</div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="big" style="min-width:0">${cu(dca,'eur')}<span style="font-size:18px;font-weight:700;opacity:.85"> / mois</span></div><div class="stp"><button data-act="dcastep" data-id="-50" aria-label="Moins 50 euros">−</button><button data-act="dcastep" data-id="50" aria-label="Plus 50 euros">+</button></div></div>
     <div class="mini3"><div><small>Revenu moyen</small><b>${mean>0?fmtK(mean):'—'}</b></div><div><small>Épargne</small><b>${rate!=null?fmtN(rate*100)+' %':'—'}</b></div><div><small>Dans ${y} ans</small><b>${fmtK(ev.mid[y])}</b></div></div></div>
   <div class="card insight"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:84px;height:84px;flex:none">${ring(rp,good?'#34C759':'#F5B400',84,10)}<div class="rc" style="font-size:17px">${rate!=null?fmtN(rate*100)+'<small style="font-size:10px">%</small>':'—'}</div></div>

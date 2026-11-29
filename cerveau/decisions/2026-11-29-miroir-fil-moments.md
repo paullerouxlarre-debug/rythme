@@ -19,6 +19,9 @@ Rythme veut être « un miroir, pas un coach ». Se comparer à sa propre normal
 - Une case vide n'est pas un 0 : les pas et le boulot ne comptent que les jours renseignés ; pas de repère tant qu'il n'y a pas 5 jours avec de l'activité.
 - Textes courts, aucune animation de plus d'une seconde, sauf le reflet du bloc « en cours » et le point « maintenant », coupés si l'on réduit les animations.
 
+## Mise à jour du 29/11 (soir)
+Le Miroir est étendu aux onglets Sport, Nutrition et Argent. Le bouton « Écouter » est retiré à la demande de Paul (inutile).
+
 Related: [Ma journée](../modules/ma-journee.md) · [Règles produit](../regles.md)
 
 Up: [Décisions](README.md)

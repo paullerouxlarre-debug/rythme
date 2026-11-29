@@ -111,14 +111,6 @@ const reduceMo=()=>R.prefs.rm==='reduce'||matchMedia('(prefers-reduced-motion: r
 const warmNow=()=>{const h=new Date().getHours();return h>=21||h<6;};
 function warmTick(){document.documentElement.toggleAttribute('data-warm',!!R.prefs.warm&&warmNow());}
 setInterval(warmTick,60000);
-/* lecture à voix haute */
-function speakText(txt,done){
-  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return false;
-  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=1.02;
-  const v=ss.getVoices().find(v=>/^fr/i.test(v.lang)&&/Thomas|Amélie|Audrey|Marie|Daniel/i.test(v.name))||ss.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;
-  u.onend=u.onerror=()=>done&&done();ss.speak(u);return true;
-}
-const sayable=s=>String(s).replace(/(\d+)\s*\/\s*(\d+)/g,'$1 sur $2').replace(/\bsem\./g,'semaine').replace(/\bmin\b/g,'minutes').replace(/(\d)h(\d\d)/g,'$1 heures $2').replace(/(\d)h\b/g,'$1 heures');
 /* couleur de la barre d'état de l'iPhone : celle du fond de l'ambiance, assombrie quand une fenêtre est ouverte */
 function syncBar(){
   const base=R._bar||'#F2F3F6',dim=!!document.querySelector('#cfm:not(.out)');

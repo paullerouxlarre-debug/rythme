@@ -5,7 +5,7 @@ V.sport=function(){
   if(!['over','add','max'].includes(ui.sp))ui.sp='over';
   if(ui.tl==='calc')return `<button class="back" data-act="tl" data-id="">‹ Sport</button><h1 class="page" style="margin-top:0">Calcul de course</h1>${SP.calc()}`;
   const calcBtn=`<button class="toolrow" style="margin:0 0 12px" data-act="tl" data-id="calc"><span class="tico" style="background:linear-gradient(135deg,#FF9500,#FF2D55)"><svg viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M6 21l3-6 3 2 2-5-3-2-3 1M12 17l1 4M16 11l3 2"/></svg></span><span style="flex:1;min-width:0;text-align:left"><b>Calculateur de course</b><small>Allure, temps, distance, passages</small></span><span class="chev">›</span></button>`;
-  return `<h1 class="page">Sport</h1>${seg}${SP[ui.sp]()}${ui.sp==='max'?'<div style="margin-top:16px">'+calcBtn+'</div>':''}`;
+  return `<h1 class="page">Sport</h1>${ui.sp==='over'?sportMirror():''}${seg}${SP[ui.sp]()}${ui.sp==='max'?'<div style="margin-top:16px">'+calcBtn+'</div>':''}`;
 };
 function periodDays(){return ui.per==='all'?null:lastDays(+ui.per);}
 function groupStats(days){
@@ -235,6 +235,7 @@ V.food=function(){
   const fu=ui.fuel,h=fu.min/60,rate=fu.min<45?null:fu.min<=150?[30,60]:[60,90];
   const macro=(l,g,kc,col)=>`<div style="flex:${Math.max(kc,1)};background:${col}"></div>`;
   return `<h1 class="page">Nutrition</h1>
+  ${foodMirror()}
   ${prof}
   ${weightCard()}
   <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="section-title" style="color:${c.col}">${c.name}</div><span class="muted" style="font-size:12.5px">aujourd'hui</span></div>

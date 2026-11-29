@@ -652,12 +652,6 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 .tgl[aria-checked="true"]::after{ transform:translateX(20px); }
 .fsprev{ display:flex; align-items:baseline; gap:10px; margin:2px 0 10px; color:var(--muted); font-size:14px; }
 .fsprev b{ font-size:calc(17px * var(--fsp,1)); color:var(--text); font-weight:650; transition:font-size .2s; }
-.chip.say{ display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; color:#fff; background:rgba(255,255,255,.2); font-weight:600; }
-.chip.say.on{ background:#fff; color:var(--deep); }
-.chip.say .wv{ display:inline-flex; gap:2px; align-items:center; height:12px; }
-.chip.say .wv i{ width:2.5px; height:4px; border-radius:2px; background:currentColor; }
-.chip.say.on .wv i{ animation:wv .8s ease-in-out infinite; } .chip.say.on .wv i:nth-child(2){ animation-delay:.15s; } .chip.say.on .wv i:nth-child(3){ animation-delay:.3s; }
-@keyframes wv{ 50%{ height:12px; } }
 
 /* =====================================================================
    v5 : Aujourd'hui réinventé. Miroir (ta normale), Fil (ligne du temps), Moments.
@@ -703,6 +697,22 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 @keyframes fpulse{ 50%{ box-shadow:0 0 0 8px color-mix(in srgb,var(--negative) 0%,transparent); } }
 .fil .chip.static .dot{ width:8px; height:8px; }
 @media (prefers-reduced-motion:reduce){ .fblk.live,.fnow i{ animation:none; } }
+/* Miroir des onglets : carte de verre, mêmes bandes en couleurs du thème */
+.mpanel{ margin-bottom:14px; }
+.mph small{ display:block; font-size:12.5px; font-weight:650; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.mph b{ display:block; font-family:var(--font-display); font-size:24px; line-height:1.15; letter-spacing:-.02em; margin:4px 0 3px; }
+.mph span{ display:block; font-size:14.5px; color:var(--muted); line-height:1.35; }
+.mpanel .mrows{ border-top-color:var(--sep); }
+.mpanel .mrh span{ color:var(--muted); }
+.mpanel .mrow small{ color:var(--muted); } .mpanel .mrow small.t-up{ color:var(--positive); } .mpanel .mrow small.t-low{ color:var(--warning); }
+.mpanel .mband{ background:var(--surface-3); }
+.mpanel .mband .nz{ background:color-mix(in srgb,var(--tc) 40%,transparent); }
+:root[data-theme="dark"] .mpanel .mband .nz{ background:color-mix(in srgb,var(--tc) 62%,transparent); }
+.mpanel .mband .md{ background:color-mix(in srgb,var(--tc) 80%,var(--text)); }
+.mpanel .mband b{ background:var(--panel); box-shadow:0 0 0 3px var(--tc),0 2px 8px rgba(0,0,0,.18); }
+.mpanel .mband b.t-up{ box-shadow:0 0 0 3px var(--positive),0 2px 8px rgba(0,0,0,.18); } .mpanel .mband b.t-low,.mpanel .mband b.t-soon{ box-shadow:0 0 0 3px var(--warning),0 2px 8px rgba(0,0,0,.18); }
+.mpanel .mband.none{ background:repeating-linear-gradient(90deg,var(--surface-3) 0 6px,transparent 6px 10px); }
+.mpanel .mleg{ color:var(--muted); } .mpanel .mleg i{ background:color-mix(in srgb,var(--tc) 32%,transparent); }
 </style>
 </head>
 <body>
@@ -766,7 +776,7 @@ const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['P
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */
 const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1]];
 const KEY='rythme_v4';
-const BUILD='29/11 22:20';
+const BUILD='29/11 22:51';
 
 const blankGame=()=>({pts:0,life:0,taps:0,skin:0,skins:[0],claimed:{},myg:[],mig:0,chest:{last:'',streak:0,best:0},own:[],eq:{head:'',face:'',bg:''},badges:{},circle:0,wb:'',sprint:{day:'',plays:0,best:0},goal:{wT:'',wS:'',dT:'',dFrom:''}});
 const blank=()=>({lines:[],ret:{ETF:6.5,Actions:8,Crypto:12},spread:{ETF:2.5,Actions:3.5,Crypto:8},dca:0,scen:null,
@@ -841,14 +851,6 @@ const reduceMo=()=>R.prefs.rm==='reduce'||matchMedia('(prefers-reduced-motion: r
 const warmNow=()=>{const h=new Date().getHours();return h>=21||h<6;};
 function warmTick(){document.documentElement.toggleAttribute('data-warm',!!R.prefs.warm&&warmNow());}
 setInterval(warmTick,60000);
-/* lecture à voix haute */
-function speakText(txt,done){
-  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return false;
-  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=1.02;
-  const v=ss.getVoices().find(v=>/^fr/i.test(v.lang)&&/Thomas|Amélie|Audrey|Marie|Daniel/i.test(v.name))||ss.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;
-  u.onend=u.onerror=()=>done&&done();ss.speak(u);return true;
-}
-const sayable=s=>String(s).replace(/(\d+)\s*\/\s*(\d+)/g,'$1 sur $2').replace(/\bsem\./g,'semaine').replace(/\bmin\b/g,'minutes').replace(/(\d)h(\d\d)/g,'$1 heures $2').replace(/(\d)h\b/g,'$1 heures');
 /* couleur de la barre d'état de l'iPhone : celle du fond de l'ambiance, assombrie quand une fenêtre est ouverte */
 function syncBar(){
   const base=R._bar||'#F2F3F6',dim=!!document.querySelector('#cfm:not(.out)');
@@ -1324,7 +1326,6 @@ V.today=function(){
   const r3=ctx.work?{p:wmn/wtg,c1:'#FFFFFF',k:'Boulot',v:fmtH(wmn)+' / '+fmtH(wtg)}:{p:pl.length?pld/pl.length:1,c1:'#FFFFFF',k:'Planning',v:pld+' / '+pl.length};
   const RG=[{p:g?min/g:0,c1:'#FFC078',k:'Bouger',v:min+' / '+g+' min'},{p:S.goals.weekSessions?wsess.length/S.goals.weekSessions:0,c1:'#8CE99A',k:'Séances',v:wsess.length+' / '+S.goals.weekSessions+' cette sem.'},r3];
   RG.forEach(r=>r.c2=r.c1);
-  ui.say=sayable(['Aujourd\'hui, '+dtxt,mirrorVerdict(mirrorRows()).join('. '),...RG.map(r=>r.k+' : '+r.v),ev0.length?'Au planning : '+ev0.map(e=>(e.time?e.time.replace(':',' heures ')+', ':'')+e.title).join(', '):'Rien de prévu au planning',ev1.length?'Demain : '+ev1.map(e=>e.title).join(', '):'',streak()?'Série de '+streak()+' jours':''].filter(Boolean).join('. ')+'.');
   const mo=momentOf(),B={fil:`  <div class="section-head"><h2 class="section-title">Ton fil</h2><a class="section-sub" href="#" data-act="gopl" data-id="${td}">Voir le mois</a></div>
   ${filCard()}${ev0.filter(e=>e.kind==='Sport'&&!e.end).length?`<div class="row-list" style="margin-top:12px">${ev0.filter(e=>e.kind==='Sport'&&!e.end).map(e=>evRow(e,td)).join('')}</div>`:''}
   ${ev1.length?`<div class="sublabel">Demain</div><div class="row-list">${ev1.map(e=>evRow(e,tm)).join('')}</div>`:''}
@@ -1341,7 +1342,7 @@ V.today=function(){
 `,steps:stepsCard()};
   return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}<span class="moment">${MOMENT_LABEL[mo]}</span></p>
   ${dueBanner()}
-  ${mirrorCard(RG,`<div class="chips" style="margin-top:14px"><button class="chip say ${ui.saying?'on':''}" data-act="say" aria-pressed="${!!ui.saying}" aria-label="Écouter le résumé de ma journée"><span class="wv" aria-hidden="true"><i></i><i></i><i></i></span><span>${ui.saying?'Stop':'Écouter'}</span></button><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div>`)}
+  ${mirrorCard(RG,`<div class="chips" style="margin-top:14px"><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div>`)}
   ${MOMENT_ORDER[mo].map(k=>B[k]).join('')}
 `;
 };
@@ -1654,7 +1655,7 @@ function duePopup(){
    Moments : l'ordre des blocs suit l'heure (matin, journée, soir). */
 
 /* quartiles d'une série (valeurs vides exclues : une case vide n'est pas un 0) */
-function qrt(a){a=a.filter(v=>v!=null&&isFinite(v)).sort((x,y)=>x-y);if(a.length<5||!(a[a.length-1]>0))return null;const q=p=>{const i=(a.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);};return {lo:q(.25),mid:q(.5),hi:q(.75),max:a[a.length-1],n:a.length};}
+function qrt(a){a=a.filter(v=>v!=null&&isFinite(v)).sort((x,y)=>x-y);if(a.length<5||!(a[a.length-1]>0))return null;const q=p=>{const i=(a.length-1)*p,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);};return {lo:q(.25),mid:q(.5),hi:q(.75),max:a[a.length-1],min:a[0],n:a.length};}
 const pastDays=(n,from)=>{const r=[];for(let i=1;i<=n;i++)r.push(addD(from||todayK(),-i));return r;};
 
 /* les lignes du miroir pour aujourd'hui */
@@ -1698,7 +1699,9 @@ function mirrorVerdict(rows){
 /* bande façon Bevel : zone normale ombrée, repère médian, point du jour */
 function mirrorBand(r){
   if(!r.q)return '<div class="mband none"><i></i></div>';
-  const top=Math.max(r.q.max,r.x,r.q.hi*1.25,1),p=v=>Math.min(Math.max(v/top*100,0),100);
+  let b0=0,top=Math.max(r.q.max,r.x,r.q.hi*1.25,1);
+  if(r.rel){const lo=Math.min(r.q.min,r.x),hi=Math.max(r.q.max,r.x),pd=Math.max((hi-lo)*.35,hi*.04);b0=lo-pd;top=hi+pd;}
+  const p=v=>Math.min(Math.max((v-b0)/(top-b0)*100,0),100);
   return `<div class="mband" aria-hidden="true"><span class="nz" style="left:${p(r.q.lo)}%;width:${Math.max(p(r.q.hi)-p(r.q.lo),2)}%"></span><span class="md" style="left:${p(r.q.mid)}%"></span><b class="t-${r.t}" style="left:${p(r.x)}%"></b></div>`;
 }
 
@@ -1739,6 +1742,80 @@ function momentOf(){const h=new Date().getHours();return h<11?'matin':h<18?'jour
 const MOMENT_ORDER={matin:['fil','work','sport','steps'],journee:['work','fil','sport','steps'],soir:['sport','steps','fil','work']};
 const MOMENT_LABEL={matin:'Ce matin',journee:'En journée',soir:'Ce soir'};
 
+/* ================= Miroir des onglets : Sport, Nutrition, Argent =================
+   Même principe que le Miroir du jour, en carte de verre : un verdict en mots,
+   puis chaque chiffre situé dans ta propre normale. */
+function mirrorPanel(title,verdict,rows,leg){
+  if(!rows.length)return '';
+  return `<div class="card mpanel"><div class="mph"><small>${title}</small><b>${verdict[0]}</b><span>${verdict[1]}</span></div>
+    <div class="mrows">${rows.map(r=>`<div class="mrow"><div class="mrh"><span>${r.k}</span><b>${esc(r.v)}</b></div>${mirrorBand(r)}<small class="t-${r.t}">${r.w}</small></div>`).join('')}</div>
+    ${rows.some(r=>r.q)?`<p class="mleg"><i></i>${leg}</p>`:''}</div>`;
+}
+/* mot neutre selon la position dans la normale ; early = la période n'est pas finie */
+function mWord(v,q,early,rest){
+  if(!q)return {w:'Pas encore de repère',t:'new'};
+  if(v>q.hi)return {w:'Au-dessus de ta normale',t:'up'};
+  if(v>=q.lo)return {w:'Dans ta normale',t:'ok'};
+  return early?{w:'Encore '+rest(q.lo-v)+' pour ta normale',t:'soon'}:{w:'Sous ta normale',t:'low'};
+}
+function mVerdict(rows,early,words){
+  const t=rows.map(r=>r.t).filter(x=>x!=='new');
+  if(!t.length)return ['Ton miroir se règle','Quelques semaines de données et Rythme te situera.'];
+  const up=t.filter(x=>x==='up').length,low=t.filter(x=>x==='low').length,soon=t.filter(x=>x==='soon').length;
+  if(up&&!low&&!soon)return words.up;
+  if(!low&&!soon)return words.ok;
+  if(soon&&!low)return words.soon;
+  return words.low;
+}
+
+/* Sport : la semaine en cours comparée aux 8 précédentes, au même jour de la semaine */
+function sportMirror(){
+  const td=todayK(),ws=wk(td),n=(new Date(td+'T12:00').getDay()+6)%7; /* 0 = lundi */
+  const upTo=start=>{const d=[];for(let i=0;i<=n;i++)d.push(addD(start,i));return inDays(d);};
+  const cur=upTo(ws),past=[];for(let i=1;i<=8;i++)past.push(upTo(addD(ws,-7*i)));
+  const early=n<6,cm=sum(cur.map(w=>w.min)),qm=qrt(past.map(a=>sum(a.map(w=>w.min))));
+  const qs=qrt(past.map(a=>a.length));
+  const rows=[Object.assign({k:'Minutes cette semaine',v:cm+' min',x:cm,q:qm},mWord(cm,qm,early,v=>Math.max(Math.round(v),1)+' min')),
+    Object.assign({k:'Séances cette semaine',v:String(cur.length),x:cur.length,q:qs},mWord(cur.length,qs,early,v=>{const s=Math.max(Math.ceil(v),1);return s+' séance'+(s>1?'s':'');}))];
+  const v=mVerdict(rows,early,{up:['Semaine costaude','Au-dessus de tes semaines habituelles.'],ok:['Semaine dans ton rythme','Comme tes semaines habituelles.'],soon:['Semaine en cours','Il reste '+(6-n)+' jour'+(6-n>1?'s':'')+' pour rejoindre ta normale.'],low:['Semaine calme','En dessous de tes semaines habituelles.']});
+  return mirrorPanel('Miroir de la semaine',v,rows,'tes 8 dernières semaines, au même jour');
+}
+
+/* Nutrition : le poids dans ta plage habituelle, lu selon ton objectif */
+function foodMirror(){
+  const L=(S.wlog||[]).slice().sort((a,b)=>a.d<b.d?-1:1);if(!L.length)return '';
+  const last=L[L.length-1],from=addD(todayK(),-42),prev=L.slice(0,-1).filter(x=>x.d>=from).map(x=>x.kg);
+  const a=prev.filter(v=>v>0).sort((x,y)=>x-y);
+  let q=null;if(a.length>=4){const p=t=>{const i=(a.length-1)*t,lo=Math.floor(i),hi=Math.ceil(i);return a[lo]+(a[hi]-a[lo])*(i-lo);};q={lo:p(.25),mid:p(.5),hi:p(.75),max:a[a.length-1],min:a[0]};}
+  const goal=(S.profile||{}).goal||'maintien';
+  let w={w:'Pas encore de repère',t:'new'};
+  if(q){const d=last.kg>q.hi?'up':last.kg<q.lo?'down':'in';
+    w=d==='in'?{w:'Dans ta plage habituelle',t:'ok'}:d==='up'?{w:'Au-dessus de ta plage habituelle',t:goal==='prise'?'up':goal==='perte'?'low':'soon'}:{w:'En dessous de ta plage habituelle',t:goal==='perte'?'up':goal==='prise'?'low':'soon'};}
+  /* bande du poids : axe resserré autour de la plage (± 2 kg) */
+  const row={k:'Poids · '+dShort(last.d),v:fmtN(last.kg,1)+' kg',x:last.kg,q,t:w.t,w:w.w};
+  const band=r=>{if(!r.q)return '<div class="mband none"><i></i></div>';const lo=Math.min(r.q.min,r.x)-1.5,hi=Math.max(r.q.max,r.x)+1.5,p=v=>Math.min(Math.max((v-lo)/(hi-lo)*100,0),100);
+    return `<div class="mband" aria-hidden="true"><span class="nz" style="left:${p(r.q.lo)}%;width:${Math.max(p(r.q.hi)-p(r.q.lo),2)}%"></span><span class="md" style="left:${p(r.q.mid)}%"></span><b class="t-${r.t}" style="left:${p(r.x)}%"></b></div>`;};
+  const V={perte:{up:['Ça descend','Sous ta plage habituelle, dans le sens de ton objectif.'],low:['Ça remonte un peu','Au-dessus de ta plage habituelle.']},prise:{up:['Ça monte','Au-dessus de ta plage, dans le sens de ton objectif.'],low:['Ça redescend un peu','Sous ta plage habituelle.']}}[goal]||{};
+  const verdict=!q?['Ton miroir se règle','Encore quelques pesées pour connaître ta plage.']:w.t==='ok'?['Poids stable','Dans ta plage des 6 dernières semaines.']:(w.t==='up'?V.up:w.t==='low'?V.low:null)||['Ça bouge','Hors de ta plage habituelle.'];
+  return `<div class="card mpanel"><div class="mph"><small>Miroir du poids</small><b>${verdict[0]}</b><span>${verdict[1]}</span></div>
+    <div class="mrows"><div class="mrow"><div class="mrh"><span>${row.k}</span><b>${row.v}</b></div>${band(row)}<small class="t-${row.t}">${row.w}</small></div></div>
+    ${q?'<p class="mleg"><i></i>ta plage sur 6 semaines</p>':''}</div>`;
+}
+
+/* Argent : les revenus du mois comparés à tes 12 derniers mois (mois vides exclus) */
+function moneyMirror(){
+  const d=new Date(),tot=m=>{const v=sum(S.incomes.filter(i=>i.m===m).map(i=>i.amount));return v>0?v:null;};
+  /* mois comparé : le mois en cours s'il a des revenus, sinon le dernier mois renseigné (une case vide n'est pas un 0) */
+  let off=tot(mkey(d))?0:1;if(!tot(mkey(new Date(d.getFullYear(),d.getMonth()-off,1))))return '';
+  const md=new Date(d.getFullYear(),d.getMonth()-off,1),v=tot(mkey(md)),ms=[];
+  for(let i=1;i<=12;i++)ms.push(mkey(new Date(md.getFullYear(),md.getMonth()-i,1)));
+  const q=qrt(ms.map(tot)),w=mWord(v,q,false,x=>fmtK(x));
+  const rows=[Object.assign({k:'Revenus de '+md.toLocaleDateString('fr-FR',{month:'long'}),v:fmtK(v),x:v,q,rel:1},w)];
+  const mn=off?'Le mois dernier':'Ce mois-ci';
+  const verdict=!q?['Ton miroir se règle','Quelques mois de revenus et Rythme te situera.']:w.t==='up'?['Beau mois',mn+', au-dessus de tes revenus habituels.']:w.t==='ok'?['Mois dans ton rythme',mn+', comme tes mois habituels.']:['Mois plus léger',mn+', en dessous de tes revenus habituels.'];
+  return mirrorPanel(off?'Miroir du mois dernier':'Miroir du mois',verdict,rows,'les 12 mois précédents');
+}
+
 /* ================= Tendance ================= */
 
 const CUF={h:v=>fmtH(v),km:v=>fmtN(v,1)+' km',t:v=>fmtN(v,1)+' t',j:v=>fmtN(v)+' j',eur:v=>fmt(v),k:v=>fmtK(v),n:v=>fmtN(v),pct:v=>fmtN(v)+' %'};
@@ -1775,7 +1852,7 @@ M.hub=function(){
   let nty=null;if(nt){for(let i=1;i<=y;i++){if(ev.mid[i]>=nt){nty=i;break;}}}
   const tool=(k,c1,c2,t,s)=>`<button class="toolrow" data-act="money" data-id="${k}"><span class="tico" style="background:linear-gradient(135deg,${c1},${c2})">${TI[k]}</span><span style="flex:1;min-width:0;text-align:left"><b>${t}</b><small>${s}</small></span><span class="chev">›</span></button>`;
   const rp=rate==null?0:Math.min(rate/.2,1),good=rate!=null&&rate>=.2;
-  return `<div class="hero2"><div class="sm">Je mets de côté</div>
+  return `${moneyMirror()}<div class="hero2"><div class="sm">Je mets de côté</div>
     <div style="display:flex;align-items:center;justify-content:space-between;gap:10px"><div class="big" style="min-width:0">${cu(dca,'eur')}<span style="font-size:18px;font-weight:700;opacity:.85"> / mois</span></div><div class="stp"><button data-act="dcastep" data-id="-50" aria-label="Moins 50 euros">−</button><button data-act="dcastep" data-id="50" aria-label="Plus 50 euros">+</button></div></div>
     <div class="mini3"><div><small>Revenu moyen</small><b>${mean>0?fmtK(mean):'—'}</b></div><div><small>Épargne</small><b>${rate!=null?fmtN(rate*100)+' %':'—'}</b></div><div><small>Dans ${y} ans</small><b>${fmtK(ev.mid[y])}</b></div></div></div>
   <div class="card insight"><div style="display:flex;align-items:center;gap:16px"><div class="rw" style="width:84px;height:84px;flex:none">${ring(rp,good?'#34C759':'#F5B400',84,10)}<div class="rc" style="font-size:17px">${rate!=null?fmtN(rate*100)+'<small style="font-size:10px">%</small>':'—'}</div></div>
@@ -2164,7 +2241,7 @@ V.sport=function(){
   if(!['over','add','max'].includes(ui.sp))ui.sp='over';
   if(ui.tl==='calc')return `<button class="back" data-act="tl" data-id="">‹ Sport</button><h1 class="page" style="margin-top:0">Calcul de course</h1>${SP.calc()}`;
   const calcBtn=`<button class="toolrow" style="margin:0 0 12px" data-act="tl" data-id="calc"><span class="tico" style="background:linear-gradient(135deg,#FF9500,#FF2D55)"><svg viewBox="0 0 24 24"><circle cx="14.5" cy="4.5" r="2"/><path d="M6 21l3-6 3 2 2-5-3-2-3 1M12 17l1 4M16 11l3 2"/></svg></span><span style="flex:1;min-width:0;text-align:left"><b>Calculateur de course</b><small>Allure, temps, distance, passages</small></span><span class="chev">›</span></button>`;
-  return `<h1 class="page">Sport</h1>${seg}${SP[ui.sp]()}${ui.sp==='max'?'<div style="margin-top:16px">'+calcBtn+'</div>':''}`;
+  return `<h1 class="page">Sport</h1>${ui.sp==='over'?sportMirror():''}${seg}${SP[ui.sp]()}${ui.sp==='max'?'<div style="margin-top:16px">'+calcBtn+'</div>':''}`;
 };
 function periodDays(){return ui.per==='all'?null:lastDays(+ui.per);}
 function groupStats(days){
@@ -2394,6 +2471,7 @@ V.food=function(){
   const fu=ui.fuel,h=fu.min/60,rate=fu.min<45?null:fu.min<=150?[30,60]:[60,90];
   const macro=(l,g,kc,col)=>`<div style="flex:${Math.max(kc,1)};background:${col}"></div>`;
   return `<h1 class="page">Nutrition</h1>
+  ${foodMirror()}
   ${prof}
   ${weightCard()}
   <div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:baseline"><div class="section-title" style="color:${c.col}">${c.name}</div><span class="muted" style="font-size:12.5px">aujourd'hui</span></div>
@@ -2747,8 +2825,7 @@ function sheetInner(){
     <div class="field" style="margin:0"><label>Taille du texte</label>
       <div class="fsprev" style="--fsp:${pf.fs||1}"><b>Aa</b><span>${{1:'Standard',1.1:'Grand',1.2:'Très grand',1.32:'Maxi'}[pf.fs||1]}</span></div>
       <div class="seg" style="margin:0">${[[1,'A'],[1.1,'A+'],[1.2,'A++'],[1.32,'A+++']].map(([k,l])=>`<button class="${(pf.fs||1)===k?'on':''}" data-act="fs" data-id="${k}" aria-pressed="${(pf.fs||1)===k}" aria-label="Taille ${l}">${l}</button>`).join('')}</div></div>
-    <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div>
-    <p class="note" style="margin:8px 0 0">Sur la carte Aujourd'hui, touche « Écouter » pour entendre le résumé de ta journée.</p></div>
+    <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div></div>
 
   <div class="sublabel">Objectifs</div>
   <div class="card"><div class="form-grid">
@@ -2965,7 +3042,6 @@ document.addEventListener('click',e=>{
   if(a==='accent'){R.prefs.accent=id;applyPrefs();save();renderSheet();render();return;}
   if(a==='fs'){R.prefs.fs=+id||1;applyPrefs();save();renderSheet();render();return;}
   if(a==='pref'){const p=R.prefs;if(id==='hc')p.hc=p.hc?0:1;else if(id==='rmt')p.rm=p.rm==='reduce'?'auto':'reduce';else if(id==='warm'){p.warm=p.warm?0:1;if(p.warm&&!warmNow())toast('Actif de 21 h à 6 h');}applyPrefs();save();renderSheet();return;}
-  if(a==='say'){if(ui.saying){speechSynthesis.cancel();ui.saying=false;render();return;}const ok=speakText(ui.say||'',()=>{ui.saying=false;const b=document.querySelector('.chip.say');if(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');b.querySelector('span:last-child').textContent='Écouter';}});if(!ok){toast('Lecture vocale indisponible ici');return;}ui.saying=true;render();return;}
   if(a==='theme'){R.prefs.theme=id;applyPrefs();save();renderSheet();return;}
   if(a==='switchprof'){R.active=id;afterProfile();return;}
   if(a==='renprof'){const n=val('pr-name').trim();if(!n)return;R.profiles.find(p=>p.id===R.active).name=n;save();renderSheet();render();return;}

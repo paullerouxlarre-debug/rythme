@@ -642,12 +642,6 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 .tgl[aria-checked="true"]::after{ transform:translateX(20px); }
 .fsprev{ display:flex; align-items:baseline; gap:10px; margin:2px 0 10px; color:var(--muted); font-size:14px; }
 .fsprev b{ font-size:calc(17px * var(--fsp,1)); color:var(--text); font-weight:650; transition:font-size .2s; }
-.chip.say{ display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; color:#fff; background:rgba(255,255,255,.2); font-weight:600; }
-.chip.say.on{ background:#fff; color:var(--deep); }
-.chip.say .wv{ display:inline-flex; gap:2px; align-items:center; height:12px; }
-.chip.say .wv i{ width:2.5px; height:4px; border-radius:2px; background:currentColor; }
-.chip.say.on .wv i{ animation:wv .8s ease-in-out infinite; } .chip.say.on .wv i:nth-child(2){ animation-delay:.15s; } .chip.say.on .wv i:nth-child(3){ animation-delay:.3s; }
-@keyframes wv{ 50%{ height:12px; } }
 
 /* =====================================================================
    v5 : Aujourd'hui réinventé. Miroir (ta normale), Fil (ligne du temps), Moments.
@@ -693,6 +687,22 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 @keyframes fpulse{ 50%{ box-shadow:0 0 0 8px color-mix(in srgb,var(--negative) 0%,transparent); } }
 .fil .chip.static .dot{ width:8px; height:8px; }
 @media (prefers-reduced-motion:reduce){ .fblk.live,.fnow i{ animation:none; } }
+/* Miroir des onglets : carte de verre, mêmes bandes en couleurs du thème */
+.mpanel{ margin-bottom:14px; }
+.mph small{ display:block; font-size:12.5px; font-weight:650; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); }
+.mph b{ display:block; font-family:var(--font-display); font-size:24px; line-height:1.15; letter-spacing:-.02em; margin:4px 0 3px; }
+.mph span{ display:block; font-size:14.5px; color:var(--muted); line-height:1.35; }
+.mpanel .mrows{ border-top-color:var(--sep); }
+.mpanel .mrh span{ color:var(--muted); }
+.mpanel .mrow small{ color:var(--muted); } .mpanel .mrow small.t-up{ color:var(--positive); } .mpanel .mrow small.t-low{ color:var(--warning); }
+.mpanel .mband{ background:var(--surface-3); }
+.mpanel .mband .nz{ background:color-mix(in srgb,var(--tc) 40%,transparent); }
+:root[data-theme="dark"] .mpanel .mband .nz{ background:color-mix(in srgb,var(--tc) 62%,transparent); }
+.mpanel .mband .md{ background:color-mix(in srgb,var(--tc) 80%,var(--text)); }
+.mpanel .mband b{ background:var(--panel); box-shadow:0 0 0 3px var(--tc),0 2px 8px rgba(0,0,0,.18); }
+.mpanel .mband b.t-up{ box-shadow:0 0 0 3px var(--positive),0 2px 8px rgba(0,0,0,.18); } .mpanel .mband b.t-low,.mpanel .mband b.t-soon{ box-shadow:0 0 0 3px var(--warning),0 2px 8px rgba(0,0,0,.18); }
+.mpanel .mband.none{ background:repeating-linear-gradient(90deg,var(--surface-3) 0 6px,transparent 6px 10px); }
+.mpanel .mleg{ color:var(--muted); } .mpanel .mleg i{ background:color-mix(in srgb,var(--tc) 32%,transparent); }
 </style>
 </head>
 <body>

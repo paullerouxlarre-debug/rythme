@@ -30,7 +30,8 @@ Les règles que toute évolution doit respecter. Si une demande les contredit, l
 - Icônes au trait, pas d'emojis. Pas de bulles flottantes. Pas de jeu.
 - **Textes courts.**
 - **Aujourd'hui v5 (29/11)** : Miroir (verdict en mots + bandes « ta normale sur 4 semaines »), Fil (ligne du temps du jour), ordre des blocs selon le moment. Voir [la décision](decisions/2026-11-29-miroir-fil-moments.md).
-- **Confort (29/11)** : taille du texte, contraste renforcé, animations réduites, lumière douce le soir, bouton « Écouter ».
+- **Confort (29/11)** : taille du texte, contraste renforcé, animations réduites, lumière douce le soir. (Le bouton « Écouter » a été retiré le même jour : jugé inutile.)
+- **Miroir dans chaque onglet (29/11)** : Sport (semaine comparée aux 8 précédentes au même jour), Nutrition (poids dans la plage des 6 dernières semaines, lu selon l'objectif), Argent (revenus du mois, ou du dernier mois renseigné, comparés aux 12 précédents).
 - Comportement d'app native : pas de zoom, pas de rebond, pas de barre de défilement, portrait uniquement.
 
 ## Contenu
