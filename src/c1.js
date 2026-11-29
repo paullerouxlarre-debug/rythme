@@ -30,7 +30,7 @@ const tmin=s=>{if(!s)return NaN;const[h,m]=s.split(':').map(Number);return h*60+
 const CLASSES=['ETF','Actions','Crypto'];
 const CCOL={ETF:'#5E9C80',Actions:'#D97757',Crypto:'#9A7BC0'};
 const SPORTS={course:{name:'Course à pied',col:'#FF9500'},muscu:{name:'Musculation',col:'#0A84FF'},padel:{name:'Padel',col:'#FFCC00'},bodyboard:{name:'Bodyboard',col:'#32ADE6'}};
-const EK={Voyage:'#6A9BCC',Sport:'#D97757',Anniversaire:'#C2483A',Boulot:'#5E5CA8',Congé:'#C9A15E',Perso:'#9A7BC0',Santé:'#4FA39A',Détente:'#7E9459'};
+const EK={Voyage:'#0A84FF',Sport:'#FF6B2C',Anniversaire:'#FF2D55',Boulot:'#5E5CE6',Congé:'#F5A400',Perso:'#AF52DE',Santé:'#14B8A6',Détente:'#34C759'};
 const SRC_COL=['#34C759','#0A84FF','#FF9500','#AF52DE','#FF2D55','#32ADE6','#FFCC00','#8E8E93'];
 const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['Prune','#7B3FA0'],['Brique','#B8461B'],['Ardoise','#475569']];
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */

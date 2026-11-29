@@ -56,10 +56,10 @@ function planMonth(){
   if(!ui.sel)ui.sel=todayK();
   const td=todayK(),b=new Date();b.setDate(1);b.setMonth(b.getMonth()+ui.pm);
   const y=b.getFullYear(),m=b.getMonth(),lead=(new Date(y,m,1).getDay()+6)%7,dim=new Date(y,m+1,0).getDate(),rows=lead+dim>35?42:35;
-  const cells=[];
+  const cells=[],seen=new Set();
   for(let i=0;i<rows;i++){
     const dt=new Date(y,m,1-lead+i),k=dkey(dt),out=dt.getMonth()!==m,ev=evOn(k),hasW=wOn(k).length>0;
-    const kinds=[...new Set(ev.map(e=>e.kind).concat(hasW?['Sport']:[]))].slice(0,4);
+    const kinds=[...new Set(ev.map(e=>e.kind).concat(hasW?['Sport']:[]))].slice(0,4);kinds.forEach(x=>seen.add(x));
     const trip=ev.find(e=>e.end&&e.date<=k&&k<=e.end);
     const inR=ui.rs&&ui.re&&k>=ui.rs&&k<=ui.re,rcls=inR?' rng'+(k===ui.rs?' rs':'')+(k===ui.re?' re':''):'';
     cells.push(`<button class="mday ${out?'out':''} ${ui.sel===k&&!inR?'sel':''} ${k===td?'tod':''}${rcls}" data-k="${k}" ${ui.sel!==k&&(ev.length||hasW)?`style="background:color-mix(in srgb,${EK[(trip||ev[0]||{kind:'Sport'}).kind]} ${trip?26:14}%,var(--surface))"`:''} data-act="plsel" data-id="${k}"><b>${dt.getDate()}</b><i>${kinds.map(x=>`<u style="background:${ui.sel===k?'#fff':EK[x]}"></u>`).join('')}</i></button>`);
@@ -100,7 +100,7 @@ function planMonth(){
   ${ui.rmode?`<p class="note plhint">${ui.rpick?'Touche le dernier jour.':'Touche le premier jour, puis le dernier.'} Astuce : appui long sur un jour puis glisse.</p>`:''}
   <div class="mhead">${['L','M','M','J','V','S','D'].map(x=>`<span>${x}</span>`).join('')}</div>
   <div class="mgrid">${cells.join('')}</div>
-  <div class="chips" style="margin-top:12px">${Object.entries(EK).map(([k,c])=>`<span class="lg"><span class="dot" style="background:${c}"></span>${k}</span>`).join('')}</div>
+  ${(()=>{const ks=Object.keys(EK).filter(k=>seen.has(k));return ks.length?`<div class="lgrow">${ks.map(k=>`<span class="lg"><span class="dot" style="background:${EK[k]}"></span>${k}</span>`).join('')}</div>`:'';})()}
   ${ui.pm!==0?`<button class="btn btn-ghost" style="width:100%;margin-top:10px;padding:8px" data-act="plm" data-id="0">Revenir à ce mois-ci</button>`:''}
 
   <div class="section-head"><h2 class="section-title cap1">${dLong(sel)}</h2></div>

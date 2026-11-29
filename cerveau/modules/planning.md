@@ -20,6 +20,10 @@ tags: [rythme, module]
 - **Toucher un événement** : le modifier, le dupliquer ou le supprimer.
 - **Balayer la grille** à gauche ou à droite : mois suivant ou précédent.
 
+### Couleurs (29/11)
+- Jour choisi en couleur d'accent de l'ambiance, jour courant entouré, plage multi-jours teintée accent.
+- Types aux couleurs système Apple ; la légende ne montre que les types visibles dans le mois.
+
 Un jour de congé ou de voyage n'est pas un jour travaillé : le pointage disparaît.
 
 Related: [Ma journée](ma-journee.md) · [Données](../technique/donnees.md)

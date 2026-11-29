@@ -13,7 +13,7 @@ Un tableau de bord personnel qui me dit, chaque jour, si je suis dans mon rythme
 - **Personnelle et locale** : les données restent dans le téléphone, pas de compte, pas de serveur.
 - **Rapide à remplir** : un geste pour pointer, un geste pour noter une séance, des imports automatiques (Excel des heures, fiches de paie PDF, pas de l'app Santé).
 - **Un miroir, pas un coach envahissant** : elle montre l'évolution (max, poids, épargne) sans me noyer de chiffres.
-- **Sobre et mature** : style pro, palette chaude crème et terracotta, icônes au trait.
+- **Sobre et mature** : style pro, verre liquide et six ambiances (la palette crème et terracotta d'origine a été remplacée le 03/11), icônes au trait.
 
 ## Ce que l'app n'est pas
 - Pas un réseau social : le système d'amis a été retiré.

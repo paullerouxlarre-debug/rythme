@@ -24,6 +24,7 @@ Les règles que toute évolution doit respecter. Si une demande les contredit, l
 ## Style
 - **Verre liquide** (v4, 03/11) : panneaux translucides flous sur un fond à halos de couleur, coins très ronds, barre d'onglets flottante, police système (SF Pro sur iPhone).
 - **Six ambiances** au choix dans Réglages : claires Lilas, Aube, Lagon, Brume ; sombres Minuit, Forêt. En mode Auto, l'ambiance claire le jour et la sombre le soir, selon l'iPhone.
+- **Bandeau du haut (29/11)** : voile givré couleur du fond de l'ambiance, jamais un bloc saturé. Voir [la décision](decisions/2026-11-29-bandeau-planning-couleurs.md).
 - Chaque ambiance a trois couleurs d'anneaux (Bouger, Séances, Boulot) et une couleur profonde pour les cartes de résumé et les boutons.
 - Accessibilité : texte de base 16 px, rien sous 12 px, contrastes AA, cibles tactiles de 44 px minimum.
 - Mouvement façon Apple (v4.1) : ressorts courts, entrées de cartes échelonnées, anneaux et barres qui se remplissent, chiffres qui défilent, pastille d'onglet qui glisse, feuilles qui montent. Toujours moins d'une seconde, jamais d'écran de démarrage ni de confettis, et tout s'arrête si l'iPhone demande de réduire les animations.

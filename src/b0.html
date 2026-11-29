@@ -562,8 +562,9 @@ details.wdet[open] summary ~ *{ animation:rise .4s var(--spring) both; }
    translucide) ; une bande teintée et floutée garde l'heure et la batterie
    lisibles, au-dessus de tout, même des Réglages.
    ===================================================================== */
-:root[data-skin]{ --sbar:linear-gradient(180deg,color-mix(in srgb,var(--deep) 68%,transparent) 0,color-mix(in srgb,var(--deep) 52%,transparent) 72%,transparent 100%); }
-:root[data-skin=minuit],:root[data-skin=foret]{ --sbar:linear-gradient(180deg,color-mix(in srgb,var(--base) 80%,transparent) 0,color-mix(in srgb,var(--base) 70%,transparent) 72%,transparent 100%); }
+/* v6.1 : un seul voile givré, couleur du fond de l'ambiance (plus de bloc saturé) :
+   il se fond dans la barre de titre et garde l'heure lisible, en clair comme en sombre. */
+:root[data-skin]{ --sbar:linear-gradient(180deg,color-mix(in srgb,var(--base) 80%,transparent) 0,color-mix(in srgb,var(--base) 58%,transparent) 72%,transparent 100%); }
 body::before{ height:calc(env(safe-area-inset-top,0px) * 1.25); background:var(--sbar); -webkit-backdrop-filter:blur(16px) saturate(160%); backdrop-filter:blur(16px) saturate(160%); -webkit-mask-image:linear-gradient(180deg,#000 72%,transparent); mask-image:linear-gradient(180deg,#000 72%,transparent); z-index:150; pointer-events:none; }
 .ctitle{ padding-top:calc(env(safe-area-inset-top,0px) + 12px); }
 /* bulle de confirmation : largeur réelle du texte, une ou deux lignes au plus */
@@ -769,6 +770,15 @@ details.setg[open]>:not(summary){ animation:rise .4s var(--spring) both; }
 input[type=file]{ min-height:44px; padding:10px 0; }
 .bdg{ font-size:12px; }
 @media (prefers-reduced-motion:reduce){ .fb-pulse,.fb-swap,#main.enter>*{ animation:none!important; } }
+/* ===== v6.1 : planning aux couleurs de l'ambiance ===== */
+.mday.sel,.daycell.tod{ background:var(--accent)!important; color:#fff; border-color:transparent; }
+.daycell.tod span{ color:#fff; opacity:.8; }
+.mday.tod:not(.sel){ border:2px solid var(--accent-ink); }
+.mday.tod:not(.sel) b{ color:var(--accent-ink); font-weight:700; }
+.mday.rng{ background:color-mix(in srgb,var(--accent) 18%,var(--glass))!important; border-color:color-mix(in srgb,var(--accent) 40%,transparent); }
+.mday.rs,.mday.re{ background:var(--accent)!important; }
+.mday.out b{ font-weight:500; }
+.lgrow{ display:flex; flex-wrap:wrap; gap:6px 4px; margin-top:12px; }
 </style>
 </head>
 <body>
