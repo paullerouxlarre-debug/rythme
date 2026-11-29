@@ -28,10 +28,11 @@ V.today=function(){
   const r3=ctx.work?{p:wmn/wtg,c1:'#FFFFFF',k:'Boulot',v:fmtH(wmn)+' / '+fmtH(wtg)}:{p:pl.length?pld/pl.length:1,c1:'#FFFFFF',k:'Planning',v:pld+' / '+pl.length};
   const RG=[{p:g?min/g:0,c1:'#FFC078',k:'Bouger',v:min+' / '+g+' min'},{p:S.goals.weekSessions?wsess.length/S.goals.weekSessions:0,c1:'#8CE99A',k:'Séances',v:wsess.length+' / '+S.goals.weekSessions+' cette sem.'},r3];
   RG.forEach(r=>r.c2=r.c1);
+  ui.say=sayable(['Aujourd\'hui, '+dtxt,...RG.map(r=>r.k+' : '+r.v),ev0.length?'Au planning : '+ev0.map(e=>(e.time?e.time.replace(':',' heures ')+', ':'')+e.title).join(', '):'Rien de prévu au planning',ev1.length?'Demain : '+ev1.map(e=>e.title).join(', '):'',streak()?'Série de '+streak()+' jours':''].filter(Boolean).join('. ')+'.');
   return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}</p>
   ${dueBanner()}
   <div class="hero2 tday"><div class="tday-top"><div class="tsum">${RG.map(r=>`<div><small><i style="background:${r.c1}"></i>${r.k}</small><b>${esc(r.v)}</b></div>`).join('')}</div>${actRings(RG,112)}</div>
-    <div class="chips" style="margin-top:14px"><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div></div>
+    <div class="chips" style="margin-top:14px"><button class="chip say ${ui.saying?'on':''}" data-act="say" aria-pressed="${!!ui.saying}" aria-label="Écouter le résumé de ma journée"><span class="wv" aria-hidden="true"><i></i><i></i><i></i></span><span>${ui.saying?'Stop':'Écouter'}</span></button><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div></div>
 
   ${workCard()}
 

@@ -84,7 +84,7 @@ try{
 }catch(e){}
 R.prefs=Object.assign({accent:ACCENTS[0][1],theme:'auto'},R.prefs||{});
 if(!R.prefs.v3){R.prefs.v3=1;R.prefs.accent=ACCENTS[0][1];}
-R.prefs=Object.assign({skinL:'lilas',skinD:'minuit'},R.prefs);
+R.prefs=Object.assign({skinL:'lilas',skinD:'minuit',fs:1,hc:0,rm:'auto',warm:0},R.prefs);
 if(!R.profiles||!R.profiles.length)R.profiles=[{id:uid(),name:'Moi',data:blank()}];
 if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;
 function useProfile(){const p=R.profiles.find(p=>p.id===R.active);p.data=migrate(p.data);S=p.data;}
@@ -98,8 +98,27 @@ function applyPrefs(){
   const sk=SKINS.find(x=>x[0]===(dark?p.skinD:p.skinL))||SKINS[dark?4:0];
   r.style.removeProperty('--accent');
   r.setAttribute('data-theme',dark?'dark':'light');r.setAttribute('data-skin',sk[0]);
+  r.style.setProperty('--fs',p.fs||1);
+  r.toggleAttribute('data-hc',!!p.hc);
+  r.toggleAttribute('data-fsl',(p.fs||1)>=1.2);
+  if(p.rm==='reduce')r.setAttribute('data-rm','reduce');else r.removeAttribute('data-rm');
+  warmTick();
   R._bar=sk[3];syncBar();
 }
+/* animations réduites : réglage de l'app ou de l'iPhone */
+const reduceMo=()=>R.prefs.rm==='reduce'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* lumière douce le soir : voile chaud de 21 h à 6 h */
+const warmNow=()=>{const h=new Date().getHours();return h>=21||h<6;};
+function warmTick(){document.documentElement.toggleAttribute('data-warm',!!R.prefs.warm&&warmNow());}
+setInterval(warmTick,60000);
+/* lecture à voix haute */
+function speakText(txt,done){
+  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return false;
+  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=1.02;
+  const v=ss.getVoices().find(v=>/^fr/i.test(v.lang)&&/Thomas|Amélie|Audrey|Marie|Daniel/i.test(v.name))||ss.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>done&&done();ss.speak(u);return true;
+}
+const sayable=s=>String(s).replace(/(\d+)\s*\/\s*(\d+)/g,'$1 sur $2').replace(/\bsem\./g,'semaine').replace(/\bmin\b/g,'minutes').replace(/(\d)h(\d\d)/g,'$1 heures $2').replace(/(\d)h\b/g,'$1 heures');
 /* couleur de la barre d'état de l'iPhone : celle du fond de l'ambiance, assombrie quand une fenêtre est ouverte */
 function syncBar(){
   const base=R._bar||'#F2F3F6',dim=!!document.querySelector('#cfm:not(.out)');

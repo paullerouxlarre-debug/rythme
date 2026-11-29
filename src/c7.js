@@ -16,6 +16,14 @@ function sheetInner(){
   <div class="card">${[[0,'Ambiance claire',pf.skinL],[1,'Ambiance sombre',pf.skinD]].map(([d,l,cur])=>`<div class="field" style="margin-bottom:14px"><label>${l}</label><div class="skins">${SKINS.filter(x=>x[4]===d).map(([id,n,h,b])=>`<button class="skin ${cur===id?'on':''}" data-act="skin" data-id="${id}" aria-pressed="${cur===id}"><i style="background:radial-gradient(circle at 30% 30%,${h} 0,transparent 70%),${b}"></i><span>${n}</span></button>`).join('')}</div></div>`).join('')}
     <div class="field" style="margin-top:14px"><label>Mode</label><div class="seg" style="margin:0">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button class="${pf.theme===k?'on':''}" data-act="theme" data-id="${k}">${l}</button>`).join('')}</div></div></div>
 
+  <div class="sublabel">Confort</div>
+  <div class="card">
+    <div class="field" style="margin:0"><label>Taille du texte</label>
+      <div class="fsprev" style="--fsp:${pf.fs||1}"><b>Aa</b><span>${{1:'Standard',1.1:'Grand',1.2:'Très grand',1.32:'Maxi'}[pf.fs||1]}</span></div>
+      <div class="seg" style="margin:0">${[[1,'A'],[1.1,'A+'],[1.2,'A++'],[1.32,'A+++']].map(([k,l])=>`<button class="${(pf.fs||1)===k?'on':''}" data-act="fs" data-id="${k}" aria-pressed="${(pf.fs||1)===k}" aria-label="Taille ${l}">${l}</button>`).join('')}</div></div>
+    <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div>
+    <p class="note" style="margin:8px 0 0">Sur la carte Aujourd'hui, touche « Écouter » pour entendre le résumé de ta journée.</p></div>
+
   <div class="sublabel">Objectifs</div>
   <div class="card"><div class="form-grid">
     <div class="field"><label>Sport par jour (min)</label><input type="number" inputmode="numeric" value="${S.goals.dayMin}" data-goal="dayMin"></div>
@@ -190,7 +198,7 @@ function render(){
   const chg=key!==lastKey;
   main.className=chg?'enter':'';ui._dir=0;
   if(chg){clearTimeout(_en);_en=setTimeout(()=>{main.className='';},1200);}
-  if(chg&&!matchMedia('(prefers-reduced-motion: reduce)').matches)animateCounts();
+  if(chg&&!reduceMo())animateCounts();
   lastKey=key;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id===ui.tab));
   if(ui.tab==='money'&&ui.money==='immo')simUpdate();
@@ -229,6 +237,9 @@ document.addEventListener('click',e=>{
   if(a==='closeset'){ui.sheet=false;ui.open.delp=false;ui.msg='';renderSheet();return;}
   if(a==='skin'){const sk=SKINS.find(x=>x[0]===id);if(!sk)return;if(sk[4])R.prefs.skinD=id;else R.prefs.skinL=id;if(R.prefs.theme!=='auto')R.prefs.theme=sk[4]?'dark':'light';applyPrefs();save();renderSheet();render();return;}
   if(a==='accent'){R.prefs.accent=id;applyPrefs();save();renderSheet();render();return;}
+  if(a==='fs'){R.prefs.fs=+id||1;applyPrefs();save();renderSheet();render();return;}
+  if(a==='pref'){const p=R.prefs;if(id==='hc')p.hc=p.hc?0:1;else if(id==='rmt')p.rm=p.rm==='reduce'?'auto':'reduce';else if(id==='warm'){p.warm=p.warm?0:1;if(p.warm&&!warmNow())toast('Actif de 21 h à 6 h');}applyPrefs();save();renderSheet();return;}
+  if(a==='say'){if(ui.saying){speechSynthesis.cancel();ui.saying=false;render();return;}const ok=speakText(ui.say||'',()=>{ui.saying=false;const b=document.querySelector('.chip.say');if(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');b.querySelector('span:last-child').textContent='Écouter';}});if(!ok){toast('Lecture vocale indisponible ici');return;}ui.saying=true;render();return;}
   if(a==='theme'){R.prefs.theme=id;applyPrefs();save();renderSheet();return;}
   if(a==='switchprof'){R.active=id;afterProfile();return;}
   if(a==='renprof'){const n=val('pr-name').trim();if(!n)return;R.profiles.find(p=>p.id===R.active).name=n;save();renderSheet();render();return;}

@@ -612,6 +612,42 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 .stxl{ display:flex; gap:14px; justify-content:center; font-size:12px; color:var(--muted); margin-top:2px; }
 .stxl i{ display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
 @media (prefers-reduced-motion:reduce){ .stx{ animation:none; } }
+
+/* =====================================================================
+   Confort : taille du texte, contraste renforcé, animations, lumière douce le soir.
+   Réglages > Confort. Tout est local et réversible.
+   ===================================================================== */
+.app,.sheet-in{ zoom:var(--fs,1); }
+:root[data-rm="reduce"] *,:root[data-rm="reduce"] *::before,:root[data-rm="reduce"] *::after{ transition:none!important; animation:none!important; }
+:root[data-hc]{ --muted:color-mix(in srgb,var(--text) 84%,transparent); --faint:color-mix(in srgb,var(--text) 70%,transparent); --sep:color-mix(in srgb,var(--text) 22%,transparent); --edge:color-mix(in srgb,var(--text) 26%,transparent); --glass:var(--panel); --glass-hi:var(--panel); }
+:root[data-hc][data-skin]{ --surface:var(--panel); --border:var(--edge); --muted:color-mix(in srgb,var(--text) 84%,transparent); --faint:color-mix(in srgb,var(--text) 70%,transparent); --sep:color-mix(in srgb,var(--text) 22%,transparent); }
+:root[data-hc] .bgfx{ opacity:.3; }
+:root[data-hc] .card,:root[data-hc] .row-list,:root[data-hc] .form-panel,:root[data-hc] .stat.box,:root[data-hc] .toolrow,:root[data-hc] .qtile,:root[data-hc] .tile,:root[data-hc] .iconbtn,:root[data-hc] .navbtn,:root[data-hc] .avbtn,:root[data-hc] .chip,:root[data-hc] nav.tabbar{ -webkit-backdrop-filter:none; backdrop-filter:none; border-width:1.5px; }
+:root[data-hc] nav.tabbar{ background:var(--panel); }
+:root[data-hc] .hero2{ background:color-mix(in srgb,var(--deep) 100%,#000 18%); -webkit-backdrop-filter:none; backdrop-filter:none; }
+:root[data-hc] .section-sub,:root[data-hc] .row-sub,:root[data-hc] .note,:root[data-hc] .pdate,:root[data-hc] .greeting{ font-weight:600; }
+:root[data-hc] .btn-ghost{ outline:1.5px solid color-mix(in srgb,var(--accent-ink) 55%,transparent); outline-offset:-1.5px; }
+:root[data-fsl] .arings{ width:84px; height:84px; }
+:root[data-fsl] .tsum b{ white-space:normal; font-size:17px; line-height:1.2; }
+#warm{ position:fixed; inset:0; z-index:9998; pointer-events:none; background:#FF9A3C; mix-blend-mode:multiply; opacity:0; transition:opacity 1.2s ease; }
+:root[data-warm] #warm{ opacity:.16; }
+:root[data-warm][data-theme="dark"] #warm{ opacity:.22; }
+/* interrupteur façon iOS */
+.tglrow{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:6px 0; }
+.tglrow + .tglrow{ border-top:1px solid var(--sep); }
+.tglrow .tx{ min-width:0; } .tglrow .tx b{ display:block; font-size:16px; font-weight:600; } .tglrow .tx small{ display:block; font-size:13px; color:var(--muted); margin-top:2px; line-height:1.35; }
+.tgl{ flex:none; width:51px; height:31px; border-radius:999px; border:none; padding:2px; background:var(--surface-3); position:relative; transition:background .25s; }
+.tgl::after{ content:""; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.22); transition:transform .3s var(--ease); }
+.tgl[aria-checked="true"]{ background:var(--positive); }
+.tgl[aria-checked="true"]::after{ transform:translateX(20px); }
+.fsprev{ display:flex; align-items:baseline; gap:10px; margin:2px 0 10px; color:var(--muted); font-size:14px; }
+.fsprev b{ font-size:calc(17px * var(--fsp,1)); color:var(--text); font-weight:650; transition:font-size .2s; }
+.chip.say{ display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; color:#fff; background:rgba(255,255,255,.2); font-weight:600; }
+.chip.say.on{ background:#fff; color:var(--deep); }
+.chip.say .wv{ display:inline-flex; gap:2px; align-items:center; height:12px; }
+.chip.say .wv i{ width:2.5px; height:4px; border-radius:2px; background:currentColor; }
+.chip.say.on .wv i{ animation:wv .8s ease-in-out infinite; } .chip.say.on .wv i:nth-child(2){ animation-delay:.15s; } .chip.say.on .wv i:nth-child(3){ animation-delay:.3s; }
+@keyframes wv{ 50%{ height:12px; } }
 </style>
 </head>
 <body>
@@ -635,4 +671,5 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 </div></nav>
 <div class="fx" id="fx" role="status" aria-live="polite"></div>
 <div id="sheet"></div>
+<div id="warm" aria-hidden="true"></div>
 <script>

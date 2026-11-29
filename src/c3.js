@@ -1,7 +1,7 @@
 
 /* ================= retours visuels ================= */
 function burst(x,y){ /* onde discrète depuis le point touché, façon iOS */
-  const fx=$('#fx');if(!fx||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const fx=$('#fx');if(!fx||reduceMo())return;
   if(x==null){x=innerWidth/2;y=innerHeight/2;}
   const r=document.createElement('i');r.className='pring';r.style.left=x+'px';r.style.top=y+'px';fx.appendChild(r);setTimeout(()=>r.remove(),700);
 }

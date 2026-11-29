@@ -622,6 +622,42 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 .stxl{ display:flex; gap:14px; justify-content:center; font-size:12px; color:var(--muted); margin-top:2px; }
 .stxl i{ display:inline-block; width:9px; height:9px; border-radius:3px; margin-right:5px; vertical-align:-1px; }
 @media (prefers-reduced-motion:reduce){ .stx{ animation:none; } }
+
+/* =====================================================================
+   Confort : taille du texte, contraste renforcé, animations, lumière douce le soir.
+   Réglages > Confort. Tout est local et réversible.
+   ===================================================================== */
+.app,.sheet-in{ zoom:var(--fs,1); }
+:root[data-rm="reduce"] *,:root[data-rm="reduce"] *::before,:root[data-rm="reduce"] *::after{ transition:none!important; animation:none!important; }
+:root[data-hc]{ --muted:color-mix(in srgb,var(--text) 84%,transparent); --faint:color-mix(in srgb,var(--text) 70%,transparent); --sep:color-mix(in srgb,var(--text) 22%,transparent); --edge:color-mix(in srgb,var(--text) 26%,transparent); --glass:var(--panel); --glass-hi:var(--panel); }
+:root[data-hc][data-skin]{ --surface:var(--panel); --border:var(--edge); --muted:color-mix(in srgb,var(--text) 84%,transparent); --faint:color-mix(in srgb,var(--text) 70%,transparent); --sep:color-mix(in srgb,var(--text) 22%,transparent); }
+:root[data-hc] .bgfx{ opacity:.3; }
+:root[data-hc] .card,:root[data-hc] .row-list,:root[data-hc] .form-panel,:root[data-hc] .stat.box,:root[data-hc] .toolrow,:root[data-hc] .qtile,:root[data-hc] .tile,:root[data-hc] .iconbtn,:root[data-hc] .navbtn,:root[data-hc] .avbtn,:root[data-hc] .chip,:root[data-hc] nav.tabbar{ -webkit-backdrop-filter:none; backdrop-filter:none; border-width:1.5px; }
+:root[data-hc] nav.tabbar{ background:var(--panel); }
+:root[data-hc] .hero2{ background:color-mix(in srgb,var(--deep) 100%,#000 18%); -webkit-backdrop-filter:none; backdrop-filter:none; }
+:root[data-hc] .section-sub,:root[data-hc] .row-sub,:root[data-hc] .note,:root[data-hc] .pdate,:root[data-hc] .greeting{ font-weight:600; }
+:root[data-hc] .btn-ghost{ outline:1.5px solid color-mix(in srgb,var(--accent-ink) 55%,transparent); outline-offset:-1.5px; }
+:root[data-fsl] .arings{ width:84px; height:84px; }
+:root[data-fsl] .tsum b{ white-space:normal; font-size:17px; line-height:1.2; }
+#warm{ position:fixed; inset:0; z-index:9998; pointer-events:none; background:#FF9A3C; mix-blend-mode:multiply; opacity:0; transition:opacity 1.2s ease; }
+:root[data-warm] #warm{ opacity:.16; }
+:root[data-warm][data-theme="dark"] #warm{ opacity:.22; }
+/* interrupteur façon iOS */
+.tglrow{ display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:48px; padding:6px 0; }
+.tglrow + .tglrow{ border-top:1px solid var(--sep); }
+.tglrow .tx{ min-width:0; } .tglrow .tx b{ display:block; font-size:16px; font-weight:600; } .tglrow .tx small{ display:block; font-size:13px; color:var(--muted); margin-top:2px; line-height:1.35; }
+.tgl{ flex:none; width:51px; height:31px; border-radius:999px; border:none; padding:2px; background:var(--surface-3); position:relative; transition:background .25s; }
+.tgl::after{ content:""; position:absolute; top:2px; left:2px; width:27px; height:27px; border-radius:50%; background:#fff; box-shadow:0 2px 6px rgba(0,0,0,.22); transition:transform .3s var(--ease); }
+.tgl[aria-checked="true"]{ background:var(--positive); }
+.tgl[aria-checked="true"]::after{ transform:translateX(20px); }
+.fsprev{ display:flex; align-items:baseline; gap:10px; margin:2px 0 10px; color:var(--muted); font-size:14px; }
+.fsprev b{ font-size:calc(17px * var(--fsp,1)); color:var(--text); font-weight:650; transition:font-size .2s; }
+.chip.say{ display:inline-flex; align-items:center; gap:6px; border:none; cursor:pointer; color:#fff; background:rgba(255,255,255,.2); font-weight:600; }
+.chip.say.on{ background:#fff; color:var(--deep); }
+.chip.say .wv{ display:inline-flex; gap:2px; align-items:center; height:12px; }
+.chip.say .wv i{ width:2.5px; height:4px; border-radius:2px; background:currentColor; }
+.chip.say.on .wv i{ animation:wv .8s ease-in-out infinite; } .chip.say.on .wv i:nth-child(2){ animation-delay:.15s; } .chip.say.on .wv i:nth-child(3){ animation-delay:.3s; }
+@keyframes wv{ 50%{ height:12px; } }
 </style>
 </head>
 <body>
@@ -645,6 +681,7 @@ body::after{ content:""; position:fixed; left:0; right:0; bottom:0; height:calc(
 </div></nav>
 <div class="fx" id="fx" role="status" aria-live="polite"></div>
 <div id="sheet"></div>
+<div id="warm" aria-hidden="true"></div>
 <script>
 (function(){
 "use strict";
@@ -684,7 +721,7 @@ const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['P
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */
 const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1]];
 const KEY='rythme_v4';
-const BUILD='05/11 23:01';
+const BUILD='29/11 22:10';
 
 const blankGame=()=>({pts:0,life:0,taps:0,skin:0,skins:[0],claimed:{},myg:[],mig:0,chest:{last:'',streak:0,best:0},own:[],eq:{head:'',face:'',bg:''},badges:{},circle:0,wb:'',sprint:{day:'',plays:0,best:0},goal:{wT:'',wS:'',dT:'',dFrom:''}});
 const blank=()=>({lines:[],ret:{ETF:6.5,Actions:8,Crypto:12},spread:{ETF:2.5,Actions:3.5,Crypto:8},dca:0,scen:null,
@@ -732,7 +769,7 @@ try{
 }catch(e){}
 R.prefs=Object.assign({accent:ACCENTS[0][1],theme:'auto'},R.prefs||{});
 if(!R.prefs.v3){R.prefs.v3=1;R.prefs.accent=ACCENTS[0][1];}
-R.prefs=Object.assign({skinL:'lilas',skinD:'minuit'},R.prefs);
+R.prefs=Object.assign({skinL:'lilas',skinD:'minuit',fs:1,hc:0,rm:'auto',warm:0},R.prefs);
 if(!R.profiles||!R.profiles.length)R.profiles=[{id:uid(),name:'Moi',data:blank()}];
 if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;
 function useProfile(){const p=R.profiles.find(p=>p.id===R.active);p.data=migrate(p.data);S=p.data;}
@@ -746,8 +783,27 @@ function applyPrefs(){
   const sk=SKINS.find(x=>x[0]===(dark?p.skinD:p.skinL))||SKINS[dark?4:0];
   r.style.removeProperty('--accent');
   r.setAttribute('data-theme',dark?'dark':'light');r.setAttribute('data-skin',sk[0]);
+  r.style.setProperty('--fs',p.fs||1);
+  r.toggleAttribute('data-hc',!!p.hc);
+  r.toggleAttribute('data-fsl',(p.fs||1)>=1.2);
+  if(p.rm==='reduce')r.setAttribute('data-rm','reduce');else r.removeAttribute('data-rm');
+  warmTick();
   R._bar=sk[3];syncBar();
 }
+/* animations réduites : réglage de l'app ou de l'iPhone */
+const reduceMo=()=>R.prefs.rm==='reduce'||matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* lumière douce le soir : voile chaud de 21 h à 6 h */
+const warmNow=()=>{const h=new Date().getHours();return h>=21||h<6;};
+function warmTick(){document.documentElement.toggleAttribute('data-warm',!!R.prefs.warm&&warmNow());}
+setInterval(warmTick,60000);
+/* lecture à voix haute */
+function speakText(txt,done){
+  const ss=window.speechSynthesis;if(!ss||!window.SpeechSynthesisUtterance)return false;
+  ss.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='fr-FR';u.rate=1.02;
+  const v=ss.getVoices().find(v=>/^fr/i.test(v.lang)&&/Thomas|Amélie|Audrey|Marie|Daniel/i.test(v.name))||ss.getVoices().find(v=>/^fr/i.test(v.lang));if(v)u.voice=v;
+  u.onend=u.onerror=()=>done&&done();ss.speak(u);return true;
+}
+const sayable=s=>String(s).replace(/(\d+)\s*\/\s*(\d+)/g,'$1 sur $2').replace(/\bsem\./g,'semaine').replace(/\bmin\b/g,'minutes').replace(/(\d)h(\d\d)/g,'$1 heures $2').replace(/(\d)h\b/g,'$1 heures');
 /* couleur de la barre d'état de l'iPhone : celle du fond de l'ambiance, assombrie quand une fenêtre est ouverte */
 function syncBar(){
   const base=R._bar||'#F2F3F6',dim=!!document.querySelector('#cfm:not(.out)');
@@ -1159,7 +1215,7 @@ function nextStep(rec){rec=rec||{};return PSTEPS.find(s=>!rec[s[0]]);}
 
 /* ================= retours visuels ================= */
 function burst(x,y){ /* onde discrète depuis le point touché, façon iOS */
-  const fx=$('#fx');if(!fx||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const fx=$('#fx');if(!fx||reduceMo())return;
   if(x==null){x=innerWidth/2;y=innerHeight/2;}
   const r=document.createElement('i');r.className='pring';r.style.left=x+'px';r.style.top=y+'px';fx.appendChild(r);setTimeout(()=>r.remove(),700);
 }
@@ -1223,10 +1279,11 @@ V.today=function(){
   const r3=ctx.work?{p:wmn/wtg,c1:'#FFFFFF',k:'Boulot',v:fmtH(wmn)+' / '+fmtH(wtg)}:{p:pl.length?pld/pl.length:1,c1:'#FFFFFF',k:'Planning',v:pld+' / '+pl.length};
   const RG=[{p:g?min/g:0,c1:'#FFC078',k:'Bouger',v:min+' / '+g+' min'},{p:S.goals.weekSessions?wsess.length/S.goals.weekSessions:0,c1:'#8CE99A',k:'Séances',v:wsess.length+' / '+S.goals.weekSessions+' cette sem.'},r3];
   RG.forEach(r=>r.c2=r.c1);
+  ui.say=sayable(['Aujourd\'hui, '+dtxt,...RG.map(r=>r.k+' : '+r.v),ev0.length?'Au planning : '+ev0.map(e=>(e.time?e.time.replace(':',' heures ')+', ':'')+e.title).join(', '):'Rien de prévu au planning',ev1.length?'Demain : '+ev1.map(e=>e.title).join(', '):'',streak()?'Série de '+streak()+' jours':''].filter(Boolean).join('. ')+'.');
   return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}</p>
   ${dueBanner()}
   <div class="hero2 tday"><div class="tday-top"><div class="tsum">${RG.map(r=>`<div><small><i style="background:${r.c1}"></i>${r.k}</small><b>${esc(r.v)}</b></div>`).join('')}</div>${actRings(RG,112)}</div>
-    <div class="chips" style="margin-top:14px"><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div></div>
+    <div class="chips" style="margin-top:14px"><button class="chip say ${ui.saying?'on':''}" data-act="say" aria-pressed="${!!ui.saying}" aria-label="Écouter le résumé de ma journée"><span class="wv" aria-hidden="true"><i></i><i></i><i></i></span><span>${ui.saying?'Stop':'Écouter'}</span></button><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div></div>
 
   ${workCard()}
 
@@ -2552,6 +2609,14 @@ function sheetInner(){
   <div class="card">${[[0,'Ambiance claire',pf.skinL],[1,'Ambiance sombre',pf.skinD]].map(([d,l,cur])=>`<div class="field" style="margin-bottom:14px"><label>${l}</label><div class="skins">${SKINS.filter(x=>x[4]===d).map(([id,n,h,b])=>`<button class="skin ${cur===id?'on':''}" data-act="skin" data-id="${id}" aria-pressed="${cur===id}"><i style="background:radial-gradient(circle at 30% 30%,${h} 0,transparent 70%),${b}"></i><span>${n}</span></button>`).join('')}</div></div>`).join('')}
     <div class="field" style="margin-top:14px"><label>Mode</label><div class="seg" style="margin:0">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button class="${pf.theme===k?'on':''}" data-act="theme" data-id="${k}">${l}</button>`).join('')}</div></div></div>
 
+  <div class="sublabel">Confort</div>
+  <div class="card">
+    <div class="field" style="margin:0"><label>Taille du texte</label>
+      <div class="fsprev" style="--fsp:${pf.fs||1}"><b>Aa</b><span>${{1:'Standard',1.1:'Grand',1.2:'Très grand',1.32:'Maxi'}[pf.fs||1]}</span></div>
+      <div class="seg" style="margin:0">${[[1,'A'],[1.1,'A+'],[1.2,'A++'],[1.32,'A+++']].map(([k,l])=>`<button class="${(pf.fs||1)===k?'on':''}" data-act="fs" data-id="${k}" aria-pressed="${(pf.fs||1)===k}" aria-label="Taille ${l}">${l}</button>`).join('')}</div></div>
+    <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div>
+    <p class="note" style="margin:8px 0 0">Sur la carte Aujourd'hui, touche « Écouter » pour entendre le résumé de ta journée.</p></div>
+
   <div class="sublabel">Objectifs</div>
   <div class="card"><div class="form-grid">
     <div class="field"><label>Sport par jour (min)</label><input type="number" inputmode="numeric" value="${S.goals.dayMin}" data-goal="dayMin"></div>
@@ -2726,7 +2791,7 @@ function render(){
   const chg=key!==lastKey;
   main.className=chg?'enter':'';ui._dir=0;
   if(chg){clearTimeout(_en);_en=setTimeout(()=>{main.className='';},1200);}
-  if(chg&&!matchMedia('(prefers-reduced-motion: reduce)').matches)animateCounts();
+  if(chg&&!reduceMo())animateCounts();
   lastKey=key;
   document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('on',t.dataset.id===ui.tab));
   if(ui.tab==='money'&&ui.money==='immo')simUpdate();
@@ -2765,6 +2830,9 @@ document.addEventListener('click',e=>{
   if(a==='closeset'){ui.sheet=false;ui.open.delp=false;ui.msg='';renderSheet();return;}
   if(a==='skin'){const sk=SKINS.find(x=>x[0]===id);if(!sk)return;if(sk[4])R.prefs.skinD=id;else R.prefs.skinL=id;if(R.prefs.theme!=='auto')R.prefs.theme=sk[4]?'dark':'light';applyPrefs();save();renderSheet();render();return;}
   if(a==='accent'){R.prefs.accent=id;applyPrefs();save();renderSheet();render();return;}
+  if(a==='fs'){R.prefs.fs=+id||1;applyPrefs();save();renderSheet();render();return;}
+  if(a==='pref'){const p=R.prefs;if(id==='hc')p.hc=p.hc?0:1;else if(id==='rmt')p.rm=p.rm==='reduce'?'auto':'reduce';else if(id==='warm'){p.warm=p.warm?0:1;if(p.warm&&!warmNow())toast('Actif de 21 h à 6 h');}applyPrefs();save();renderSheet();return;}
+  if(a==='say'){if(ui.saying){speechSynthesis.cancel();ui.saying=false;render();return;}const ok=speakText(ui.say||'',()=>{ui.saying=false;const b=document.querySelector('.chip.say');if(b){b.classList.remove('on');b.setAttribute('aria-pressed','false');b.querySelector('span:last-child').textContent='Écouter';}});if(!ok){toast('Lecture vocale indisponible ici');return;}ui.saying=true;render();return;}
   if(a==='theme'){R.prefs.theme=id;applyPrefs();save();renderSheet();return;}
   if(a==='switchprof'){R.active=id;afterProfile();return;}
   if(a==='renprof'){const n=val('pr-name').trim();if(!n)return;R.profiles.find(p=>p.id===R.active).name=n;save();renderSheet();render();return;}
