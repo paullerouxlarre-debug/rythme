@@ -779,6 +779,34 @@ input[type=file]{ min-height:44px; padding:10px 0; }
 .mday.rs,.mday.re{ background:var(--accent)!important; }
 .mday.out b{ font-weight:500; }
 .lgrow{ display:flex; flex-wrap:wrap; gap:6px 4px; margin-top:12px; }
+/* ===== v7 : Planning, Miroir de la journée et calendrier continu ===== */
+.plm .prec{ margin-top:16px; padding-top:14px; border-top:1px solid var(--sep); }
+.prcl{ display:grid; gap:6px; }
+.prc{ display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:9px 12px; border:none; border-radius:14px; background:var(--surface-2); color:var(--text); font:inherit; text-align:left; }
+.prc i{ width:4px; height:22px; border-radius:2px; flex:none; }
+.prc span{ font-size:14px; color:var(--muted); font-weight:600; flex:none; min-width:42px; }
+.prc b{ flex:1; min-width:0; font-size:15px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.prc em{ flex:none; font-style:normal; font-size:12px; font-weight:650; padding:3px 8px; border-radius:999px; background:var(--accent-soft); color:var(--accent-ink); }
+.prc.past{ opacity:.55; } .prc.now{ background:var(--accent-soft); }
+.cal{ position:relative; }
+.calhd{ position:sticky; top:calc(env(safe-area-inset-top,0px) + 44px); z-index:30; margin:0 -16px 4px; padding:10px 16px 6px; background:color-mix(in srgb,var(--base) 90%,transparent); -webkit-backdrop-filter:blur(18px) saturate(160%); backdrop-filter:blur(18px) saturate(160%); -webkit-mask-image:linear-gradient(180deg,#000 85%,transparent); mask-image:linear-gradient(180deg,#000 85%,transparent); }
+.calhd b{ display:block; font-family:var(--font-display); font-size:20px; font-weight:700; letter-spacing:-.01em; margin:0 2px 8px; }
+.calhd .mhead{ margin-bottom:0; }
+.cal .mgrid{ margin-bottom:5px; }
+.mlab{ font-size:15px; font-weight:700; color:var(--accent-ink); margin:14px 2px 6px; }
+.calhd + .calmore + .mlab{ display:none; }
+.mday.alt:not(.sel):not(.rng):not([style]){ background:color-mix(in srgb,var(--glass) 45%,transparent); }
+.mday.past:not(.sel){ opacity:.5; }
+.mday b.one{ font-size:12.5px; font-weight:700; color:var(--accent-ink); white-space:nowrap; }
+.mday.sel b.one{ color:#fff; }
+.calmore{ display:flex; align-items:center; justify-content:center; gap:6px; width:100%; min-height:44px; margin:8px 0; border:1px solid var(--edge); border-radius:999px; background:var(--glass-hi); color:var(--accent-ink); font:inherit; font-size:14.5px; font-weight:600; }
+.calmore.up{ margin:2px 0 6px; color:var(--muted); }
+.pday{ margin:2px 0 12px; padding:12px; border-radius:22px; background:var(--glass); border:1px solid var(--edge); box-shadow:var(--shadow); -webkit-backdrop-filter:var(--blur); backdrop-filter:var(--blur); animation:pdayin .35s var(--spring) both; }
+.pdh{ font-size:16px; font-weight:700; margin:2px 4px 10px; }
+.pday .row-list{ box-shadow:none; }
+.pdadd{ width:100%; margin-top:10px; }
+@keyframes pdayin{ from{ opacity:0; transform:translateY(-6px) scale(.98); } }
+@media (prefers-reduced-motion:reduce){ .pday{ animation:none; } }
 </style>
 </head>
 <body>

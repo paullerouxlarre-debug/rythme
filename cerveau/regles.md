@@ -34,6 +34,7 @@ Les règles que toute évolution doit respecter. Si une demande les contredit, l
 - **Confort (29/11)** : taille du texte, contraste renforcé, animations réduites, lumière douce le soir. (Le bouton « Écouter » a été retiré le même jour : jugé inutile.)
 - **Miroir dans chaque onglet (29/11)** : Sport (semaine comparée aux 8 précédentes au même jour), Nutrition (poids dans la plage des 6 dernières semaines, lu selon l'objectif), Argent (revenus du mois, ou du dernier mois renseigné, comparés aux 12 précédents).
 - Comportement d'app native : pas de zoom, pas de barre de défilement, portrait uniquement. Rebond élastique doux en haut et en bas de page (29/11, à la demande de Paul).
+- **Miroir dans Planning (29/11)** : Miroir de la journée (événements, temps réservé, semaine, comparés aux 8 derniers mêmes jours) et récap du jour ; couleurs neutres. Le calendrier défile en continu depuis la semaine en cours.
 - **UX v6 (29/11)** : pulsation pour confirmer, vues qui grandissent depuis l'élément touché, flou au changement d'état, cartes révélées par masque, fond flouté sous les fenêtres, animation complète seulement à la première ouverture d'une vue, cibles ≥ 44 px, Réglages regroupés. Voir [la décision](decisions/2026-11-29-dix-conseils-ux.md).
 
 ## Contenu

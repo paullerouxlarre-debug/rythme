@@ -25,5 +25,6 @@ Une note par choix structurant : ce qui a été décidé, et pourquoi. Nom de fi
 - [Aujourd'hui v5 : Miroir, Fil, Moments](2026-11-29-miroir-fil-moments.md) : 2026-11-29
 - [Dix conseils UX et contrôle des éléments](2026-11-29-dix-conseils-ux.md) : 2026-11-29
 - [Bandeau givré et planning aux couleurs de l'ambiance](2026-11-29-bandeau-planning-couleurs.md) : 2026-11-29
+- [Planning v7, Miroir de la journée et calendrier continu](2026-11-29-planning-miroir-continu.md) : 2026-11-29
 
 Up: [Accueil](../README.md)
