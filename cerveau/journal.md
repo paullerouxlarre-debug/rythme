@@ -10,6 +10,7 @@ Chaque mise en ligne sur GitHub, de la plus récente à la plus ancienne. Le cod
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-11-29 | [`6d4947b`](https://github.com/paullerouxlarre-debug/rythme/commit/6d4947b) | Aujourd'hui v5 : Miroir (verdict en mots, chaque chiffre situé dans ta normale des 4 semaines), Fil (journée sur une ligne du temps avec « maintenant »), blocs réordonnés selon le moment |
 | 2026-11-29 | [`1441684`](https://github.com/paullerouxlarre-debug/rythme/commit/1441684) | Confort : taille du texte en 4 crans, contraste renforcé (panneaux opaques), réduire les animations, lumière douce le soir (21 h–6 h), bouton « Écouter » qui lit le résumé de la journée |
 | 2026-11-05 | [`3289fe1`](https://github.com/paullerouxlarre-debug/rythme/commit/3289fe1) | Pas : la course est isolée dans les pas Santé (iPhone porté en courant) ; seule la marche compte dans l'objectif sport ; graphique marche / course |
 | 2026-11-05 | [`33bc6fa`](https://github.com/paullerouxlarre-debug/rythme/commit/33bc6fa) | Pas : stats détaillées (moyennes, meilleur jour, série, distance), pas des courses ajoutés au total, synchro auto affichée ; graphiques sans chevauchement entre valeurs et ligne d'objectif, total lisible dans l'anneau |
