@@ -34,7 +34,7 @@ const EK={Voyage:'#0A84FF',Sport:'#FF6B2C',Anniversaire:'#FF2D55',Boulot:'#5E5CE
 const SRC_COL=['#34C759','#0A84FF','#FF9500','#AF52DE','#FF2D55','#32ADE6','#FFCC00','#8E8E93'];
 const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['Prune','#7B3FA0'],['Brique','#B8461B'],['Ardoise','#475569']];
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */
-const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1],['alu','Cadran clair','#F4F5F1','#E7E8E4',0],['cadran','Cadran sombre','#2B2F31','#101213',1]];
+const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1],['alu','Cadran clair','#F4F5F1','#E7E8E4',0],['cadran','Cadran sombre','#2B2F31','#101213',1],['sable','Sable','#EFE8DB','#DDD2C0',0],['sablen','Sable nuit','#251B13','#17110C',1],['graph','Graphite','#EAEEF0','#D8DDE0',0],['graphn','Graphite nuit','#1A1E20','#0D0F10',1]];
 const KEY='rythme_v4';
 const BUILD='__BUILD__';
 
@@ -276,9 +276,12 @@ function mortgage(p){
 const dow=k=>new Date(k+'T12:00').getDay();
 function evOn(k){
   return (S.events||[]).filter(e=>{
+    if((e.ex||[]).includes(k))return false;
     if(e.date===k)return true;
     if(e.end&&e.date<k&&k<=e.end)return true;
     if(e.rep==='w'&&e.date<k&&dow(e.date)===dow(k))return true;
+    if(e.rep==='o'&&e.date<k&&dow(k)>0&&dow(k)<6)return true;
+    if(e.rep==='m'&&e.date<k&&e.date.slice(8)===k.slice(8))return true;
     if(e.rep==='y'&&e.date<k&&e.date.slice(5)===k.slice(5))return true;
     return false;
   }).sort((a,b)=>(a.time||'')<(b.time||'')?-1:(a.time||'')>(b.time||'')?1:0);

@@ -30,6 +30,7 @@ L'app reste **un fichier HTML autonome** servi comme PWA. Depuis la phase 2 de l
 | `c6b.js` | Comportement natif, gestes, défilement, partage |
 | `c6c.js` | Max, analyse, âge physiologique, padel |
 | `c7.js` | Tous les gestionnaires d'actions (`data-act`) |
+| `n3.html` / `c9.js` | Interface 3D (cadre isolé) et son pont vers les données |
 | `c8b.js` | Mes données (coffre), journal d'usage |
 
 ## Conventions

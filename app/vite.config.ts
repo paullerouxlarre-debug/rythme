@@ -10,7 +10,7 @@ import path from 'node:path';
 
 const ROOT = path.resolve(__dirname, '..');
 const SRC = path.join(ROOT, 'src');
-export const LEGACY = ['c1.js','c2.js','c3.js','c4.js','c4b.js','c4c.js','c5.js','c5b.js','c6.js','c6b.js','c6c.js','c8.js','c8b.js','c7.js'];
+export const LEGACY = ['c1.js','c2.js','c3.js','c4.js','c4b.js','c4c.js','c5.js','c5b.js','c6.js','c6b.js','c6c.js','c8.js','c8b.js','c9.js','c7.js'];
 const stamp = (() => { const d = new Date(new Date().toLocaleString('en-US', { timeZone: 'Europe/Paris' })); const p = (n: number) => String(n).padStart(2, '0'); return `${p(d.getDate())}/${p(d.getMonth()+1)} ${p(d.getHours())}:${p(d.getMinutes())}`; })();
 
 /* la page : b0.html sans sa balise <script> finale, plus le module de démarrage */
@@ -21,6 +21,12 @@ function writeIndex() {
   fs.writeFileSync(path.join(__dirname, 'index.html'), b0.slice(0, i) + '<script type="module" src="./src/main.ts"></script>\n</body>\n</html>\n');
 }
 writeIndex();
+
+/* l'interface 3D (src/n3.html) embarquée comme texte, montée dans un cadre par c9.js */
+function n3(): Plugin {
+  const id = 'virtual:n3';
+  return { name: 'rythme-n3', resolveId(s) { return s === id ? '\0' + id : null; }, load(s) { if (s !== '\0' + id) return null; const f = path.join(SRC, 'n3.html'); this.addWatchFile(f); return 'export default ' + JSON.stringify(fs.readFileSync(f, 'utf8')).replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'); } };
+}
 
 /* module virtuel : le code actuel, concaténé dans l'ordre, lancé par start() */
 function legacy(): Plugin {
@@ -39,7 +45,7 @@ function legacy(): Plugin {
 
 export default defineConfig({
   root: __dirname,
-  plugins: [legacy(), svelte(), viteSingleFile()],
+  plugins: [legacy(), n3(), svelte(), viteSingleFile()],
   build: { outDir: path.join(__dirname, '.out'), emptyOutDir: true, target: 'es2022', minify: 'esbuild', modulePreload: { polyfill: false }, reportCompressedSize: false },
   define: { __STAMP__: JSON.stringify(stamp) }
 });

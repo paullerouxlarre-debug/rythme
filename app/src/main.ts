@@ -2,6 +2,7 @@
 import { mount, unmount } from 'svelte';
 import { initStore } from './store';
 import { start } from 'virtual:legacy';
+import n3html from 'virtual:n3';
 import Cadran from './ui/Cadran.svelte';
 
 /* les écrans Svelte vivent dans les vues actuelles : render() prévient avant de redessiner */
@@ -23,4 +24,5 @@ window.__cadran = {
   }
 };
 
+window.__n3html = n3html;
 initStore().catch(() => { /* sans IndexedDB, l'app lit localStorage comme avant */ }).finally(() => start());

@@ -41,6 +41,13 @@ Conseil : Relief avec la ligne de commande d'Affiche.
 - Page séparée `/rythme/3d/`, à la demande de Paul, valeurs inventées ; l'app `/rythme/` n'est pas touchée. `3d/build.py` l'enveloppe depuis `propositions/rythme-3d.html` (local).
 - Les quatre heures en haut de l'accueil, incomprises, sont retirées : l'accueil suit l'heure réelle, l'aperçu des moments est dans Réglages. Le planning suit la date du jour.
 
+## Interface 3D dans l'app (30/11)
+- À la demande de Paul (« modifie direct mon app »), l'interface 3D remplace l'accueil et les onglets de l'app, avec ses vraies données. `src/n3.html` (cadre isolé) ne touche jamais au stockage : tout passe par `src/c9.js` (`window.__n3`).
+- Une valeur absente s'affiche « — » et n'entre dans aucun calcul ; l'historique vient des 12 derniers mois réels.
+- Planning : seuls les champs modifiés d'un événement sont écrits ; nouvelles répétitions (jours ouvrés, chaque mois) et exceptions (`ex`).
+- Les saisies détaillées (séances, fiches de paie, placements, immo, pas) restent les écrans de l'app, aux teintes Sable et Graphite, avec « Retour à Rythme ».
+- Interface classique : Réglages > Données, profils, imports > Interface 3D > Couper (`prefs.n3 = 0`, anciennes ambiances rendues).
+
 Related: [Proposition précédente](2026-11-30-refonte-proposition.md) · [Coffre](2026-11-30-coffre-donnees.md)
 
 Up: [Décisions](README.md)

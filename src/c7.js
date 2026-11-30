@@ -9,6 +9,8 @@ function sheetInner(){
   ${vaultHTML()}
   </details>
 
+  <div class="row-list" style="margin-top:12px"><div class="row"><div><div class="row-title">Interface 3D</div><div class="row-sub">Coupée : l'interface classique revient, mêmes données</div></div><button class="btn btn-ghost" style="flex:none" data-act="n3sw">${R.prefs.n3===0?'Activer':'Couper'}</button></div></div>
+
   <div class="sublabel">Profils</div>
   <div class="row-list">${R.profiles.map(p=>`<div class="row" style="cursor:pointer" data-act="switchprof" data-id="${p.id}"><div class="row-title">${esc(p.name)}</div>${p.id===R.active?'<span class="tag pos">actif</span>':'<span class="muted" style="font-size:12.5px">Passer sur ce profil</span>'}</div>`).join('')}</div>
   <div class="card" style="margin-top:10px">
@@ -125,7 +127,8 @@ function icsPlanning(){
   return icsWrap(evs.map(e=>{const allDay=!e.time||e.end;const L=['BEGIN:VEVENT','UID:rythme-'+e.id+'@rythme','DTSTAMP:'+icsD(td,'00:00')+'Z'];
     if(allDay){L.push('DTSTART;VALUE=DATE:'+e.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+addD(e.end||e.date,1).replace(/-/g,''));}
     else{const[h,m]=e.time.split(':').map(Number),t2=h*60+m+(+e.dur||60);L.push('DTSTART:'+icsD(e.date,e.time),'DTEND:'+icsD(e.date,pad(Math.floor(t2/60)%24)+':'+pad(t2%60)));}
-    if(e.rep==='w')L.push('RRULE:FREQ=WEEKLY');else if(e.rep==='y')L.push('RRULE:FREQ=YEARLY');
+    if(e.rep==='w')L.push('RRULE:FREQ=WEEKLY');else if(e.rep==='o')L.push('RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR');else if(e.rep==='m')L.push('RRULE:FREQ=MONTHLY');else if(e.rep==='y')L.push('RRULE:FREQ=YEARLY');
+    if(e.ex&&e.ex.length&&!allDay)L.push('EXDATE:'+e.ex.map(d=>icsD(d,e.time)).join(','));
     L.push('SUMMARY:'+icsEsc(e.title||e.kind),'CATEGORIES:'+icsEsc(e.kind));
     if(!allDay)L.push('BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(e.title||e.kind),'TRIGGER:-PT30M','END:VALARM');
     L.push('END:VEVENT');return L.join('\r\n');}));
@@ -384,6 +387,7 @@ document.addEventListener('click',e=>{
   if(a==='plquick'){openQuick({kind:id});return;}
   if(a==='eset'){const d=ui.edraft;if(!d)return;const k=el.dataset.k,v=el.dataset.v;d[k]=v;if(k==='time'&&!v)d.dur='';if(k==='time'&&v&&!d.dur)d.dur=d.kind==='Sport'?'60':'';const sl=($('.qk')||{}).scrollLeft;render();const q=$('.qk');if(q&&sl!=null)q.scrollLeft=sl;return;}
   if(a==='edite'){const ev=S.events.find(x=>x.id===id);if(!ev)return;ui.rs=ui.re=null;ui.open.fe=true;ui.edraft=newEv(Object.assign({},ev,{end:ev.end||'',time:ev.time||'',dur:ev.dur?String(ev.dur):'',rep:ev.rep||'',sport:ev.sport||'course'}));render();setTimeout(()=>{const p=$('.qadd');if(p)p.scrollIntoView({behavior:'smooth',block:'center'});},60);return;}
+  if(a==='n3sw'){R.prefs.n3=R.prefs.n3===0?1:0;if(R.prefs.n3===0){const v=R.prefs.avant3;if(v){R.prefs.skinL=v.skinL;R.prefs.skinD=v.skinD;}}save();location.reload();return;}
   if(a==='evdup'){const ev=S.events.find(x=>x.id===id);if(!ev)return;const c=Object.assign({},ev,{id:uid()});delete c.done;S.events.push(c);ui.open.fe=false;ui.edraft=null;save();toast('Événement dupliqué');render();return;}
     if(a==='newev'){ui.open.fe=true;ui.edraft=newEv();render();return;}
   if(a==='adde'){
@@ -391,7 +395,7 @@ document.addEventListener('click',e=>{
     const title=(d.title||'').trim()||(EVT[d.kind]&&!/…|Titre/.test(EVT[d.kind])?EVT[d.kind]:d.kind);
     const ev={id:d.id||uid(),title,kind:d.kind,date:d.date,time:d.time||'',dur:d.time?(num(d.dur)||0):0,rep:d.rep||''};
     if(d.end&&d.end>d.date)ev.end=d.end;if(d.kind==='Sport')ev.sport=d.sport;
-    const i=d.id?S.events.findIndex(x=>x.id===d.id):-1;if(i>=0){ev.done=S.events[i].done;S.events[i]=ev;}else S.events.push(ev);
+    const i=d.id?S.events.findIndex(x=>x.id===d.id):-1;if(i>=0){ev.done=S.events[i].done;if(S.events[i].ex&&S.events[i].rep===ev.rep)ev.ex=S.events[i].ex;S.events[i]=ev;}else S.events.push(ev);
     ui.sel=d.date;plShow(d.date);ui.open.fe=false;ui.edraft=null;ui.rs=ui.re=null;save();toast(i>=0?'Événement modifié':(ev.end?'Ajouté du '+dShort(ev.date)+' au '+dShort(ev.end):'Ajouté au planning'));render();return;}
   if(a==='dele'){S.events=S.events.filter(x=>x.id!==id);if(ui.edraft&&ui.edraft.id===id){ui.open.fe=false;ui.edraft=null;}save();toast('Événement supprimé');render();return;}
   if(a==='evdone'){const ev=S.events.find(x=>x.id===id);if(!ev)return;

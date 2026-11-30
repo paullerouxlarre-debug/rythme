@@ -31,7 +31,7 @@ const ok = (c, m) => { console.log((c ? '  ✓ ' : '  ✗ ') + m); if (!c) fails
 const browser = await chromium.launch(process.env.CHROMIUM ? { executablePath: process.env.CHROMIUM } : {});
 
 async function ctx(dark = false) {
-  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce', acceptDownloads: true });
+  const c = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce', timezoneId: 'Europe/Paris', locale: 'fr-FR', acceptDownloads: true });
   const p = await c.newPage(); p.errs = [];
   p.on('pageerror', e => p.errs.push(e.message)); p.on('console', m => { if (m.type() === 'error') p.errs.push(m.text()); });
   await p.clock.install({ time: NOW });
@@ -42,7 +42,7 @@ async function seed(p, dark) {
   await p.evaluate(async ([fix, dark]) => {
     localStorage.clear();
     for (const n of ['rythme_db', 'rythme_safe', 'rythme_files']) await new Promise(r => { const q = indexedDB.deleteDatabase(n); q.onsuccess = q.onerror = q.onblocked = () => r(); });
-    const R = JSON.parse(fix); R.prefs.theme = dark ? 'dark' : 'light'; localStorage.setItem('rythme_v4', JSON.stringify(R));
+    const R = JSON.parse(fix); R.prefs.n3 = 0; R.prefs.theme = dark ? 'dark' : 'light'; localStorage.setItem('rythme_v4', JSON.stringify(R));
     const d = await new Promise(r => { const q = indexedDB.open('rythme_files', 1); q.onupgradeneeded = () => q.result.createObjectStore('f'); q.onsuccess = () => r(q.result); });
     await new Promise(r => { const t = d.transaction('f', 'readwrite'); t.objectStore('f').put(new Blob(['%PDF-1.4 A'], { type: 'application/pdf' }), 'pdfA'); t.objectStore('f').put(new Blob(['%PDF-1.4 B'], { type: 'application/pdf' }), 'pdfB'); t.oncomplete = () => { d.close(); r(); }; });
   }, [FIX, dark]);
@@ -168,6 +168,30 @@ for (const dark of [false, true]) {
   ok(!(await out()), 'toucher court : rien n\'est pointé');
   await p.mouse.down(); await p.waitForTimeout(1100); await p.mouse.up(); await p.waitForTimeout(500);
   ok(/^\d\d:\d\d$/.test(await out()), 'maintenir : départ pointé à ' + await out());
+  ok(!p.errs.length, 'aucune erreur ' + p.errs.join(' | '));
+  await c.close();
+}
+
+/* ---------- 2 ter. interface 3D : vraies données, rien de modifié sans geste ---------- */
+console.log('Interface 3D');
+{
+  const { c, p } = await ctx(); await seed(p, false);
+  await p.evaluate(() => { const r = JSON.parse(localStorage.getItem('rythme_v4')); delete r.prefs.n3; const d = r.profiles[0].data;
+    d.work.days['2026-11-30'] = { in: '08:05', lo: '12:10', li: '13:05' };
+    d.events.push({ id: 'q', title: 'Padel du lundi', kind: 'Sport', date: '2026-11-23', time: '18:30', dur: 90, rep: 'w', sport: 'padel', done: { '2026-11-23': true } });
+    localStorage.setItem('rythme_v4', JSON.stringify(r)); });
+  await p.clock.resume().catch(() => {});
+  await p.goto(url('/new.html')); await p.clock.runFor(500).catch(() => {});
+  await p.waitForSelector(':root[data-n3]', { state: 'attached', timeout: 45000 });
+  const f = p.frames().find(x => x !== p.mainFrame()), D = () => p.evaluate(() => JSON.parse(localStorage.getItem('rythme_v4')).profiles[0].data);
+  const d0 = await D(); ok(d0.workouts.length === 25 && d0.events.length === 5, 'données chargées sans perte');
+  ok(await f.evaluate(() => __R.by('Poids').v === 74.8 && __R.by('Squat').v === null && __R.by('Portefeuille').v === 10000), 'chiffres réels, vides laissés vides');
+  const bad = await f.evaluate(async () => { const o = [], R = __R; for (const r of ['boulot', 'corps', 'table', 'argent']) for (let g = 0; g < R.D[r].g.length; g++) { Object.assign(R.S, { p: 'rub', r, gp: g }); R.draw(true); if (/NaN|undefined|Infinity/.test(document.body.innerText)) o.push(r + g); } R.S.p = 'home'; R.draw(true); return o; });
+  ok(!bad.length, 'toutes les rubriques s\'affichent ' + bad);
+  await f.evaluate(() => { document.querySelector('#wi').value = 'Foot jeudi 19h 1h30'; document.querySelector('.wr').requestSubmit(); }); await p.waitForTimeout(300);
+  ok((await D()).events.some(e => e.title === 'Foot' && e.date === '2026-12-03' && e.time === '19:00' && e.dur === 90), 'phrase ajoutée au planning');
+  await f.evaluate(() => document.querySelector('#say button')?.click()); await p.waitForTimeout(300);
+  ok(JSON.stringify((await D()).events) === JSON.stringify(d0.events), 'annuler : planning identique à l\'octet près');
   ok(!p.errs.length, 'aucune erreur ' + p.errs.join(' | '));
   await c.close();
 }
