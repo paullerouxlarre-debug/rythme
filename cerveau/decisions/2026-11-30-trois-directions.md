@@ -30,6 +30,13 @@ Conseil : Relief avec la ligne de commande d'Affiche.
 - **Retenu par Paul** : la scène de particules avec inventaire de chiffres, à pousser en vraie 3D avec beaucoup de statistiques. Prototype « Rythme 3D » (Artifact privé) : un objet par groupe, 157 chiffres, fiche commune, comparaison, épingles, recherche, teintes Sable et Graphite.
 - Jeux et films : source d'organisation et d'accessibilité, pas de style. App pro et premium.
 
+## Version 2 de Rythme 3D (30/11)
+- Groupes toujours visibles en grille près du pouce (plus d'onglets qui défilent).
+- Objets en 84 000 grains éclairés tirés de vrais volumes, porteurs de valeurs (disques réels sur la barre, pièces de 50 €, lingots de 1 000 €, sablier des heures). Curseur de temps : l'objet et les chiffres remontent douze mois. Rotation réservée au corps (face et dos).
+- Corps modelé en un seul volume, muscles fondus selon la charge.
+- Accueil selon le moment : action, suite, ce qui est à régler, espaces, champ unique. Plus d'âge physio ni de chiffres épinglés.
+- Planning complet : Jour, 3 jours, Semaine, Mois, Liste ; déplacer, étirer, conflits, créneaux libres, répétitions, rappels, filtres, saisie en une phrase.
+
 Related: [Proposition précédente](2026-11-30-refonte-proposition.md) · [Coffre](2026-11-30-coffre-donnees.md)
 
 Up: [Décisions](README.md)
