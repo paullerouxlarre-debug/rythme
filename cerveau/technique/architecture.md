@@ -32,6 +32,7 @@ L'app reste **un fichier HTML autonome** servi comme PWA. Depuis la phase 2 de l
 | `c7.js` | Tous les gestionnaires d'actions (`data-act`) |
 | `n3.html` / `c9.js` | Interface 3D (cadre isolé) et son pont vers les données |
 | `c8b.js` | Mes données (coffre), journal d'usage |
+| `vendor/` | Three.js 0.149.0 servi en local ; `sw.js` le garde en cache. Changer de version = nouveau nom de fichier dans `c9.js` et `sw.js` |
 
 ## Conventions
 - Délégation d'événements via `data-act` / `data-id` ; `render()` réécrit `#main`.

@@ -218,11 +218,13 @@ window.__n3={
 function n3Skin(){if(!n3On())return;const g=R.prefs.tint==='g';R.prefs.skinL=g?'graph':'sable';R.prefs.skinD=g?'graphn':'sablen';}
 /* l'interface se charge dans un cadre ; si elle tarde (12 s), l'app classique s'affiche en attendant */
 let n3Three=null;
+/* Three.js : copie du dépôt, gardée en cache par sw.js (version installée) ; sur l'artifact Claude, qui n'a que la page, on garde le CDN */
+const N3T=document.querySelector('link[rel=manifest]')?'vendor/three-0.149.0.min.js':'https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js';
 async function n3Mount(){
   if(!n3On()||!window.__n3html)return;
   if(R.prefs.avant3==null)R.prefs.avant3={skinL:R.prefs.skinL,skinD:R.prefs.skinD};
   n3Skin();applyPrefs();
-  if(n3Three==null){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000),r=await fetch('https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js',{signal:c.signal});n3Three=r.ok?await r.text():'';clearTimeout(t);}catch(e){n3Three='';}}
+  if(n3Three==null){try{const c=new AbortController(),t=setTimeout(()=>c.abort(),6000),r=await fetch(N3T,{signal:c.signal});n3Three=r.ok?await r.text():'';clearTimeout(t);}catch(e){n3Three='';}}
   if(n3F)n3F.remove();n3W=null;
   const f=document.createElement('iframe');f.id='n3';f.title='Rythme';f.setAttribute('allow','autoplay');
   const pr=getComputedStyle($('#n3safe')),v=`--sat:${pr.paddingTop};--sab:${pr.paddingBottom}`;
@@ -232,5 +234,10 @@ async function n3Mount(){
 }
 document.addEventListener('click',e=>{const b=e.target.closest('#n3back');if(b){e.preventDefault();n3Show(false);}});
 addEventListener('resize',()=>{if(!n3W)return;const pr=getComputedStyle($('#n3safe')),d=n3W.document.documentElement;d.style.setProperty('--sat',pr.paddingTop);d.style.setProperty('--sab',pr.paddingBottom);});
+/* clavier de l'iPhone : il recouvre la page sans la redimensionner ; les fenêtres du cadre se placent au-dessus (--kb) */
+function n3Kb(){const v=window.visualViewport;if(!v||!n3W)return;const h=innerHeight-v.height,on=h>80&&v.scale<1.05,d=n3W.document.documentElement;
+  d.style.setProperty('--kb',(on?Math.max(0,Math.round(h-v.offsetTop)):0)+'px');d.style.setProperty('--kt',(on?Math.round(v.offsetTop):0)+'px');
+  if(on){const a=n3W.document.activeElement;if(a&&a.matches('#sh input'))a.scrollIntoView({block:'nearest'});}}
+if(window.visualViewport){visualViewport.addEventListener('resize',n3Kb);visualViewport.addEventListener('scroll',n3Kb);}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&n3W)n3Dirty();});
 if(n3On()&&window.__n3html){document.documentElement.setAttribute('data-n3wait','');n3Mount();}

@@ -152,7 +152,7 @@ function warmTick(){document.documentElement.toggleAttribute('data-warm',!!R.pre
 setInterval(warmTick,60000);
 /* couleur de la barre d'état de l'iPhone : celle du fond de l'ambiance, assombrie quand une fenêtre est ouverte */
 function syncBar(){
-  const base=R._bar||'#F2F3F6',dim=!!document.querySelector('#cfm:not(.out)');
+  const base=R._bar||'#DDD2C0',dim=!!document.querySelector('#cfm:not(.out)');
   let c=base;if(dim){const n=parseInt(base.slice(1),16),k=.55;c='#'+[16,8,0].map(s=>Math.round(((n>>s)&255)*k).toString(16).padStart(2,'0')).join('');}
   let ms=document.querySelectorAll('meta[name=theme-color]');
   if(!ms.length){const m=document.createElement('meta');m.name='theme-color';document.head.appendChild(m);ms=[m];}

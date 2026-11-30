@@ -21,6 +21,11 @@ Testé sur iPhone 15, Safari, app ajoutée à l'écran d'accueil.
 - La couleur de la barre d'état suit l'ambiance choisie (fond de l'ambiance) et s'assombrit quand une fenêtre de l'app est ouverte (`syncBar`).
 - En bas : fondu sous la barre d'onglets flottante, marge `env(safe-area-inset-bottom)` (34 px).
 
+## Clavier, champs, appui long (30/11)
+- Le clavier recouvre la page sans la redimensionner : `n3Kb` (c9.js) relève les fenêtres 3D avec `visualViewport` (celui de la page, pas du cadre).
+- Le cadre 3D n'hérite pas du CSS de l'app : `user-select:none` y est redit pour les boutons.
+- Champs à 16 px minimum, sinon iOS zoome.
+
 Related: [Ma journée](../modules/ma-journee.md) · [Décision pas](../decisions/2026-10-30-pas-gist.md)
 
 Up: [Technique](README.md)
