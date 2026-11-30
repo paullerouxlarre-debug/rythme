@@ -6,8 +6,16 @@ tags: [rythme, technique]
 
 # Architecture
 
-## Une seule page HTML
-L'app est **un fichier HTML** (CSS + JS) servi comme PWA. Les sources sont découpées dans `src/` puis assemblées par `src/build.py`.
+## Une seule page HTML, construite par Vite (depuis le 30/11)
+L'app reste **un fichier HTML autonome** servi comme PWA. Depuis la phase 2 de la refonte, la construction passe par **Vite** (`app/vite.config.ts`) : `src/b0.html` donne la page, les `src/c*.js` sont assemblés dans l'ordre en un module (`virtual:legacy`), puis `app/src/main.ts` charge les données avant de lancer l'app. `python3 src/build.py` reste la commande (elle appelle `npm run build`).
+
+| Dossier | Rôle |
+|---|---|
+| `app/src/store.ts` | Socle des données : IndexedDB `rythme_db` + miroir localStorage, choix de la copie la plus récente au démarrage |
+| `app/src/main.ts` | Démarrage : données d'abord, puis l'app |
+| `app/src/ui/` | Futurs écrans Cadran en composants **Svelte 5** (phase 3), qui remplaceront les vues de `src/c*.js` |
+| `app/finish.mjs` | Produit `index.html` (PWA) et `dist/rythme.html` (artifact), change le numéro de cache de `sw.js` |
+| `tests/run.mjs` | Tests Playwright (données, écrans, compatibilité) ; lancés aussi par GitHub Actions à chaque envoi |
 
 | Fichier | Rôle |
 |---|---|
@@ -22,11 +30,13 @@ L'app est **un fichier HTML** (CSS + JS) servi comme PWA. Les sources sont déco
 | `c6b.js` | Comportement natif, gestes, défilement, partage |
 | `c6c.js` | Max, analyse, âge physiologique, padel |
 | `c7.js` | Tous les gestionnaires d'actions (`data-act`) |
+| `c8b.js` | Mes données (coffre), journal d'usage |
 
 ## Conventions
 - Délégation d'événements via `data-act` / `data-id` ; `render()` réécrit `#main`.
 - Fenêtres : `showModal(html)` / `closeConfirm()` (pas d'`alert` natif, interdit dans l'artifact).
-- `build.py` injecte le manifeste PWA, le service worker et la date de version.
+- `app/finish.mjs` injecte le manifeste PWA, le service worker ; `vite.config.ts` remplace `__BUILD__` par la date de version.
+- Ajouter un fichier `src/c*.js` : l'inscrire dans `LEGACY` de `app/vite.config.ts`.
 
 Related: [Données](donnees.md) · [Déploiement](deploiement.md)
 

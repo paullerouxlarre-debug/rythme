@@ -70,7 +70,8 @@ function migrate(d){
 }
 
 /* ================= coffre : copies automatiques et contrôle d'intégrité ================= */
-const RAW0=(()=>{try{return localStorage.getItem(KEY);}catch(e){return null;}})();
+/* au démarrage, le socle (app/src/store.ts) fournit la copie la plus récente : IndexedDB ou localStorage */
+const RAW0=(()=>{const b=window.__boot;if(b&&b.raw!=null)return b.raw;try{return localStorage.getItem(KEY);}catch(e){return null;}})();
 const vault={_d:null,
   open(){return this._d||(this._d=new Promise((res,rej)=>{try{const r=indexedDB.open('rythme_safe',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}}));},
   async run(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));let out;if(q)q.onsuccess=()=>{out=q.result;};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});},
@@ -85,7 +86,7 @@ function countOf(d,k){const v=k.split('.').reduce((o,x)=>o&&o[x],d);return v==nu
 function counts(r){const c={};((r&&r.profiles)||[]).forEach(p=>CNT.forEach(([n,k])=>{c[n]=(c[n]||0)+countOf(p.data||{},k);}));return c;}
 const snapId=()=>new Date().toISOString().replace(/[:.]/g,'-');
 async function snapshot(why,raw){
-  try{raw=raw==null?localStorage.getItem(KEY):raw;if(!raw)return;let c={};try{c=counts(JSON.parse(raw));}catch(e){c={illisible:1};}
+  try{raw=raw==null?(window.__lastJson||localStorage.getItem(KEY)):raw;if(!raw)return;let c={};try{c=counts(JSON.parse(raw));}catch(e){c={illisible:1};}
     const id=snapId();await vault.put('snap:'+id,raw);await vault.put('meta:'+id,{id,t:Date.now(),why,build:BUILD,size:raw.length,c});
     const L=await vault.list();for(const m of L.slice(20)){await vault.del('snap:'+m.id);await vault.del('meta:'+m.id);}
   }catch(e){}
@@ -102,7 +103,7 @@ let _integ=null,_saveErr=0;
 /* ================= state ================= */
 let R={active:null,profiles:[],prefs:{accent:ACCENTS[0][1],theme:'auto'}},S;
 try{
-  const raw=localStorage.getItem(KEY),v3=localStorage.getItem('rythme_v3');
+  const raw=RAW0,v3=localStorage.getItem('rythme_v3');
   if(raw)R=JSON.parse(raw);
   else if(v3){const o=JSON.parse(v3);R.profiles=o.profiles||[];R.active=o.active;}
 }catch(e){}
@@ -114,8 +115,10 @@ if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;
 function useProfile(){const p=R.profiles.find(p=>p.id===R.active);p.data=migrate(p.data);S=p.data;}
 useProfile();
 const save=()=>{
-  try{localStorage.setItem(KEY,JSON.stringify(R));}
-  catch(e){if(!_saveErr){_saveErr=1;setTimeout(()=>{try{toast('Stockage plein : tes derniers ajouts ne sont pas enregistrés. Ouvre Mes données.');}catch(_){}},0);}return;}
+  const j=JSON.stringify(R);window.__lastJson=j;
+  try{window.__persist&&window.__persist(j);}catch(e){}
+  try{localStorage.setItem(KEY,j);localStorage.setItem('rythme_saved_at',String(Date.now()));if(window.__sig)localStorage.setItem('rythme_saved_sig',window.__sig(j));}
+  catch(e){if(window.__storeInfo&&window.__storeInfo().idb)return;if(!_saveErr){_saveErr=1;setTimeout(()=>{try{toast('Stockage plein : tes derniers ajouts ne sont pas enregistrés. Ouvre Mes données.');}catch(_){}},0);}return;}
   _saveErr=0;
   try{localStorage.setItem('rythme_check',JSON.stringify({b:BUILD,day:new Date().toISOString().slice(0,10),t:Date.now(),c:counts(R)}));}catch(e){}
 };

@@ -103,6 +103,7 @@ function doWipe(k){
   if(k==='wipeprof'){const pr=R.profiles.find(p=>p.id===R.active);pr.data=blank();useProfile();resetUi();save();ui.msg='Profil remis à zéro.';renderSheet();render();toast('Profil remis à zéro');return;}
   try{localStorage.removeItem(KEY);localStorage.removeItem('rythme_v3');}catch(er){}
   try{indexedDB.deleteDatabase('rythme_files');}catch(er){}
+  try{window.__wipeStore&&window.__wipeStore();}catch(er){}
   R={active:null,profiles:[{id:uid(),name:'Moi',data:blank()}],prefs:{accent:ACCENTS[0][1],theme:'auto'}};R.active=R.profiles[0].id;
   applyPrefs();useProfile();resetUi();save();ui.msg='Toutes les données ont été effacées.';renderSheet();render();toast('Données effacées');
 }

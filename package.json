@@ -1,0 +1,20 @@
+{
+  "name": "rythme",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "vite build --config app/vite.config.ts && node app/finish.mjs",
+    "check": "tsc --noEmit -p app/tsconfig.json",
+    "test": "node tests/run.mjs"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.1.1",
+    "pixelmatch": "^6.0.0",
+    "playwright": "^1.48.2",
+    "pngjs": "^7.0.0",
+    "svelte": "^5.59.2",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vite-plugin-singlefile": "^2.3.4"
+  }
+}

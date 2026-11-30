@@ -35,6 +35,7 @@ function vaultHTML(){
     ${d.orph.length?`<div class="vrow good"><span>PDF retrouvés sans fiche</span><b>${d.orph.length}</b></div><button class="btn btn-primary" style="width:100%;margin:6px 0 4px" data-act="vrecover">${d.orph.length>1?'Remettre ces '+d.orph.length+' fiches':'Remettre cette fiche'} dans Revenus</button>`:''}
     ${d.est&&d.est.usage!=null?`<div class="vrow"><span>Place utilisée</span><b>${ko(d.est.usage)}${d.est.quota?' sur '+ko(d.est.quota):''}</b></div>`:''}
     <div class="vrow"><span>Stockage protégé du nettoyage</span><b>${d.pers?'oui':'non garanti'}</b></div>
+    <div class="vrow"><span>Rangement</span><b>${window.__storeInfo&&window.__storeInfo().idb?'Base du téléphone + copie':'Copie locale seulement'}</b></div>
     <div class="vrow"><span>Version de l'app</span><b>${BUILD}</b></div>${usageLine()}`;
   }
   const snaps=d&&d.snaps&&d.snaps.length?d.snaps.map(m=>{const tot=sum(Object.values(m.c||{}).map(Number).filter(isFinite));

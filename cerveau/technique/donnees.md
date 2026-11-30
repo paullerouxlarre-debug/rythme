@@ -6,7 +6,7 @@ tags: [rythme, technique]
 
 # Données
 
-- Tout est dans `localStorage`, clé `rythme_v4`, sur le téléphone.
+- Depuis le 30/11 : la référence est **IndexedDB** `rythme_db` (clé `R`, avec l'heure d'écriture) ; `localStorage` `rythme_v4` en reste le miroir, avec `rythme_saved_at` et l'empreinte `rythme_saved_sig`. Au démarrage, `app/src/store.ts` prend la plus récente ; si localStorage a été modifié par une ancienne version (empreinte différente), c'est lui qui gagne. Plus de limite de 5 Mo.
 - `migrate()` ajoute les nouveaux champs sans casser les anciennes données (ex. `maxes`, `steps`, `progs`).
 - Principaux blocs : `work.days` (pointage par jour), `events` (planning), `maxes` (+ historique), `steps`, `wlog` (poids), `pays` (fiches de paie), `proj` (placements), `progs` (programmes perso).
 - PDF des fiches de paie : IndexedDB `rythme_files` (clé = id de la fiche).

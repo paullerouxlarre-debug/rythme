@@ -11,8 +11,9 @@ tags: [rythme, technique]
 - **Claude** : artifact https://claude.ai/artifact/4iBXQsjwh3WEh65srsbktf (capacité `downloads`).
 
 ## Étapes
-1. `python3 src/build.py` → `index.html` (PWA) et `dist/rythme.html` (artifact).
-2. Commit + push sur `main` ; GitHub Pages republie en 1 à 10 minutes (parfois plus quand GitHub est lent).
+1. `python3 src/build.py` (ou `npm run build`) → `index.html` (PWA) et `dist/rythme.html` (artifact). La première fois, il lance `npm ci`.
+   Tests : `npm test` (ajouter `BASE=ancienne.html` pour comparer écrans et copie complète avec une ancienne version).
+2. Commit + push sur `main` (GitHub Actions relance les tests, onglet Actions du dépôt) ; GitHub Pages republie en 1 à 10 minutes (parfois plus quand GitHub est lent).
 3. Publier `dist/rythme.html` sur l'artifact.
 
 ## Mise à jour sur l'iPhone
