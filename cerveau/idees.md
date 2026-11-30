@@ -9,7 +9,8 @@ tags: [rythme, backlog]
 Le backlog. Coche quand c'est fait, ajoute tes idées en bas ; Claude relit cette note avant chaque demande.
 
 ## À faire
-- [ ] Refonte, direction C · Cadran (choisie le 30/11) : lire le journal d'usage vers le 14/12, puis phase 2 si la stack est validée. Voir [la proposition](decisions/2026-11-30-refonte-proposition.md).
+- [ ] Refonte : le Cadran est refusé (30/11, mêmes composants réorganisés). Trois directions de zéro proposées en Artifacts privés (Relief, Affiche, Galet) ; Paul choisit, puis application rubrique par rubrique avec validation. Voir [la décision](decisions/2026-11-30-trois-directions.md).
+- [ ] Vibrations : l'astuce `label.click()` ne marche plus depuis iOS 26.5 ; poser un interrupteur natif sous le doigt.
 - [ ] Ajouter l'Excel des heures du week-end (import dans Planning).
 - [ ] Vérifier la synchro automatique des pas après une semaine d'usage.
 
