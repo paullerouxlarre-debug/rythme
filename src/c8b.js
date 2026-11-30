@@ -7,7 +7,8 @@ async function idbKeys(){const d=await idb.open();return new Promise((res,rej)=>
 async function fullCopy(){
   const files={};let keys=[];try{keys=await idbKeys();}catch(e){}
   for(const k of keys){try{const b=await idb.get(k);if(b)files[k]={type:b.type||'application/pdf',name:b.name||'',b64:await blob64(b)};}catch(e){}}
-  return JSON.stringify({rythme:'copie-complete',v:1,build:BUILD,date:new Date().toISOString(),counts:counts(R),R,files});
+  let use=[];try{use=JSON.parse(localStorage.getItem('rythme_usage')||'[]');}catch(e){}
+  return JSON.stringify({rythme:'copie-complete',v:1,build:BUILD,date:new Date().toISOString(),counts:counts(R),R,files,usage:use});
 }
 const ageTxt=t=>{if(!t)return 'jamais';const d=Math.floor((Date.now()-t)/864e5);return d<1?'aujourd\'hui':d===1?'hier':'il y a '+d+' jours';};
 async function runDiag(){
@@ -34,7 +35,7 @@ function vaultHTML(){
     ${d.orph.length?`<div class="vrow good"><span>PDF retrouvés sans fiche</span><b>${d.orph.length}</b></div><button class="btn btn-primary" style="width:100%;margin:6px 0 4px" data-act="vrecover">${d.orph.length>1?'Remettre ces '+d.orph.length+' fiches':'Remettre cette fiche'} dans Revenus</button>`:''}
     ${d.est&&d.est.usage!=null?`<div class="vrow"><span>Place utilisée</span><b>${ko(d.est.usage)}${d.est.quota?' sur '+ko(d.est.quota):''}</b></div>`:''}
     <div class="vrow"><span>Stockage protégé du nettoyage</span><b>${d.pers?'oui':'non garanti'}</b></div>
-    <div class="vrow"><span>Version de l'app</span><b>${BUILD}</b></div>`;
+    <div class="vrow"><span>Version de l'app</span><b>${BUILD}</b></div>${usageLine()}`;
   }
   const snaps=d&&d.snaps&&d.snaps.length?d.snaps.map(m=>{const tot=sum(Object.values(m.c||{}).map(Number).filter(isFinite));
     return `<div class="row"><div style="min-width:0"><div class="row-title">${new Date(m.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} · ${new Date(m.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div><div class="row-sub">${esc(m.why)} · ${tot} éléments · ${ko(m.size)}</div></div><button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px;flex:none" data-act="vsnap" data-id="${esc(m.id)}">${ui.vsure===m.id?'Confirmer':'Restaurer'}</button></div>`;}).join(''):`<div class="empty">${d?'Aucune copie automatique pour l\'instant : la première se fait à la prochaine ouverture.':'…'}</div>`;
@@ -59,8 +60,9 @@ function vaultNudge(){
 }
 async function restoreObj(o,label){
   await snapshot('Avant '+label);
-  let files=null;if(o&&o.rythme==='copie-complete'){files=o.files||{};o=o.R;}
+  const whole=o;let files=null;if(o&&o.rythme==='copie-complete'){files=o.files||{};o=o.R;}
   if(!o||!o.profiles||!o.profiles.length)throw new Error('x');
+  if(files&&Array.isArray(whole.usage)&&!localStorage.getItem('rythme_usage')){try{localStorage.setItem('rythme_usage',JSON.stringify(whole.usage));}catch(e){}}
   if(files)for(const k of Object.keys(files)){try{await idb.put(k,b64blob(files[k].b64,files[k].type));}catch(e){}}
   R=o;R.prefs=Object.assign({accent:ACCENTS[0][1],theme:'auto'},R.prefs||{});if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;
   _integ=null;applyPrefs();useProfile();resetUi();save();
@@ -78,3 +80,20 @@ async function vaultAct(a,id){
     save();scanPays();toast(n+' fiche'+(n>1?'s':'')+' remise'+(n>1?'s':''));runDiag();render();return true;}
   return false;
 }
+
+/* ================= journal d'usage (phase 1 de la refonte) =================
+   Local seulement : l'heure et le nom de l'écran ou de l'action, jamais le contenu.
+   Sert à mesurer ce que Paul ouvre et quand, pendant deux semaines. */
+const UKEY='rythme_usage';
+const usage={L:null,
+  load(){if(this.L)return this.L;try{this.L=JSON.parse(localStorage.getItem(UKEY)||'[]');}catch(e){this.L=[];}if(!Array.isArray(this.L))this.L=[];return this.L;},
+  add(v){const L=this.load(),t=Math.round(Date.now()/1000),p=L[L.length-1];if(p&&p[1]===v&&t-p[0]<3)return;L.push([t,v]);if(L.length>6000)L.splice(0,L.length-6000);this._sv();},
+  _tm:0,_sv(){clearTimeout(this._tm);this._tm=setTimeout(()=>{try{localStorage.setItem(UKEY,JSON.stringify(this.L));}catch(e){}},400);}
+};
+const UVIEW=new Set(['tab','money','sp','tl','settings','opendata','plsel','gopl']);
+document.addEventListener('click',e=>{const el=e.target.closest&&e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act;
+  if(UVIEW.has(a)&&a!=='plsel'&&a!=='gopl')usage.add('v:'+a+(el.dataset.id?':'+el.dataset.id:''));else usage.add('a:'+a);},true);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)usage.add('open');});
+usage.add('open');
+function usageLine(){const L=usage.load();if(!L.length)return '';const d=Math.max(1,Math.ceil((Date.now()/1000-L[0][0])/86400));
+  return `<div class="vrow"><span>Journal d'usage</span><b>${L.filter(x=>x[1]==='open').length} ouvertures en ${d} j</b></div>`;}

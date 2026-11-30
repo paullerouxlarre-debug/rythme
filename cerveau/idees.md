@@ -9,7 +9,7 @@ tags: [rythme, backlog]
 Le backlog. Coche quand c'est fait, ajoute tes idées en bas ; Claude relit cette note avant chaque demande.
 
 ## À faire
-- [ ] Refonte : Paul choisit la direction (A Ciel, B Carnet, C Cadran) et valide la phase 1. Voir [la proposition](decisions/2026-11-30-refonte-proposition.md).
+- [ ] Refonte, direction C · Cadran (choisie le 30/11) : lire le journal d'usage vers le 14/12, puis phase 2 si la stack est validée. Voir [la proposition](decisions/2026-11-30-refonte-proposition.md).
 - [ ] Ajouter l'Excel des heures du week-end (import dans Planning).
 - [ ] Vérifier la synchro automatique des pas après une semaine d'usage.
 

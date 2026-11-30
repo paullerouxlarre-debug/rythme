@@ -6,7 +6,7 @@ tags: [rythme, decision, refonte]
 
 # Refonte de Rythme : proposition
 
-Statut : **en attente du choix de Paul**. Rien n'est codé. Page complète avec maquettes : [propositions/refonte.html](../../propositions/refonte.html) (publiée en Artifact privé).
+Statut : **direction C · Cadran choisie par Paul le 30/11**. Phase 1 lancée : journal d'usage local (clé `rythme_usage`, heure + nom d'écran ou d'action, jamais le contenu, 6 000 entrées max, inclus dans la copie complète). Phase 2 (stack Svelte) attend l'accord de Paul. Page complète avec maquettes : [propositions/refonte.html](../../propositions/refonte.html) (publiée en Artifact privé).
 
 ## Usage (hypothèses, faute de journal d'usage)
 - Les 42 versions du 27/10 au 30/11 touchent surtout Sport/pas/max (12), apparence et confort (11), Boulot/pointage (6), Planning (4), Argent (4), Nutrition/poids (2).
