@@ -204,7 +204,7 @@ function n3Open(to,from){
 let n3D=0;function n3Dirty(){clearTimeout(n3D);n3D=setTimeout(()=>{try{n3W&&n3W.__refresh&&n3W.__refresh();}catch(e){}},120);}
 const n3P0=window.__persist;window.__persist=j=>{if(n3P0)n3P0(j);n3Dirty();};
 window.__n3={
-  stats:n3Stats,insights:n3Insights,extra:n3Extra,events:n3Events,saveEvents:n3SaveEvents,home:n3Home,open:n3Open,uid:()=>uid(),
+  stats:n3Stats,insights:n3Insights,extra:n3Extra,events:n3Events,saveEvents:n3SaveEvents,home:n3Home,open:n3Open,uid:()=>uid(),build:()=>BUILD,async copy(t){try{await navigator.clipboard.writeText(t);return true;}catch(e){try{if(navigator.share){await navigator.share({text:t});return true;}}catch(_){}return false;}},
   prefs:()=>({tint:R.prefs.tint||'s',light:{auto:'auto',light:'j',dark:'n'}[R.prefs.theme]||'auto',z:R.prefs.fs>=1.2?1.25:R.prefs.fs>=1.1?1.12:1,snd:!!R.prefs.snd,calm:reduceMo(),cp:R.prefs.lastFull?dShort(dkey(new Date(R.prefs.lastFull))):'jamais'}),
   setPrefs(p){if(!n3On())return;const q=R.prefs,o=JSON.stringify(q);q.tint=p.tint;q.theme={auto:'auto',j:'light',n:'dark'}[p.light]||'auto';if(p.z!==(q.fs>=1.2?1.25:q.fs>=1.1?1.12:1))q.fs=p.z;q.snd=p.snd?1:0;if(p.calm!==reduceMo())q.rm=p.calm?'reduce':'auto';n3Skin();if(JSON.stringify(q)!==o){applyPrefs();save();}},
   bar(c){if(!n3On())return;R._bar=c;syncBar();},
