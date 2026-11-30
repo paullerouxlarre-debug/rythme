@@ -3,3 +3,4 @@ node_modules/
 app/.out/
 app/index.html
 tests/.out/
+propositions/

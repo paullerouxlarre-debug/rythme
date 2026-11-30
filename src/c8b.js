@@ -88,7 +88,8 @@ async function vaultAct(a,id){
 const UKEY='rythme_usage';
 const usage={L:null,
   load(){if(this.L)return this.L;try{this.L=JSON.parse(localStorage.getItem(UKEY)||'[]');}catch(e){this.L=[];}if(!Array.isArray(this.L))this.L=[];return this.L;},
-  add(v){const L=this.load(),t=Math.round(Date.now()/1000),p=L[L.length-1];if(p&&p[1]===v&&t-p[0]<3)return;L.push([t,v]);if(L.length>6000)L.splice(0,L.length-6000);this._sv();},
+  clear(){clearTimeout(this._tm);this.L=[];try{localStorage.removeItem(UKEY);}catch(e){}},
+  add(v){if(R.prefs.use===0)return;const L=this.load(),t=Math.round(Date.now()/1000),p=L[L.length-1];if(p&&p[1]===v&&t-p[0]<3)return;L.push([t,v]);if(L.length>6000)L.splice(0,L.length-6000);this._sv();},
   _tm:0,_sv(){clearTimeout(this._tm);this._tm=setTimeout(()=>{try{localStorage.setItem(UKEY,JSON.stringify(this.L));}catch(e){}},400);}
 };
 const UVIEW=new Set(['tab','money','sp','tl','settings','opendata','plsel','gopl']);

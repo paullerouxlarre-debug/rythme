@@ -830,6 +830,43 @@ input[type=file]{ min-height:44px; padding:10px 0; }
 .vnudge b{font-size:15px}
 .vnudge span{font-size:13px;color:var(--muted)}
 .vnudge.bad{border:1px solid color-mix(in srgb,var(--negative) 40%,transparent)}
+
+/* =====================================================================
+   v8 : identité « Cadran » (refonte, phase 3). Deux thèmes conçus séparément :
+   cadran (graphite) et alu (aluminium clair). Chiffres en chasse fixe, panneaux
+   mats à filet, un seul accent ambre ; la couleur ne sert qu'à dire quelque chose.
+   ===================================================================== */
+:root{ --num:ui-monospace,"SF Mono",Menlo,monospace; }
+:root[data-skin=cadran]{ --base:#101213; --b1:#1A1D1F; --b2:#1A1D1F; --b3:#1A1D1F; --text:#ECEEEA; --muted:#A2A8A5; --faint:#7D8481; --sep:rgba(236,238,234,.1); --surface-2:rgba(236,238,234,.07); --surface-3:rgba(236,238,234,.12);
+  --accent:#F2B43A; --accent-ink:#F5C467; --on-accent:#1B1404; --deep:#24282A; --r1:#FF7A59; --r2:#6FCB8E; --r3:#7FB7FF;
+  --glass:#191C1E; --glass-hi:#202426; --edge:rgba(236,238,234,.09); --panel:#1B1F21; --shadow:none; --positive:#6FCB8E; --negative:#FF7B72; --warning:#F2B43A;
+  --cd-track:#2B2F31; --cd-lit:#F2B43A; --cd-cap1:#4A5053; --cd-cap2:#1E2224; --cd-rim:rgba(255,255,255,.22); color-scheme:dark; }
+:root[data-skin=alu]{ --base:#E7E8E4; --b1:#F4F5F1; --b2:#F4F5F1; --b3:#F4F5F1; --text:#151719; --muted:#50575A; --faint:#5F6669; --sep:rgba(21,23,25,.1); --surface-2:rgba(21,23,25,.05); --surface-3:rgba(21,23,25,.1);
+  --accent:#8F5A00; --accent-ink:#8A5600; --on-accent:#FFFFFF; --deep:#2A2E30; --r1:#C8431F; --r2:#23754A; --r3:#2360C4;
+  --glass:#F4F5F1; --glass-hi:#FBFBF9; --edge:rgba(21,23,25,.1); --panel:#FAFAF8; --shadow:0 1px 2px rgba(21,23,25,.05); --positive:#23754A; --negative:#C2322B; --warning:#8F5A00;
+  --cd-track:#D2D4CF; --cd-lit:#D98E12; --cd-cap1:#FFFFFF; --cd-cap2:#CFD1CC; --cd-rim:rgba(255,255,255,.9); }
+:root:is([data-skin=cadran],[data-skin=alu]){ --blur:none; --bgimg:radial-gradient(120% 60% at 50% -10%,var(--b1) 0,transparent 70%),var(--base); --accent-soft:color-mix(in srgb,var(--accent) 14%,transparent); }
+:root:is([data-skin=cadran],[data-skin=alu]) :is(.card,.row-list,.form-panel,.hero2){ border-radius:20px; box-shadow:var(--shadow); }
+:root:is([data-skin=cadran],[data-skin=alu]) .hero2{ background:var(--deep); border:1px solid rgba(255,255,255,.08); }
+:root[data-skin=cadran] .hero2{ background:#1E2224; }
+:root:is([data-skin=cadran],[data-skin=alu]) :is(.btn-primary,.pdb,.pbtn:not(.done)){ background:var(--accent); color:var(--on-accent); }
+:root:is([data-skin=cadran],[data-skin=alu]) .hero2 .btn-primary{ background:#ECEEEA; color:#15181A; }
+:root:is([data-skin=cadran],[data-skin=alu]) .pbtn{ box-shadow:none; }
+/* chiffres d'instrument */
+:root:is([data-skin=cadran],[data-skin=alu]) :is(.bignum,.big,.stat .v,.kpis b,.row-value,.mini3 b,.wkmini b,.wtop b,.payh b,.payflow b,.mtile b,.vhead b,.vrow b,.anak b,.rc,.mxres b){ font-family:var(--num); letter-spacing:-.03em; }
+:root:is([data-skin=cadran],[data-skin=alu]) :is(.mday b,.daycell b){ font-family:var(--num); letter-spacing:-.04em; }
+/* titres : étiquettes gravées */
+:root:is([data-skin=cadran],[data-skin=alu]) .section-title{ font:650 13px/1.3 var(--num); letter-spacing:.07em; text-transform:uppercase; color:var(--muted); }
+:root:is([data-skin=cadran],[data-skin=alu]) .section-sub{ font-size:13.5px; }
+:root:is([data-skin=cadran],[data-skin=alu]) h1.page{ font-size:26px; font-weight:650; letter-spacing:-.025em; }
+h1.cadh span{ display:inline-block; } h1.cadh span::first-letter{ text-transform:uppercase; }
+/* barre d'onglets : rail mat, témoin ambre */
+:root:is([data-skin=cadran],[data-skin=alu]) nav.tabbar{ background:var(--panel); border-color:var(--edge); border-radius:22px; box-shadow:0 8px 24px rgba(0,0,0,.18); }
+:root:is([data-skin=cadran],[data-skin=alu]) .tab{ border-radius:18px; }
+:root:is([data-skin=cadran],[data-skin=alu]) .tab.on{ color:var(--text); }
+:root:is([data-skin=cadran],[data-skin=alu]) .tabpill{ background:none; border-radius:0; }
+:root:is([data-skin=cadran],[data-skin=alu]) .tabpill::after{ content:""; position:absolute; left:50%; top:1px; width:18px; height:3px; margin-left:-9px; border-radius:2px; background:var(--cd-lit); }
+:root:is([data-skin=cadran],[data-skin=alu]) .bgfx{ animation:none; }
 </style>
 </head>
 <body>

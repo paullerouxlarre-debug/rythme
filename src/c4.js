@@ -42,8 +42,9 @@ V.today=function(){
     <div style="margin-top:12px">${barChart(bars,{h:90,goal:g,goalLabel:g+' min'})}</div></div>
 
 `,steps:stepsCard()};
-  return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}<span class="moment">${MOMENT_LABEL[mo]}</span></p>${vaultNudge()}
-  ${dueBanner()}
+  return `<h1 class="page cadh"><span>${dtxt}</span></h1>
+  <div id="cadran"></div><button id="cadPunch" data-act="punch" hidden></button>
+  ${vaultNudge()}
   ${mirrorCard(RG,`<div class="chips" style="margin-top:14px"><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div>`)}
   ${MOMENT_ORDER[mo].map(k=>B[k]).join('')}
 `;

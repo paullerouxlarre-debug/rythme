@@ -138,6 +138,40 @@ for (const dark of [false, true]) {
   }
 }
 
+/* ---------- 2 bis. cadran d'accueil ---------- */
+console.log('Cadran');
+for (const dark of [false, true]) {
+  const { c, p } = await ctx(dark); await seed(p, dark);
+  await p.evaluate(() => { const r = JSON.parse(localStorage.getItem('rythme_v4')), d = r.profiles[0].data;
+    d.work.days['2026-11-30'] = { in: '08:05', lo: '12:10', li: '13:05' };
+    d.events.push({ id: 'r', title: 'Réunion', kind: 'Boulot', date: '2026-11-30', time: '15:00', dur: 60 }, { id: 'q', title: 'Padel', kind: 'Sport', date: '2026-11-30', time: '18:30', dur: 90 });
+    localStorage.setItem('rythme_v4', JSON.stringify(r)); });
+  await p.goto(url('/new.html')); await p.waitForTimeout(1500);
+  const txt = () => p.evaluate(() => document.querySelector('.cad .ctr').innerText.replace(/\n+/g, ' | '));
+  const out = () => p.evaluate(() => JSON.parse(localStorage.getItem('rythme_v4')).profiles[0].data.work.days['2026-11-30'].out || '');
+  ok(/16:4\d/.test(await txt()), 'centre : départ conseillé — ' + await txt());
+  await p.screenshot({ path: path.join(OUT, `cadran-${dark ? 'sombre' : 'clair'}.png`) });
+  const k = await p.locator('.knob').boundingBox(), tb = await p.locator('nav.tabbar').boundingBox();
+  ok(k.y + k.height < tb.y, 'bouton de pointage au-dessus de la barre d\'onglets');
+  /* tourner l'anneau jusqu'à 18 h 45 (à droite, un peu plus bas) */
+  const g = await p.locator('.dial svg').boundingBox(), cx = g.x + g.width / 2, cy = g.y + g.height / 2, r = g.width * .4;
+  const at = m => { const a = m / 1440 * Math.PI * 2 + Math.PI / 2; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; };
+  await p.mouse.move(...at(860)); await p.mouse.down();
+  for (let m = 870; m <= 1125; m += 15) await p.mouse.move(...at(m));
+  const st = await txt(); await p.screenshot({ path: path.join(OUT, `cadran-tourne-${dark ? 'sombre' : 'clair'}.png`) });
+  ok(/padel/i.test(st), 'tourner : on lit ce qui se passe plus tard — ' + st);
+  await p.mouse.up(); await p.waitForTimeout(2600);
+  ok(/16:4\d/.test(await txt()), 'lâcher : retour à maintenant');
+  /* un toucher court ne pointe pas, maintenir pointe */
+  const kx = k.x + k.width / 2, ky = k.y + k.height / 2;
+  await p.mouse.move(kx, ky); await p.mouse.down(); await p.waitForTimeout(150); await p.mouse.up(); await p.waitForTimeout(250);
+  ok(!(await out()), 'toucher court : rien n\'est pointé');
+  await p.mouse.down(); await p.waitForTimeout(1100); await p.mouse.up(); await p.waitForTimeout(500);
+  ok(/^\d\d:\d\d$/.test(await out()), 'maintenir : départ pointé à ' + await out());
+  ok(!p.errs.length, 'aucune erreur ' + p.errs.join(' | '));
+  await c.close();
+}
+
 /* ---------- 3. compatibilité ancienne → nouvelle version ---------- */
 if (BASE) {
   console.log('Passage de l\'ancienne à la nouvelle version');

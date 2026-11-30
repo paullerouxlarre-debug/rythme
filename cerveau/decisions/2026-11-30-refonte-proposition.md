@@ -6,7 +6,9 @@ tags: [rythme, decision, refonte]
 
 # Refonte de Rythme : proposition
 
-Statut : **direction C · Cadran choisie par Paul le 30/11**. Phase 1 lancée : journal d'usage local (clé `rythme_usage`, heure + nom d'écran ou d'action, jamais le contenu, 6 000 entrées max, inclus dans la copie complète). Phase 2 faite le 30/11 avec l'accord de Paul (« je te laisse en autonomie ») : Vite + TypeScript + Svelte 5 installés, données dans IndexedDB, 45 tests verts (écrans identiques au pixel, copie complète identique avant/après). Choix : les vues actuelles restent en JavaScript et seront remplacées par des composants Svelte pendant la phase 3, plutôt que réécrites deux fois. Page complète avec maquettes : [propositions/refonte.html](../../propositions/refonte.html) (publiée en Artifact privé).
+Statut : **direction C · Cadran choisie par Paul le 30/11**. Phase 1 lancée (Paul avait choisi la direction sans répondre sur le journal ; interrupteur ajouté ensuite) : journal d'usage local (clé `rythme_usage`, heure + nom d'écran ou d'action, jamais le contenu, 6 000 entrées max, inclus dans la copie complète). Phase 2 faite le 30/11 avec l'accord de Paul (« je te laisse en autonomie ») : Vite + TypeScript + Svelte 5 installés, données dans IndexedDB, 45 tests verts (écrans identiques au pixel, copie complète identique avant/après). Choix : les vues actuelles restent en JavaScript et seront remplacées par des composants Svelte pendant la phase 3, plutôt que réécrites deux fois. Page complète avec maquettes : Artifact privé « Refonte de Rythme » (retirée du dépôt public le 30/11).
+
+Phase 3 faite le 30/11 : thèmes `alu` et `cadran`, cadran d'accueil Svelte (`app/src/ui/Cadran.svelte`), retours sonores et vibration (`app/src/feedback.ts`). Les autres onglets prennent la palette, leur redessin est en phase 5. Les fiches de paie perdues restent à diagnostiquer sur l'iPhone.
 
 ## Usage (hypothèses, faute de journal d'usage)
 - Les 42 versions du 27/10 au 30/11 touchent surtout Sport/pas/max (12), apparence et confort (11), Boulot/pointage (6), Planning (4), Argent (4), Nutrition/poids (2).

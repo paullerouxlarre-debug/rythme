@@ -34,7 +34,7 @@ const EK={Voyage:'#0A84FF',Sport:'#FF6B2C',Anniversaire:'#FF2D55',Boulot:'#5E5CE
 const SRC_COL=['#34C759','#0A84FF','#FF9500','#AF52DE','#FF2D55','#32ADE6','#FFCC00','#8E8E93'];
 const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['Prune','#7B3FA0'],['Brique','#B8461B'],['Ardoise','#475569']];
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */
-const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1]];
+const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1],['alu','Cadran clair','#F4F5F1','#E7E8E4',0],['cadran','Cadran sombre','#2B2F31','#101213',1]];
 const KEY='rythme_v4';
 const BUILD='__BUILD__';
 
@@ -109,7 +109,10 @@ try{
 }catch(e){}
 R.prefs=Object.assign({accent:ACCENTS[0][1],theme:'auto'},R.prefs||{});
 if(!R.prefs.v3){R.prefs.v3=1;R.prefs.accent=ACCENTS[0][1];}
-R.prefs=Object.assign({skinL:'lilas',skinD:'minuit',fs:1,hc:0,rm:'auto',warm:0},R.prefs);
+R.prefs=Object.assign({skinL:'alu',skinD:'cadran',fs:1,hc:0,rm:'auto',warm:0,snd:1,hap:1},R.prefs);
+/* refonte phase 3 : identité Cadran ; l'ancienne ambiance est gardée dans prefs.avant */
+if(!R.prefs.cadran){R.prefs.cadran=1;R.prefs.avant={skinL:R.prefs.skinL,skinD:R.prefs.skinD};R.prefs.skinL='alu';R.prefs.skinD='cadran';}
+window.__prefs=()=>R.prefs;
 if(!R.profiles||!R.profiles.length)R.profiles=[{id:uid(),name:'Moi',data:blank()}];
 if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;
 function useProfile(){const p=R.profiles.find(p=>p.id===R.active);p.data=migrate(p.data);S=p.data;}

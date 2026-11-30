@@ -166,3 +166,13 @@ function moneyMirror(){
   const verdict=!q?['Ton miroir se règle','Quelques mois de revenus et Rythme te situera.']:w.t==='up'?['Beau mois',mn+', au-dessus de tes revenus habituels.']:w.t==='ok'?['Mois dans ton rythme',mn+', comme tes mois habituels.']:['Mois plus léger',mn+', en dessous de tes revenus habituels.'];
   return mirrorPanel(off?'Miroir du mois dernier':'Miroir du mois',verdict,rows,'les 12 mois précédents');
 }
+
+/* ================= pont vers le cadran (app/src/ui/Cadran.svelte) ================= */
+window.__cadranModel=()=>{
+  const td=todayK(),rec=S.work.days[td]||{},ns=nextStep(rec),d=new Date(),ws=wk(td),days=[0,1,2,3,4,5,6].map(i=>addD(ws,i)),pd=punchDue(),ctx=dayCtx(td);
+  return {now:d.getHours()*60+d.getMinutes(),
+    rec:{in:rec.in||'',lo:rec.lo||'',li:rec.li||'',out:rec.out||''},leave:leaveAt(rec)||'',workMin:workMin(rec,true),target:dayTarget(),workDay:!!ctx.work,
+    step:ns?{k:ns[0],l:ns[1]}:null,due:pd?pd.st:'',
+    events:evOn(td).map(e=>({id:e.id,title:e.title||e.kind,kind:e.kind,col:EK[e.kind]||EK.Perso,time:e.end?'':(e.time||''),dur:+e.dur||0})),
+    move:{v:moveMin(td),g:S.goals.dayMin},sess:{v:inDays(days).length,g:S.goals.weekSessions},steps:{v:daySteps(td)||0,g:STEPGOAL()}};
+};

@@ -23,7 +23,7 @@ Les règles que toute évolution doit respecter. Si une demande les contredit, l
 - Rien les week-ends et les jours de congé. Fenêtre pop-up et bandeau cliquable pendant les créneaux.
 
 ## Style
-- **Refonte : direction Cadran** (30/11) : journée sur un cadran de 24 h, molette pour voyager dans le temps, chiffres en chasse fixe, clair et sombre conçus séparément.
+- **Refonte : direction Cadran** (30/11) : journée sur un cadran de 24 h, molette pour voyager dans le temps, chiffres en chasse fixe (`--num`), clair (`alu`) et sombre (`cadran`) conçus séparément, un seul accent ambre. Pointer = maintenir le bouton (un toucher court ne pointe pas). Sons, vibrations et journal d'usage coupables dans Réglages > Confort.
 - **Verre liquide** (v4, 03/11) : panneaux translucides flous sur un fond à halos de couleur, coins très ronds, barre d'onglets flottante, police système (SF Pro sur iPhone).
 - **Six ambiances** au choix dans Réglages : claires Lilas, Aube, Lagon, Brume ; sombres Minuit, Forêt. En mode Auto, l'ambiance claire le jour et la sombre le soir, selon l'iPhone.
 - **Bandeau du haut (29/11)** : voile givré couleur du fond de l'ambiance, jamais un bloc saturé. Voir [la décision](decisions/2026-11-29-bandeau-planning-couleurs.md).

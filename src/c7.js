@@ -17,15 +17,14 @@ function sheetInner(){
     ${R.profiles.length>1?`<button class="btn btn-ghost danger" style="width:100%;margin-top:12px" data-act="delprof">${ui.open.delp?'Confirmer la suppression de « '+esc(act.name)+' »':'Supprimer le profil actif'}</button>`:''}</div>
 
   <div class="sublabel">Apparence</div>
-  <div class="card">${[[0,'Ambiance claire',pf.skinL],[1,'Ambiance sombre',pf.skinD]].map(([d,l,cur])=>`<div class="field" style="margin-bottom:14px"><label>${l}</label><div class="skins">${SKINS.filter(x=>x[4]===d).map(([id,n,h,b])=>`<button class="skin ${cur===id?'on':''}" data-act="skin" data-id="${id}" aria-pressed="${cur===id}"><i style="background:radial-gradient(circle at 30% 30%,${h} 0,transparent 70%),${b}"></i><span>${n}</span></button>`).join('')}</div></div>`).join('')}
-    <div class="field" style="margin-top:14px"><label>Mode</label><div class="seg" style="margin:0">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button class="${pf.theme===k?'on':''}" data-act="theme" data-id="${k}">${l}</button>`).join('')}</div></div></div>
+  <div class="card"><div class="field" style="margin:0"><label>Mode</label><div class="seg" style="margin:0">${[['auto','Auto'],['light','Clair'],['dark','Sombre']].map(([k,l])=>`<button class="${pf.theme===k?'on':''}" data-act="theme" data-id="${k}">${l}</button>`).join('')}</div></div></div>
 
   <div class="sublabel">Confort</div>
   <div class="card">
     <div class="field" style="margin:0"><label>Taille du texte</label>
       <div class="fsprev" style="--fsp:${pf.fs||1}"><b>Aa</b><span>${{1:'Standard',1.1:'Grand',1.2:'Très grand',1.32:'Maxi'}[pf.fs||1]}</span></div>
       <div class="seg" style="margin:0">${[[1,'A'],[1.1,'A+'],[1.2,'A++'],[1.32,'A+++']].map(([k,l])=>`<button class="${(pf.fs||1)===k?'on':''}" data-act="fs" data-id="${k}" aria-pressed="${(pf.fs||1)===k}" aria-label="Taille ${l}">${l}</button>`).join('')}</div></div>
-    <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div></div>
+    <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm],['snd','Sons discrets','Crans du cadran et pointage. Suit le mode silencieux.',pf.snd],['hap','Vibrations','Si ton iPhone le permet.',pf.hap],['use','Journal d\'usage','Note l\'écran ou le bouton et l\'heure, jamais le contenu. Couper efface le journal.',pf.use!==0]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div></div>
 
   <div class="sublabel">Objectifs</div>
   <div class="card"><div class="form-grid">
@@ -200,7 +199,9 @@ function render(){
   const sub=ui.tab==='money'?ui.money:ui.tab==='sport'?ui.sp+'|'+ui.tl:ui.tab==='plan'?ui.plan:ui.tab==='today'?ui.tl:'';
   const key=ui.tab+'|'+sub+'|'+R.active;
   const main=$('#main');
+  if(window.__cadran)window.__cadran.unmount();
   main.innerHTML=V[ui.tab]();
+  const cr=$('#cadran');if(cr&&window.__cadran)window.__cadran.mount(cr);
   document.body.setAttribute('data-tab',ui.tab);
   const chg=key!==lastKey;
   /* fréquent = moins d'animation : l'entrée complète seulement la première fois qu'on ouvre une vue */
@@ -249,7 +250,7 @@ document.addEventListener('click',e=>{
   if(a==='skin'){const sk=SKINS.find(x=>x[0]===id);if(!sk)return;if(sk[4])R.prefs.skinD=id;else R.prefs.skinL=id;if(R.prefs.theme!=='auto')R.prefs.theme=sk[4]?'dark':'light';applyPrefs();save();renderSheet();render();return;}
   if(a==='accent'){R.prefs.accent=id;applyPrefs();save();renderSheet();render();return;}
   if(a==='fs'){R.prefs.fs=+id||1;applyPrefs();save();renderSheet();render();return;}
-  if(a==='pref'){const p=R.prefs;if(id==='hc')p.hc=p.hc?0:1;else if(id==='rmt')p.rm=p.rm==='reduce'?'auto':'reduce';else if(id==='warm'){p.warm=p.warm?0:1;if(p.warm&&!warmNow())toast('Actif de 21 h à 6 h');}applyPrefs();save();renderSheet();return;}
+  if(a==='pref'){const p=R.prefs;if(id==='hc')p.hc=p.hc?0:1;else if(id==='snd')p.snd=p.snd?0:1;else if(id==='hap')p.hap=p.hap?0:1;else if(id==='use'){p.use=p.use===0?1:0;if(p.use===0){usage.clear();toast('Journal coupé et effacé');}}else if(id==='rmt')p.rm=p.rm==='reduce'?'auto':'reduce';else if(id==='warm'){p.warm=p.warm?0:1;if(p.warm&&!warmNow())toast('Actif de 21 h à 6 h');}applyPrefs();save();renderSheet();return;}
   if(a==='theme'){R.prefs.theme=id;applyPrefs();save();renderSheet();return;}
   if(a==='switchprof'){R.active=id;afterProfile();return;}
   if(a==='renprof'){const n=val('pr-name').trim();if(!n)return;R.profiles.find(p=>p.id===R.active).name=n;save();renderSheet();render();return;}
