@@ -817,6 +817,29 @@ input[type=file]{ min-height:44px; padding:10px 0; }
 .pdadd{ width:100%; margin-top:10px; }
 @keyframes pdayin{ from{ opacity:0; transform:translateY(-6px) scale(.98); } }
 @media (prefers-reduced-motion:reduce){ .pday{ animation:none; } }
+
+/* ===== Mes données (coffre) ===== */
+.vset[open]>summary{margin-bottom:10px}
+.vcard{display:flex;flex-direction:column;gap:12px}
+.vhead{display:flex;align-items:center;justify-content:space-between}
+.vhead small{display:block;font-size:12.5px;color:var(--muted)}
+.vhead b{font-size:22px;letter-spacing:-.02em}
+.vdot{width:12px;height:12px;border-radius:50%;background:var(--surface-3)}
+.vdot.ok{background:#34C759;box-shadow:0 0 0 5px color-mix(in srgb,#34C759 18%,transparent)}
+.vdot.old{background:#FF9F0A;box-shadow:0 0 0 5px color-mix(in srgb,#FF9F0A 18%,transparent)}
+.vlist{padding:6px 16px}
+.vrow{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:.5px solid var(--sep);font-size:14.5px}
+.vrow:last-child{border-bottom:0}
+.vrow span{color:var(--muted)}
+.vrow b{font-variant-numeric:tabular-nums;text-align:right}
+.vrow.bad b{color:var(--negative)}
+.vrow.good b{color:#30B158}
+.vwarn{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:18px;margin-bottom:12px;background:color-mix(in srgb,var(--negative) 12%,transparent);border:1px solid color-mix(in srgb,var(--negative) 35%,transparent);font-size:14px}
+.vwarn small{color:var(--muted)}
+.vnudge{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;margin:4px 0 14px;font:inherit;color:var(--text);cursor:pointer}
+.vnudge b{font-size:15px}
+.vnudge span{font-size:13px;color:var(--muted)}
+.vnudge.bad{border:1px solid color-mix(in srgb,var(--negative) 40%,transparent)}
 </style>
 </head>
 <body>
@@ -880,29 +903,23 @@ const ACCENTS=[['Cobalt','#3B5BDB'],['Pin','#0B7A5C'],['Pétrole','#0E7490'],['P
 /* ambiances « verre liquide » : [id, nom, halo, fond, sombre] */
 const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#FFF3EE',0],['lagon','Lagon','#8EE3D0','#EAF7F5',0],['brume','Brume','#D6DCE8','#F1F2F4',0],['minuit','Minuit','#4C2BB8','#0B0D1A',1],['foret','Forêt','#1F6B4E','#0C1612',1]];
 const KEY='rythme_v4';
-const BUILD='29/11 23:46';
+const BUILD='30/11 12:54';
 
-const blankGame=()=>({pts:0,life:0,taps:0,skin:0,skins:[0],claimed:{},myg:[],mig:0,chest:{last:'',streak:0,best:0},own:[],eq:{head:'',face:'',bg:''},badges:{},circle:0,wb:'',sprint:{day:'',plays:0,best:0},goal:{wT:'',wS:'',dT:'',dFrom:''}});
 const blank=()=>({lines:[],ret:{ETF:6.5,Actions:8,Crypto:12},spread:{ETF:2.5,Actions:3.5,Crypto:8},dca:0,scen:null,
   proj:{init:5000,monthly:300,years:20,infl:2,goal:200000},ci:{init:1000,monthly:200,rate:7,years:20,freq:12},
   incomes:[],sources:['Salaire','Freelance','Dividendes','Autre'],pays:[],
   sim:{prix:300000,apport:30000,taux:3.6,duree:25,assu:0.34,notaire:21000,charges:0},sims:[],
   workouts:[],goals:{dayMin:45,weekSessions:4},profile:null,wlog:[],customEx:[],templates:[],events:[],
-  work:{days:{},target:39,m39:1},game:blankGame(),imported:0});
+  work:{days:{},target:39,m39:1},archive:{},imported:0});
 
 function migrate(d){
   const o=Object.assign(blank(),d||{});
   o.lines=(o.lines||[]).map(l=>{const n=Object.assign({},l);if(n.pct==null)n.pct=n.w||0;delete n.w;return n;});
   o.incomes=(o.incomes||[]).map(i=>Object.assign({source:'Salaire'},i));
   o.events=(o.events||[]).map(e=>Object.assign({},e,{kind:e.kind==='Travail'?'Boulot':(EK[e.kind]?e.kind:'Perso')}));
-  o.game=Object.assign(blankGame(),o.game||{});
-  o.game.goal=Object.assign({wT:'',wS:'',dT:'',dFrom:''},o.game.goal||{});
-  ['coins','gens','boost','t','pid','friends'].forEach(k=>delete o.game[k]);
-  const dg=blankGame();['myg','chest','own','eq','badges','sprint'].forEach(k=>{if(o.game[k]==null||typeof o.game[k]!==typeof dg[k])o.game[k]=dg[k];});
-  o.game.chest=Object.assign(dg.chest,o.game.chest);o.game.sprint=Object.assign(dg.sprint,o.game.sprint);o.game.eq=Object.assign(dg.eq,o.game.eq);
-  if(!o.game.mig){o.game.mig=1;const gg=o.game.goal,cl=o.game.claimed;
-    if(gg.wT>0&&gg.wS>0){o.game.myg.push({id:'w0',type:'weight',from:gg.wS,target:gg.wT,start:dkey(new Date())});[25,50,75,100].forEach(f=>{if(cl['g:w:'+f])cl['og:w0:'+f]=1;});}
-    if(gg.dT>0){o.game.myg.push({id:'d0',type:'km',target:gg.dT,start:gg.dFrom||dkey(new Date())});[25,50,75,100].forEach(f=>{if(cl['g:d:'+f])cl['og:d0:'+f]=1;});}}
+  /* le jeu a quitté l'app : ses données sont gardées telles quelles dans archive.jeu (exportées avec chaque copie) */
+  o.archive=Object.assign({},o.archive||{});
+  if(o.game&&!o.archive.jeu)o.archive.jeu=o.game;delete o.game;
   o.goalT=Object.assign({target:200000,years:15,init:null,rate:null},o.goalT||{});
   o.work=Object.assign({days:{},target:39},o.work||{});
   if(!o.work.m39){o.work.m39=1;if(o.work.target===35)o.work.target=39;}
@@ -915,9 +932,39 @@ function migrate(d){
     {id:'s1',name:'Prudent',mode:'mix',tilt:-1,rate:5,years:o.proj.years||20,init:o.proj.init,monthly:null,infl:o.proj.infl},
     {id:'s2',name:'Central',mode:'mix',tilt:0,rate:7,years:o.proj.years||20,init:o.proj.init,monthly:null,infl:o.proj.infl},
     {id:'s3',name:'Optimiste',mode:'mix',tilt:1,rate:9,years:o.proj.years||20,init:o.proj.init,monthly:null,infl:o.proj.infl}];
-  delete o.holdings;delete o.targets;delete o.log;delete o.wx;
+  ['holdings','targets','log'].forEach(k=>{if(o[k]!=null){if(o.archive[k]==null)o.archive[k]=o[k];delete o[k];}});delete o.wx;
   return o;
 }
+
+/* ================= coffre : copies automatiques et contrôle d'intégrité ================= */
+const RAW0=(()=>{try{return localStorage.getItem(KEY);}catch(e){return null;}})();
+const vault={_d:null,
+  open(){return this._d||(this._d=new Promise((res,rej)=>{try{const r=indexedDB.open('rythme_safe',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}}));},
+  async run(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));let out;if(q)q.onsuccess=()=>{out=q.result;};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});},
+  put(k,v){return this.run('readwrite',s=>{s.put(v,k);});},
+  get(k){return this.run('readonly',s=>s.get(k));},
+  del(k){return this.run('readwrite',s=>{s.delete(k);});},
+  list(){return this.run('readonly',s=>s.getAll(IDBKeyRange.bound('meta:','meta:\uffff'))).then(L=>(L||[]).sort((a,b)=>b.t-a.t));}
+};
+/* compte ce qu'il y a dans chaque domaine (tous profils) : sert au contrôle et à l'écran Mes données */
+const CNT=[['Séances de sport','workouts'],['Records et maxis','maxes'],['Programmes','progs'],['Jours de pas','steps'],['Pesées','wlog'],['Profil nutrition','profile'],['Événements','events'],['Jours pointés','work.days'],['Revenus','incomes'],['Fiches de paie','pays'],['Placements','lines'],['Simulations immo','sims']];
+function countOf(d,k){const v=k.split('.').reduce((o,x)=>o&&o[x],d);return v==null?0:Array.isArray(v)?v.length:typeof v==='object'?Object.keys(v).length:1;}
+function counts(r){const c={};((r&&r.profiles)||[]).forEach(p=>CNT.forEach(([n,k])=>{c[n]=(c[n]||0)+countOf(p.data||{},k);}));return c;}
+const snapId=()=>new Date().toISOString().replace(/[:.]/g,'-');
+async function snapshot(why,raw){
+  try{raw=raw==null?localStorage.getItem(KEY):raw;if(!raw)return;let c={};try{c=counts(JSON.parse(raw));}catch(e){c={illisible:1};}
+    const id=snapId();await vault.put('snap:'+id,raw);await vault.put('meta:'+id,{id,t:Date.now(),why,build:BUILD,size:raw.length,c});
+    const L=await vault.list();for(const m of L.slice(20)){await vault.del('snap:'+m.id);await vault.del('meta:'+m.id);}
+  }catch(e){}
+}
+let _integ=null,_saveErr=0;
+(function bootSafety(){
+  let chk=null;try{chk=JSON.parse(localStorage.getItem('rythme_check')||'null');}catch(e){}
+  const day=new Date().toISOString().slice(0,10);
+  if(RAW0&&(!chk||chk.b!==BUILD||chk.day!==day))snapshot(!chk||chk.b!==BUILD?'Avant la mise à jour':'Copie du jour',RAW0);
+  window.__chk=chk;
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+})();
 
 /* ================= state ================= */
 let R={active:null,profiles:[],prefs:{accent:ACCENTS[0][1],theme:'auto'}},S;
@@ -933,7 +980,16 @@ if(!R.profiles||!R.profiles.length)R.profiles=[{id:uid(),name:'Moi',data:blank()
 if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;
 function useProfile(){const p=R.profiles.find(p=>p.id===R.active);p.data=migrate(p.data);S=p.data;}
 useProfile();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R));}catch(e){}};
+const save=()=>{
+  try{localStorage.setItem(KEY,JSON.stringify(R));}
+  catch(e){if(!_saveErr){_saveErr=1;setTimeout(()=>{try{toast('Stockage plein : tes derniers ajouts ne sont pas enregistrés. Ouvre Mes données.');}catch(_){}},0);}return;}
+  _saveErr=0;
+  try{localStorage.setItem('rythme_check',JSON.stringify({b:BUILD,day:new Date().toISOString().slice(0,10),t:Date.now(),c:counts(R)}));}catch(e){}
+};
+/* contrôle à l'ouverture : un domaine qui a perdu des éléments sans que tu les supprimes = alerte */
+(function integrity(){const chk=window.__chk;if(!chk||!chk.c)return save();const now=counts(R),drop=[];
+  Object.keys(chk.c).forEach(n=>{if((now[n]||0)<chk.c[n])drop.push([n,chk.c[n],now[n]||0]);});
+  if(drop.length){_integ={drop,t:chk.t};snapshot('Juste avant la perte',RAW0);}else save();})();
 const ui={tab:'today',gt:'quest',qs:'d',bv:'f',tl:'',_dir:0,money:'hub',sp:'over',plan:'month',open:{},draft:null,sel:null,pm:0,edraft:null,msg:'',sheet:false,per:'7',grp:null,wd:null,rc:{d:'',t:'',p:'',v:'',order:[],neg:false},fuel:{min:90}};
 
 function applyPrefs(){
@@ -1444,7 +1500,7 @@ V.today=function(){
     <div style="margin-top:12px">${barChart(bars,{h:90,goal:g,goalLabel:g+' min'})}</div></div>
 
 `,steps:stepsCard()};
-  return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}<span class="moment">${MOMENT_LABEL[mo]}</span></p>
+  return `<h1 class="page">Aujourd'hui</h1><p class="pdate cap1">${dtxt}<span class="moment">${MOMENT_LABEL[mo]}</span></p>${vaultNudge()}
   ${dueBanner()}
   ${mirrorCard(RG,`<div class="chips" style="margin-top:14px"><span class="chip static">${ctx.name}${ctx.min?' · '+ctx.min+' min prévues':''}</span>${streak()?`<span class="chip static">Série de ${streak()} j</span>`:''}</div>`)}
   ${MOMENT_ORDER[mo].map(k=>B[k]).join('')}
@@ -3113,11 +3169,95 @@ document.addEventListener('click',e=>{
 /* 9 : les sections repliées des Réglages gardent leur état quand la feuille se redessine */
 document.addEventListener('toggle',e=>{const d=e.target;if(d&&d.dataset&&d.dataset.keep)ui.open[d.dataset.keep]=d.open;},true);
 
+/* ================= Mes données : copie complète, copies automatiques, contrôle ================= */
+const blob64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(',')[1]||'');r.onerror=()=>rej(r.error);r.readAsDataURL(b);});
+const b64blob=(s,type)=>{const bin=atob(s),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return new Blob([u],{type:type||'application/pdf'});};
+async function idbKeys(){const d=await idb.open();return new Promise((res,rej)=>{const q=d.transaction('f').objectStore('f').getAllKeys();q.onsuccess=()=>res(q.result||[]);q.onerror=()=>rej(q.error);});}
+/* une seule copie qui contient tout : données de tous les profils, PDF des fiches, archives (dont le jeu) */
+async function fullCopy(){
+  const files={};let keys=[];try{keys=await idbKeys();}catch(e){}
+  for(const k of keys){try{const b=await idb.get(k);if(b)files[k]={type:b.type||'application/pdf',name:b.name||'',b64:await blob64(b)};}catch(e){}}
+  return JSON.stringify({rythme:'copie-complete',v:1,build:BUILD,date:new Date().toISOString(),counts:counts(R),R,files});
+}
+const ageTxt=t=>{if(!t)return 'jamais';const d=Math.floor((Date.now()-t)/864e5);return d<1?'aujourd\'hui':d===1?'hier':'il y a '+d+' jours';};
+async function runDiag(){
+  const d={ls:[],pdf:0,orph:[],miss:[],snaps:[],est:null,pers:null,idbOk:true};
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);d.ls.push([k,(localStorage.getItem(k)||'').length]);}}catch(e){}
+  let fk=[];try{fk=await idbKeys();}catch(e){d.idbOk=false;}
+  const ids=new Set();R.profiles.forEach(p=>(((p.data||{}).pays)||[]).forEach(x=>ids.add(x.id)));
+  d.pdf=fk.length;d.orph=fk.filter(k=>!ids.has(k));d.miss=[...ids].filter(k=>!fk.includes(k));
+  try{d.snaps=await vault.list();}catch(e){d.snapErr=1;}
+  try{if(navigator.storage){if(navigator.storage.estimate)d.est=await navigator.storage.estimate();if(navigator.storage.persisted)d.pers=await navigator.storage.persisted();}}catch(e){}
+  ui.diag=d;if(ui.sheet)renderSheet();
+}
+const ko=n=>n>=1048576?fmtN(n/1048576,1)+' Mo':fmtN(Math.max(n,1)/1024)+' Ko';
+function vaultHTML(){
+  const c=counts(R),d=ui.diag,last=R.prefs.lastFull;
+  const rows=CNT.map(([n])=>`<div class="vrow"><span>${n}</span><b>${c[n]||0}</b></div>`).join('');
+  const alert=_integ?`<div class="vwarn"><b>Des données ont disparu depuis ta dernière ouverture</b>${_integ.drop.map(([n,a,b])=>`<span>${n} : ${a} → ${b}</span>`).join('')}<small>Une copie d'avant la perte a été gardée : restaure-la ci-dessous.</small></div>`:'';
+  const full=_saveErr?`<div class="vwarn"><b>Le stockage est plein</b><small>Tes derniers ajouts ne sont pas enregistrés. Enregistre une copie complète, puis supprime des PDF dont tu n'as plus besoin.</small></div>`:'';
+  let diag='<p class="note">Contrôle en cours…</p>';
+  if(d){
+    const pdfLine=d.idbOk?`<div class="vrow"><span>PDF de fiches gardés</span><b>${d.pdf}</b></div>`:`<div class="vrow"><span>PDF de fiches</span><b>stockage indisponible ici</b></div>`;
+    diag=`${pdfLine}
+    ${d.miss.length?`<div class="vrow bad"><span>Fiches dont le PDF manque</span><b>${d.miss.length}</b></div><p class="note">Leurs montants sont gardés. Le PDF n'est plus dans ce navigateur : il peut être dans une copie complète ou dans l'autre version de l'app (Claude ou iPhone).</p>`:''}
+    ${d.orph.length?`<div class="vrow good"><span>PDF retrouvés sans fiche</span><b>${d.orph.length}</b></div><button class="btn btn-primary" style="width:100%;margin:6px 0 4px" data-act="vrecover">${d.orph.length>1?'Remettre ces '+d.orph.length+' fiches':'Remettre cette fiche'} dans Revenus</button>`:''}
+    ${d.est&&d.est.usage!=null?`<div class="vrow"><span>Place utilisée</span><b>${ko(d.est.usage)}${d.est.quota?' sur '+ko(d.est.quota):''}</b></div>`:''}
+    <div class="vrow"><span>Stockage protégé du nettoyage</span><b>${d.pers?'oui':'non garanti'}</b></div>
+    <div class="vrow"><span>Version de l'app</span><b>${BUILD}</b></div>`;
+  }
+  const snaps=d&&d.snaps&&d.snaps.length?d.snaps.map(m=>{const tot=sum(Object.values(m.c||{}).map(Number).filter(isFinite));
+    return `<div class="row"><div style="min-width:0"><div class="row-title">${new Date(m.t).toLocaleDateString('fr-FR',{day:'numeric',month:'short'})} · ${new Date(m.t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})}</div><div class="row-sub">${esc(m.why)} · ${tot} éléments · ${ko(m.size)}</div></div><button class="btn btn-ghost" style="padding:6px 12px;font-size:12.5px;flex:none" data-act="vsnap" data-id="${esc(m.id)}">${ui.vsure===m.id?'Confirmer':'Restaurer'}</button></div>`;}).join(''):`<div class="empty">${d?'Aucune copie automatique pour l\'instant : la première se fait à la prochaine ouverture.':'…'}</div>`;
+  return `${alert}${full}
+  <div class="card vcard"><div class="vhead"><div><small>Dernière copie complète</small><b>${ageTxt(last)}</b></div><span class="vdot ${last&&Date.now()-last<8*864e5?'ok':'old'}"></span></div>
+    <button class="btn btn-primary" style="width:100%" data-act="vfull">Enregistrer une copie complète</button>
+    <p class="note" style="margin:8px 0 0">Tout est dedans : tous les profils, les PDF des fiches de paie et les archives. Sur l'iPhone, choisis <b>Enregistrer dans Fichiers</b> puis <b>iCloud Drive</b> : la copie est dans ton cloud, gratuitement.</p></div>
+  <div class="sublabel">Ce que contient l'app</div>
+  <div class="card vlist">${rows}${diag}</div>
+  <div class="sublabel">Copies automatiques</div>
+  <div class="card"><p class="note" style="margin:0 0 8px">Une copie est faite seule chaque jour et avant chaque mise à jour, dans le téléphone. Les 20 dernières sont gardées.</p><div class="row-list">${snaps}</div></div>
+  <div class="sublabel">Restaurer depuis un fichier</div>
+  <div class="card"><div style="display:flex;gap:8px;align-items:center"><input id="rs-f" type="file" accept=".json,application/json" style="flex:1;min-width:0"><button class="btn btn-ghost" data-act="restore">Restaurer</button></div>
+    <p class="note" style="margin:8px 0 0">Ta situation actuelle est copiée avant, tu peux donc revenir en arrière.</p></div>`;
+}
+/* rappel discret sur Aujourd'hui : seulement s'il y a un vrai sujet */
+function vaultNudge(){
+  if(_integ)return `<button class="card vnudge bad" data-act="opendata"><b>Des données ont disparu</b><span>Ouvre Mes données pour les restaurer</span></button>`;
+  if(_saveErr)return `<button class="card vnudge bad" data-act="opendata"><b>Stockage plein</b><span>Tes derniers ajouts ne sont pas enregistrés</span></button>`;
+  const l=R.prefs.lastFull;if(!l||Date.now()-l>14*864e5)return `<button class="card vnudge" data-act="vfull"><b>${l?'Ta dernière copie date de '+Math.floor((Date.now()-l)/864e5)+' jours':'Aucune copie de tes données'}</b><span>Un toucher pour l'enregistrer dans iCloud</span></button>`;
+  return '';
+}
+async function restoreObj(o,label){
+  await snapshot('Avant '+label);
+  let files=null;if(o&&o.rythme==='copie-complete'){files=o.files||{};o=o.R;}
+  if(!o||!o.profiles||!o.profiles.length)throw new Error('x');
+  if(files)for(const k of Object.keys(files)){try{await idb.put(k,b64blob(files[k].b64,files[k].type));}catch(e){}}
+  R=o;R.prefs=Object.assign({accent:ACCENTS[0][1],theme:'auto'},R.prefs||{});if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;
+  _integ=null;applyPrefs();useProfile();resetUi();save();
+}
+async function vaultAct(a,id){
+  if(a==='vfull'){toast('Préparation de la copie…');
+    try{const t=await fullCopy();await saveFile('rythme-copie-'+todayK()+'.json',t);R.prefs.lastFull=Date.now();save();toast('Copie enregistrée');}
+    catch(er){toast(er&&er.code==='declined'?'Copie annulée':'Copie impossible ici');}
+    if(ui.sheet)renderSheet();render();return true;}
+  if(a==='vsnap'){if(ui.vsure!==id){ui.vsure=id;renderSheet();return true;}ui.vsure=null;
+    try{const raw=await vault.get('snap:'+id);await restoreObj(JSON.parse(raw),'restauration');toast('Copie restaurée');}catch(e){toast('Cette copie est illisible');}
+    runDiag();renderSheet();render();return true;}
+  if(a==='vrecover'){const d=ui.diag;if(!d)return true;let n=0;
+    for(const k of d.orph){try{const b=await idb.get(k);if(!b)continue;S.pays.push({id:k,m:todayK().slice(0,7),source:'Salaire',net:0,name:b.name||'fiche-retrouvee.pdf',size:b.size||0});n++;}catch(e){}}
+    save();scanPays();toast(n+' fiche'+(n>1?'s':'')+' remise'+(n>1?'s':''));runDiag();render();return true;}
+  return false;
+}
+
 /* ================= réglages ================= */
 function sheetInner(){
   const act=R.profiles.find(p=>p.id===R.active),pf=R.prefs;
   return `<div class="sheet-in">
   <div class="sheet-top"><h1 class="page" style="margin:0">Réglages</h1><button class="btn btn-primary" style="flex:none" data-act="closeset">OK</button></div>
+
+  <details class="setg vset" data-keep="sgdata" ${ui.open.sgdata?'open':''}><summary><span><b>Mes données</b><small>Copie complète, copies automatiques, contrôle</small></span></summary>
+  ${vaultHTML()}
+  </details>
 
   <div class="sublabel">Profils</div>
   <div class="row-list">${R.profiles.map(p=>`<div class="row" style="cursor:pointer" data-act="switchprof" data-id="${p.id}"><div class="row-title">${esc(p.name)}</div>${p.id===R.active?'<span class="tag pos">actif</span>':'<span class="muted" style="font-size:12.5px">Passer sur ce profil</span>'}</div>`).join('')}</div>
@@ -3179,10 +3319,6 @@ function sheetInner(){
 
   </details>
 
-  <div class="sublabel">Sauvegarde</div>
-  <div class="card"><p class="note" style="margin:0 0 10px">Tes données vivent dans ce navigateur. Enregistre une copie pour les garder ou les passer sur un autre appareil.</p>
-    <div class="form-actions" style="margin-top:0"><button class="btn btn-ghost" data-act="backup">Enregistrer une copie</button></div>
-    <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><input id="rs-f" type="file" accept=".json,application/json" style="flex:1;min-width:0"><button class="btn btn-ghost" data-act="restore">Restaurer</button></div></div>
   <details class="setg danger" data-keep="sgdel" ${ui.open.sgdel?'open':''}><summary><span><b>Effacer les données</b><small>Profil ou tout Rythme</small></span></summary>
   <div class="card"><p class="note" style="margin:0 0 10px">Pense à enregistrer une copie avant. Ce qui est effacé ne peut pas être récupéré.</p>
     <button class="btn btn-ghost danger" style="width:100%" data-act="wipeprof">Remettre ce profil à zéro</button>
@@ -3209,7 +3345,7 @@ function renderConfirm(){
   const d=all?(s2?'Dernière confirmation. Il n\'y aura aucun moyen de revenir en arrière.':n+' profil'+(n>1?'s':'')+', '+nw+' séance'+(nw>1?'s':'')+', tes placements, revenus, heures et fiches de paie seront supprimés.'):nw+' séance'+(nw>1?'s':'')+', placements, revenus et heures de ce profil seront supprimés. Les autres profils ne bougent pas.';
   let m=$('#cfm');if(!m){m=document.createElement('div');m.id='cfm';m.className='cfm';document.body.appendChild(m);}
   m.innerHTML=`<div class="cfbox" role="alertdialog" aria-modal="true" aria-labelledby="cft"><div class="cfi">${IC(s2?'warn':'trash',26)}</div><h3 id="cft">${t}</h3><p>${d}</p>
-    <button class="btn btn-ghost" style="width:100%" data-act="backup">Enregistrer une copie d'abord</button>
+    <button class="btn btn-ghost" style="width:100%" data-act="vfull">Enregistrer une copie complète d'abord</button>
     <div class="cfrow"><button class="btn" data-act="cfno">Annuler</button><button class="btn cfdel" data-act="cfyes">${all?(s2?'Oui, tout effacer':'Effacer'):'Remettre à zéro'}</button></div></div>`;
   const box=m.querySelector('.cfbox');box.classList.remove('shake');void box.offsetWidth;if(s2)box.classList.add('shake');
 }
@@ -3356,7 +3492,8 @@ document.addEventListener('click',e=>{
   if(a==='toggle'){ui.open[id]=!ui.open[id];ui.msg='';if(id==='fe'){ui.edraft=null;ui.rs=ui.re=null;}if(id==='goal'||id==='tn'||id==='fl'||id==='pf'){render();return;}render();return;}
 
   /* réglages */
-  if(a==='settings'){ui.sheet=true;ui.msg='';renderSheet();return;}
+  if(a==='settings'||a==='opendata'){ui.sheet=true;ui.msg='';ui.diag=null;if(a==='opendata')ui.open.sgdata=true;renderSheet();runDiag();return;}
+  if(/^v(full|snap|recover)$/.test(a)){vaultAct(a,id);return;}
   if(a==='closeset'){ui.sheet=false;ui.open.delp=false;ui.msg='';renderSheet();return;}
   if(a==='skin'){const sk=SKINS.find(x=>x[0]===id);if(!sk)return;if(sk[4])R.prefs.skinD=id;else R.prefs.skinL=id;if(R.prefs.theme!=='auto')R.prefs.theme=sk[4]?'dark':'light';applyPrefs();save();renderSheet();render();return;}
   if(a==='accent'){R.prefs.accent=id;applyPrefs();save();renderSheet();render();return;}
@@ -3368,11 +3505,11 @@ document.addEventListener('click',e=>{
   if(a==='addprof'){const n=val('pr-new').trim();if(!n)return;const p={id:uid(),name:n,data:blank()};R.profiles.push(p);R.active=p.id;ui.tab='today';afterProfile();return;}
   if(a==='wipeprof'||a==='wipeall'){askConfirm(a);return;}
   if(a==='cfno'){closeConfirm();return;}
-  if(a==='cfyes'){const k=ui.cf;if(!k)return;if(k==='wipeall'&&ui.cfstep!==2){ui.cfstep=2;renderConfirm();return;}closeConfirm();doWipe(k);return;}
-  if(a==='delprof'){if(!ui.open.delp){ui.open.delp=true;renderSheet();return;}R.profiles=R.profiles.filter(p=>p.id!==R.active);R.active=R.profiles[0].id;afterProfile();return;}
+  if(a==='cfyes'){const k=ui.cf;if(!k)return;if(k==='wipeall'&&ui.cfstep!==2){ui.cfstep=2;renderConfirm();return;}closeConfirm();snapshot('Avant effacement');doWipe(k);return;}
+  if(a==='delprof'){if(!ui.open.delp){ui.open.delp=true;renderSheet();return;}snapshot('Avant suppression d\'un profil');R.profiles=R.profiles.filter(p=>p.id!==R.active);R.active=R.profiles[0].id;afterProfile();return;}
   if(a==='backup'){saveFile('rythme-sauvegarde.json',JSON.stringify(R)).then(()=>{ui.msg='Copie enregistrée.';renderSheet();}).catch(er=>{ui.msg=er&&er.code==='declined'?'Enregistrement annulé.':'L\'enregistrement de fichiers n\'est pas disponible ici.';renderSheet();});return;}
-  if(a==='restore'){const f=$('#rs-f')&&$('#rs-f').files[0];if(!f){ui.msg='Choisis d\'abord un fichier de sauvegarde.';renderSheet();return;}
-    readText(f).then(t=>{const o=JSON.parse(t);if(!o.profiles||!o.profiles.length)throw new Error('x');R=o;R.prefs=Object.assign({accent:ACCENTS[0][1],theme:'auto'},R.prefs||{});if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;applyPrefs();useProfile();resetUi();ui.msg='Données restaurées.';save();renderSheet();render();}).catch(()=>{ui.msg='Ce fichier n\'est pas une sauvegarde valide.';renderSheet();});return;}
+  if(a==='restore'){const f=$('#rs-f')&&$('#rs-f').files[0];if(!f){toast('Choisis d\'abord un fichier de copie');return;}
+    readText(f).then(t=>restoreObj(JSON.parse(t),'restauration d\'un fichier')).then(()=>{toast('Données restaurées');ui.diag=null;renderSheet();render();runDiag();}).catch(()=>toast('Ce fichier n\'est pas une copie valide'));return;}
   if(a==='hrimport'){
     const f=$('#hr-f')&&$('#hr-f').files[0];if(!f){ui.hmsg='Choisis d\'abord un fichier Excel.';renderSheet();return;}
     ui.hmsg='Lecture du fichier…';renderSheet();

@@ -38,27 +38,21 @@ const SKINS=[['lilas','Lilas','#C9B8FF','#EEF0F7',0],['aube','Aube','#FFB4A2','#
 const KEY='rythme_v4';
 const BUILD='__BUILD__';
 
-const blankGame=()=>({pts:0,life:0,taps:0,skin:0,skins:[0],claimed:{},myg:[],mig:0,chest:{last:'',streak:0,best:0},own:[],eq:{head:'',face:'',bg:''},badges:{},circle:0,wb:'',sprint:{day:'',plays:0,best:0},goal:{wT:'',wS:'',dT:'',dFrom:''}});
 const blank=()=>({lines:[],ret:{ETF:6.5,Actions:8,Crypto:12},spread:{ETF:2.5,Actions:3.5,Crypto:8},dca:0,scen:null,
   proj:{init:5000,monthly:300,years:20,infl:2,goal:200000},ci:{init:1000,monthly:200,rate:7,years:20,freq:12},
   incomes:[],sources:['Salaire','Freelance','Dividendes','Autre'],pays:[],
   sim:{prix:300000,apport:30000,taux:3.6,duree:25,assu:0.34,notaire:21000,charges:0},sims:[],
   workouts:[],goals:{dayMin:45,weekSessions:4},profile:null,wlog:[],customEx:[],templates:[],events:[],
-  work:{days:{},target:39,m39:1},game:blankGame(),imported:0});
+  work:{days:{},target:39,m39:1},archive:{},imported:0});
 
 function migrate(d){
   const o=Object.assign(blank(),d||{});
   o.lines=(o.lines||[]).map(l=>{const n=Object.assign({},l);if(n.pct==null)n.pct=n.w||0;delete n.w;return n;});
   o.incomes=(o.incomes||[]).map(i=>Object.assign({source:'Salaire'},i));
   o.events=(o.events||[]).map(e=>Object.assign({},e,{kind:e.kind==='Travail'?'Boulot':(EK[e.kind]?e.kind:'Perso')}));
-  o.game=Object.assign(blankGame(),o.game||{});
-  o.game.goal=Object.assign({wT:'',wS:'',dT:'',dFrom:''},o.game.goal||{});
-  ['coins','gens','boost','t','pid','friends'].forEach(k=>delete o.game[k]);
-  const dg=blankGame();['myg','chest','own','eq','badges','sprint'].forEach(k=>{if(o.game[k]==null||typeof o.game[k]!==typeof dg[k])o.game[k]=dg[k];});
-  o.game.chest=Object.assign(dg.chest,o.game.chest);o.game.sprint=Object.assign(dg.sprint,o.game.sprint);o.game.eq=Object.assign(dg.eq,o.game.eq);
-  if(!o.game.mig){o.game.mig=1;const gg=o.game.goal,cl=o.game.claimed;
-    if(gg.wT>0&&gg.wS>0){o.game.myg.push({id:'w0',type:'weight',from:gg.wS,target:gg.wT,start:dkey(new Date())});[25,50,75,100].forEach(f=>{if(cl['g:w:'+f])cl['og:w0:'+f]=1;});}
-    if(gg.dT>0){o.game.myg.push({id:'d0',type:'km',target:gg.dT,start:gg.dFrom||dkey(new Date())});[25,50,75,100].forEach(f=>{if(cl['g:d:'+f])cl['og:d0:'+f]=1;});}}
+  /* le jeu a quitté l'app : ses données sont gardées telles quelles dans archive.jeu (exportées avec chaque copie) */
+  o.archive=Object.assign({},o.archive||{});
+  if(o.game&&!o.archive.jeu)o.archive.jeu=o.game;delete o.game;
   o.goalT=Object.assign({target:200000,years:15,init:null,rate:null},o.goalT||{});
   o.work=Object.assign({days:{},target:39},o.work||{});
   if(!o.work.m39){o.work.m39=1;if(o.work.target===35)o.work.target=39;}
@@ -71,9 +65,39 @@ function migrate(d){
     {id:'s1',name:'Prudent',mode:'mix',tilt:-1,rate:5,years:o.proj.years||20,init:o.proj.init,monthly:null,infl:o.proj.infl},
     {id:'s2',name:'Central',mode:'mix',tilt:0,rate:7,years:o.proj.years||20,init:o.proj.init,monthly:null,infl:o.proj.infl},
     {id:'s3',name:'Optimiste',mode:'mix',tilt:1,rate:9,years:o.proj.years||20,init:o.proj.init,monthly:null,infl:o.proj.infl}];
-  delete o.holdings;delete o.targets;delete o.log;delete o.wx;
+  ['holdings','targets','log'].forEach(k=>{if(o[k]!=null){if(o.archive[k]==null)o.archive[k]=o[k];delete o[k];}});delete o.wx;
   return o;
 }
+
+/* ================= coffre : copies automatiques et contrôle d'intégrité ================= */
+const RAW0=(()=>{try{return localStorage.getItem(KEY);}catch(e){return null;}})();
+const vault={_d:null,
+  open(){return this._d||(this._d=new Promise((res,rej)=>{try{const r=indexedDB.open('rythme_safe',1);r.onupgradeneeded=()=>r.result.createObjectStore('s');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);}catch(e){rej(e);}}));},
+  async run(mode,fn){const d=await this.open();return new Promise((res,rej)=>{const t=d.transaction('s',mode),q=fn(t.objectStore('s'));let out;if(q)q.onsuccess=()=>{out=q.result;};t.oncomplete=()=>res(out);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);});},
+  put(k,v){return this.run('readwrite',s=>{s.put(v,k);});},
+  get(k){return this.run('readonly',s=>s.get(k));},
+  del(k){return this.run('readwrite',s=>{s.delete(k);});},
+  list(){return this.run('readonly',s=>s.getAll(IDBKeyRange.bound('meta:','meta:\uffff'))).then(L=>(L||[]).sort((a,b)=>b.t-a.t));}
+};
+/* compte ce qu'il y a dans chaque domaine (tous profils) : sert au contrôle et à l'écran Mes données */
+const CNT=[['Séances de sport','workouts'],['Records et maxis','maxes'],['Programmes','progs'],['Jours de pas','steps'],['Pesées','wlog'],['Profil nutrition','profile'],['Événements','events'],['Jours pointés','work.days'],['Revenus','incomes'],['Fiches de paie','pays'],['Placements','lines'],['Simulations immo','sims']];
+function countOf(d,k){const v=k.split('.').reduce((o,x)=>o&&o[x],d);return v==null?0:Array.isArray(v)?v.length:typeof v==='object'?Object.keys(v).length:1;}
+function counts(r){const c={};((r&&r.profiles)||[]).forEach(p=>CNT.forEach(([n,k])=>{c[n]=(c[n]||0)+countOf(p.data||{},k);}));return c;}
+const snapId=()=>new Date().toISOString().replace(/[:.]/g,'-');
+async function snapshot(why,raw){
+  try{raw=raw==null?localStorage.getItem(KEY):raw;if(!raw)return;let c={};try{c=counts(JSON.parse(raw));}catch(e){c={illisible:1};}
+    const id=snapId();await vault.put('snap:'+id,raw);await vault.put('meta:'+id,{id,t:Date.now(),why,build:BUILD,size:raw.length,c});
+    const L=await vault.list();for(const m of L.slice(20)){await vault.del('snap:'+m.id);await vault.del('meta:'+m.id);}
+  }catch(e){}
+}
+let _integ=null,_saveErr=0;
+(function bootSafety(){
+  let chk=null;try{chk=JSON.parse(localStorage.getItem('rythme_check')||'null');}catch(e){}
+  const day=new Date().toISOString().slice(0,10);
+  if(RAW0&&(!chk||chk.b!==BUILD||chk.day!==day))snapshot(!chk||chk.b!==BUILD?'Avant la mise à jour':'Copie du jour',RAW0);
+  window.__chk=chk;
+  try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist();}catch(e){}
+})();
 
 /* ================= state ================= */
 let R={active:null,profiles:[],prefs:{accent:ACCENTS[0][1],theme:'auto'}},S;
@@ -89,7 +113,16 @@ if(!R.profiles||!R.profiles.length)R.profiles=[{id:uid(),name:'Moi',data:blank()
 if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;
 function useProfile(){const p=R.profiles.find(p=>p.id===R.active);p.data=migrate(p.data);S=p.data;}
 useProfile();
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(R));}catch(e){}};
+const save=()=>{
+  try{localStorage.setItem(KEY,JSON.stringify(R));}
+  catch(e){if(!_saveErr){_saveErr=1;setTimeout(()=>{try{toast('Stockage plein : tes derniers ajouts ne sont pas enregistrés. Ouvre Mes données.');}catch(_){}},0);}return;}
+  _saveErr=0;
+  try{localStorage.setItem('rythme_check',JSON.stringify({b:BUILD,day:new Date().toISOString().slice(0,10),t:Date.now(),c:counts(R)}));}catch(e){}
+};
+/* contrôle à l'ouverture : un domaine qui a perdu des éléments sans que tu les supprimes = alerte */
+(function integrity(){const chk=window.__chk;if(!chk||!chk.c)return save();const now=counts(R),drop=[];
+  Object.keys(chk.c).forEach(n=>{if((now[n]||0)<chk.c[n])drop.push([n,chk.c[n],now[n]||0]);});
+  if(drop.length){_integ={drop,t:chk.t};snapshot('Juste avant la perte',RAW0);}else save();})();
 const ui={tab:'today',gt:'quest',qs:'d',bv:'f',tl:'',_dir:0,money:'hub',sp:'over',plan:'month',open:{},draft:null,sel:null,pm:0,edraft:null,msg:'',sheet:false,per:'7',grp:null,wd:null,rc:{d:'',t:'',p:'',v:'',order:[],neg:false},fuel:{min:90}};
 
 function applyPrefs(){

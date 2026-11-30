@@ -9,6 +9,7 @@ tags: [rythme, regles]
 Les règles que toute évolution doit respecter. Si une demande les contredit, la demande gagne, et la règle est mise à jour ici.
 
 ## Données
+- Aucune perte : copie automatique avant chaque mise à jour, restauration ou effacement ; un module retiré range ses données dans `archive` au lieu de les supprimer.
 - **Une case vide n'est pas un 0** : une valeur non renseignée est nulle et n'entre dans aucun calcul.
 - **100 % local** : `localStorage` du téléphone, rien n'est envoyé ailleurs (seule exception choisie : le Gist GitHub privé pour les pas).
 - **Supprimer = double confirmation** dans une fenêtre de l'app.

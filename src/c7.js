@@ -5,6 +5,10 @@ function sheetInner(){
   return `<div class="sheet-in">
   <div class="sheet-top"><h1 class="page" style="margin:0">Réglages</h1><button class="btn btn-primary" style="flex:none" data-act="closeset">OK</button></div>
 
+  <details class="setg vset" data-keep="sgdata" ${ui.open.sgdata?'open':''}><summary><span><b>Mes données</b><small>Copie complète, copies automatiques, contrôle</small></span></summary>
+  ${vaultHTML()}
+  </details>
+
   <div class="sublabel">Profils</div>
   <div class="row-list">${R.profiles.map(p=>`<div class="row" style="cursor:pointer" data-act="switchprof" data-id="${p.id}"><div class="row-title">${esc(p.name)}</div>${p.id===R.active?'<span class="tag pos">actif</span>':'<span class="muted" style="font-size:12.5px">Passer sur ce profil</span>'}</div>`).join('')}</div>
   <div class="card" style="margin-top:10px">
@@ -65,10 +69,6 @@ function sheetInner(){
 
   </details>
 
-  <div class="sublabel">Sauvegarde</div>
-  <div class="card"><p class="note" style="margin:0 0 10px">Tes données vivent dans ce navigateur. Enregistre une copie pour les garder ou les passer sur un autre appareil.</p>
-    <div class="form-actions" style="margin-top:0"><button class="btn btn-ghost" data-act="backup">Enregistrer une copie</button></div>
-    <div style="display:flex;gap:8px;margin-top:12px;align-items:center"><input id="rs-f" type="file" accept=".json,application/json" style="flex:1;min-width:0"><button class="btn btn-ghost" data-act="restore">Restaurer</button></div></div>
   <details class="setg danger" data-keep="sgdel" ${ui.open.sgdel?'open':''}><summary><span><b>Effacer les données</b><small>Profil ou tout Rythme</small></span></summary>
   <div class="card"><p class="note" style="margin:0 0 10px">Pense à enregistrer une copie avant. Ce qui est effacé ne peut pas être récupéré.</p>
     <button class="btn btn-ghost danger" style="width:100%" data-act="wipeprof">Remettre ce profil à zéro</button>
@@ -95,7 +95,7 @@ function renderConfirm(){
   const d=all?(s2?'Dernière confirmation. Il n\'y aura aucun moyen de revenir en arrière.':n+' profil'+(n>1?'s':'')+', '+nw+' séance'+(nw>1?'s':'')+', tes placements, revenus, heures et fiches de paie seront supprimés.'):nw+' séance'+(nw>1?'s':'')+', placements, revenus et heures de ce profil seront supprimés. Les autres profils ne bougent pas.';
   let m=$('#cfm');if(!m){m=document.createElement('div');m.id='cfm';m.className='cfm';document.body.appendChild(m);}
   m.innerHTML=`<div class="cfbox" role="alertdialog" aria-modal="true" aria-labelledby="cft"><div class="cfi">${IC(s2?'warn':'trash',26)}</div><h3 id="cft">${t}</h3><p>${d}</p>
-    <button class="btn btn-ghost" style="width:100%" data-act="backup">Enregistrer une copie d'abord</button>
+    <button class="btn btn-ghost" style="width:100%" data-act="vfull">Enregistrer une copie complète d'abord</button>
     <div class="cfrow"><button class="btn" data-act="cfno">Annuler</button><button class="btn cfdel" data-act="cfyes">${all?(s2?'Oui, tout effacer':'Effacer'):'Remettre à zéro'}</button></div></div>`;
   const box=m.querySelector('.cfbox');box.classList.remove('shake');void box.offsetWidth;if(s2)box.classList.add('shake');
 }
@@ -242,7 +242,8 @@ document.addEventListener('click',e=>{
   if(a==='toggle'){ui.open[id]=!ui.open[id];ui.msg='';if(id==='fe'){ui.edraft=null;ui.rs=ui.re=null;}if(id==='goal'||id==='tn'||id==='fl'||id==='pf'){render();return;}render();return;}
 
   /* réglages */
-  if(a==='settings'){ui.sheet=true;ui.msg='';renderSheet();return;}
+  if(a==='settings'||a==='opendata'){ui.sheet=true;ui.msg='';ui.diag=null;if(a==='opendata')ui.open.sgdata=true;renderSheet();runDiag();return;}
+  if(/^v(full|snap|recover)$/.test(a)){vaultAct(a,id);return;}
   if(a==='closeset'){ui.sheet=false;ui.open.delp=false;ui.msg='';renderSheet();return;}
   if(a==='skin'){const sk=SKINS.find(x=>x[0]===id);if(!sk)return;if(sk[4])R.prefs.skinD=id;else R.prefs.skinL=id;if(R.prefs.theme!=='auto')R.prefs.theme=sk[4]?'dark':'light';applyPrefs();save();renderSheet();render();return;}
   if(a==='accent'){R.prefs.accent=id;applyPrefs();save();renderSheet();render();return;}
@@ -254,11 +255,11 @@ document.addEventListener('click',e=>{
   if(a==='addprof'){const n=val('pr-new').trim();if(!n)return;const p={id:uid(),name:n,data:blank()};R.profiles.push(p);R.active=p.id;ui.tab='today';afterProfile();return;}
   if(a==='wipeprof'||a==='wipeall'){askConfirm(a);return;}
   if(a==='cfno'){closeConfirm();return;}
-  if(a==='cfyes'){const k=ui.cf;if(!k)return;if(k==='wipeall'&&ui.cfstep!==2){ui.cfstep=2;renderConfirm();return;}closeConfirm();doWipe(k);return;}
-  if(a==='delprof'){if(!ui.open.delp){ui.open.delp=true;renderSheet();return;}R.profiles=R.profiles.filter(p=>p.id!==R.active);R.active=R.profiles[0].id;afterProfile();return;}
+  if(a==='cfyes'){const k=ui.cf;if(!k)return;if(k==='wipeall'&&ui.cfstep!==2){ui.cfstep=2;renderConfirm();return;}closeConfirm();snapshot('Avant effacement');doWipe(k);return;}
+  if(a==='delprof'){if(!ui.open.delp){ui.open.delp=true;renderSheet();return;}snapshot('Avant suppression d\'un profil');R.profiles=R.profiles.filter(p=>p.id!==R.active);R.active=R.profiles[0].id;afterProfile();return;}
   if(a==='backup'){saveFile('rythme-sauvegarde.json',JSON.stringify(R)).then(()=>{ui.msg='Copie enregistrée.';renderSheet();}).catch(er=>{ui.msg=er&&er.code==='declined'?'Enregistrement annulé.':'L\'enregistrement de fichiers n\'est pas disponible ici.';renderSheet();});return;}
-  if(a==='restore'){const f=$('#rs-f')&&$('#rs-f').files[0];if(!f){ui.msg='Choisis d\'abord un fichier de sauvegarde.';renderSheet();return;}
-    readText(f).then(t=>{const o=JSON.parse(t);if(!o.profiles||!o.profiles.length)throw new Error('x');R=o;R.prefs=Object.assign({accent:ACCENTS[0][1],theme:'auto'},R.prefs||{});if(!R.profiles.find(p=>p.id===R.active))R.active=R.profiles[0].id;applyPrefs();useProfile();resetUi();ui.msg='Données restaurées.';save();renderSheet();render();}).catch(()=>{ui.msg='Ce fichier n\'est pas une sauvegarde valide.';renderSheet();});return;}
+  if(a==='restore'){const f=$('#rs-f')&&$('#rs-f').files[0];if(!f){toast('Choisis d\'abord un fichier de copie');return;}
+    readText(f).then(t=>restoreObj(JSON.parse(t),'restauration d\'un fichier')).then(()=>{toast('Données restaurées');ui.diag=null;renderSheet();render();runDiag();}).catch(()=>toast('Ce fichier n\'est pas une copie valide'));return;}
   if(a==='hrimport'){
     const f=$('#hr-f')&&$('#hr-f').files[0];if(!f){ui.hmsg='Choisis d\'abord un fichier Excel.';renderSheet();return;}
     ui.hmsg='Lecture du fichier…';renderSheet();
