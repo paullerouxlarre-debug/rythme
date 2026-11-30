@@ -142,7 +142,7 @@ const moveMin=k=>sum(wOn(k).map(w=>w.min))+stepMin(k);
 
 /* fenêtre de pointage qui s'ouvre d'elle-même pendant les créneaux (une fois par étape et par jour) */
 function duePopup(){
-  if(document.documentElement.hasAttribute('data-n3'))return;/* l'accueil 3D montre déjà le pointage */
+  if(document.documentElement.matches('[data-n3],[data-n3wait]'))return;/* l'accueil 3D montre déjà le pointage */
   const p=punchDue();if(!p||p.st==='soon'||ui.tab!=='today'||$('#cfm'))return;
   const td=todayK(),k=td+':'+p.k+':'+(p.st==='late'?'l':'n');S.popSeen=S.popSeen&&S.popSeen.d===td?S.popSeen:{d:td,k:[]};
   if(S.popSeen.k.includes(k))return;S.popSeen.k.push(k);saveSoon();

@@ -48,6 +48,12 @@ Conseil : Relief avec la ligne de commande d'Affiche.
 - Les saisies détaillées (séances, fiches de paie, placements, immo, pas) restent les écrans de l'app, aux teintes Sable et Graphite, avec « Retour à Rythme ».
 - Interface classique : Réglages > Données, profils, imports > Interface 3D > Couper (`prefs.n3 = 0`, anciennes ambiances rendues).
 
+## Rangement (30/11)
+- Paul : « le design est super mais la disposition des onglets est trop dure à comprendre ». La règle « pas de barre d'onglets » tombe : barre fixe identique partout, Accueil · Planning · Boulot · Sport · Santé · Argent (Corps et Table disparaissent).
+- Un seul niveau de sous-onglets, en haut, cinq au plus. Six chiffres clés par écran, le reste dans « Voir les N chiffres ». Boutons nommés par ce qu'ils font. « + », recherche et réglages toujours en haut à droite.
+- Accueil : journée en 3D, action du moment, une carte par domaine, trois « À savoir » tirées des données (`n3Insights` dans c9.js), les infos de fond tournent chaque jour.
+- Planning ouvert en vue 3 jours (titres lisibles).
+
 Related: [Proposition précédente](2026-11-30-refonte-proposition.md) · [Coffre](2026-11-30-coffre-donnees.md)
 
 Up: [Décisions](README.md)
