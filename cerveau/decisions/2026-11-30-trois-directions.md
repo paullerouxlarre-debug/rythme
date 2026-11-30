@@ -25,6 +25,11 @@ Conseil : Relief avec la ligne de commande d'Affiche.
 - Navigation cachée moins trouvée : toujours des destinations visibles ou révélées d'un toucher.
 - iOS 26.5 : vibration web seulement si le doigt touche un interrupteur natif.
 
+## Suite du 30/11
+- Relief, Affiche, Galet : idées d'usage appréciées, ambiances refusées. Cadrans à gestes : trop originaux à l'usage. Cadran simple : trop pauvre. Rendu « Premium » vectoriel : non retenu.
+- **Retenu par Paul** : la scène de particules avec inventaire de chiffres, à pousser en vraie 3D avec beaucoup de statistiques. Prototype « Rythme 3D » (Artifact privé) : un objet par groupe, 157 chiffres, fiche commune, comparaison, épingles, recherche, teintes Sable et Graphite.
+- Jeux et films : source d'organisation et d'accessibilité, pas de style. App pro et premium.
+
 Related: [Proposition précédente](2026-11-30-refonte-proposition.md) · [Coffre](2026-11-30-coffre-donnees.md)
 
 Up: [Décisions](README.md)
