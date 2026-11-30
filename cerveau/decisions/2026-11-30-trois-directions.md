@@ -37,6 +37,10 @@ Conseil : Relief avec la ligne de commande d'Affiche.
 - Accueil selon le moment : action, suite, ce qui est à régler, espaces, champ unique. Plus d'âge physio ni de chiffres épinglés.
 - Planning complet : Jour, 3 jours, Semaine, Mois, Liste ; déplacer, étirer, conflits, créneaux libres, répétitions, rappels, filtres, saisie en une phrase.
 
+## Mise en ligne du prototype (30/11)
+- Page séparée `/rythme/3d/`, à la demande de Paul, valeurs inventées ; l'app `/rythme/` n'est pas touchée. `3d/build.py` l'enveloppe depuis `propositions/rythme-3d.html` (local).
+- Les quatre heures en haut de l'accueil, incomprises, sont retirées : l'accueil suit l'heure réelle, l'aperçu des moments est dans Réglages. Le planning suit la date du jour.
+
 Related: [Proposition précédente](2026-11-30-refonte-proposition.md) · [Coffre](2026-11-30-coffre-donnees.md)
 
 Up: [Décisions](README.md)
