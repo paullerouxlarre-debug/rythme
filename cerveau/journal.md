@@ -10,6 +10,7 @@ Chaque mise en ligne sur GitHub, de la plus récente à la plus ancienne. Le cod
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-11-30 | [`7de73de`](https://github.com/paullerouxlarre-debug/rythme/commit/7de73de) | Refonte phase 3 : identité Cadran (graphite et aluminium, accent ambre, chiffres en chasse fixe) ; accueil sur un cadran de 24 h à tourner, bouton à maintenir pour pointer, sons et vibrations discrets ; interrupteur du journal d'usage |
 | 2026-11-30 | [`4609bae`](https://github.com/paullerouxlarre-debug/rythme/commit/4609bae) | Refonte phase 2, sans changement visible : construction par Vite (TypeScript, Svelte prêt pour le Cadran), données rangées dans IndexedDB avec miroir local (plus de limite de 5 Mo, retour automatique si le stockage local est effacé), 45 tests automatiques lancés par GitHub à chaque envoi |
 | 2026-11-30 | [`42a17ba`](https://github.com/paullerouxlarre-debug/rythme/commit/42a17ba) | Refonte phase 1 : journal d'usage local (écran ou action et heure, jamais le contenu), visible dans Mes données et inclus dans la copie complète ; direction Cadran retenue |
 | 2026-11-30 | [`58df1f3`](https://github.com/paullerouxlarre-debug/rythme/commit/58df1f3) | Coffre (Réglages > Mes données) : copie complète avec les PDF des fiches, copies automatiques chaque jour et avant chaque mise à jour, contrôle d'intégrité à l'ouverture, alerte si stockage plein, PDF orphelins récupérables ; données du jeu rangées dans les archives |
