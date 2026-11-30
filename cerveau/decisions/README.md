@@ -27,5 +27,6 @@ Une note par choix structurant : ce qui a été décidé, et pourquoi. Nom de fi
 - [Bandeau givré et planning aux couleurs de l'ambiance](2026-11-29-bandeau-planning-couleurs.md) : 2026-11-29
 - [Planning v7, Miroir de la journée et calendrier continu](2026-11-29-planning-miroir-continu.md) : 2026-11-29
 - [Coffre des données (étape 0 de la refonte)](2026-11-30-coffre-donnees.md) : 2026-11-30
+- [Refonte de Rythme, proposition (étapes 1 à 5)](2026-11-30-refonte-proposition.md) : 2026-11-30
 
 Up: [Accueil](../README.md)

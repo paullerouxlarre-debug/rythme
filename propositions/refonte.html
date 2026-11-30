@@ -1,0 +1,394 @@
+<title>Refonte de Rythme</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&family=Archivo:wdth,wght@62..125,500;62..125,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Mise en page : une colonne de lecture (72ch) qui s'élargit pour les trois téléphones côte à côte. */
+:root{
+  --bg:#F2F3F0; --fg:#15181A; --muted:#5B625F; --line:rgba(21,24,26,.12); --card:#FFFFFF; --accent:#2F5D50; --accent-soft:rgba(47,93,80,.10); --warn:#9A5B00;
+  --f-head:"Inter Tight",system-ui,sans-serif; --f-body:"Inter",system-ui,sans-serif; --f-mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0F1211;--fg:#E8ECEA;--muted:#9EA7A3;--line:rgba(232,236,234,.12);--card:#171B1A;--accent:#8CC8B3;--accent-soft:rgba(140,200,179,.12);--warn:#E8A34A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0F1211;--fg:#E8ECEA;--muted:#9EA7A3;--line:rgba(232,236,234,.12);--card:#171B1A;--accent:#8CC8B3;--accent-soft:rgba(140,200,179,.12);--warn:#E8A34A;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.read{max-width:72ch}
+h1,h2,h3{font-family:var(--f-head);letter-spacing:-.02em;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,6vw,56px);line-height:1.02}
+h2{font-size:28px;line-height:1.15;margin-top:8px}
+h3{font-size:18px}
+p{margin:0}
+.lead{font-size:18px;color:var(--muted);margin-top:14px}
+.step{display:inline-block;font:500 12.5px var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+section{margin-top:72px;display:flex;flex-direction:column;gap:18px}
+.note{font-size:14.5px;color:var(--muted)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.flag{border-left:3px solid var(--warn);padding:10px 14px;background:color-mix(in srgb,var(--warn) 8%,transparent);border-radius:0 12px 12px 0;font-size:15px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:22px;align-items:start}
+ul{margin:0;padding-left:20px} li{margin:4px 0}
+a{color:var(--accent)}
+.bars{display:grid;gap:8px;font-size:14.5px}
+.bar{display:grid;grid-template-columns:150px 1fr 28px;align-items:center;gap:10px}
+.bar i{display:block;height:10px;border-radius:6px;background:var(--accent)}
+.bar b{font-variant-numeric:tabular-nums;text-align:right;font-weight:600}
+.verd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.verd .box h3{font-size:15px;margin-bottom:8px}
+.verd .box{padding:16px}
+.verd ul{font-size:14.5px}
+.tag{display:inline-block;font:500 11.5px var(--f-mono);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent)}
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--card)}
+table{border-collapse:collapse;width:100%;min-width:680px;font-size:14.5px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:600 13px var(--f-head);color:var(--muted)}
+tr:last-child td{border-bottom:0}
+td.yes{color:var(--accent);font-weight:600} td.no{color:var(--warn);font-weight:600}
+.phase{display:grid;grid-template-columns:44px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid var(--line)}
+.phase:last-child{border-bottom:0}
+.phase .n{font:600 22px var(--f-head);color:var(--accent)}
+.phase p{color:var(--muted);font-size:15px;margin-top:4px}
+.idea{display:flex;flex-direction:column;gap:6px}
+.idea h3{font-size:17px}
+.idea p{font-size:15px;color:var(--muted)}
+.idea .ex{font:13px/1.45 var(--f-mono);color:var(--fg);background:var(--accent-soft);border-radius:10px;padding:8px 10px}
+.dir{display:flex;flex-direction:column;gap:14px}
+.dir h3{font-size:22px}
+.dir dl{margin:0;display:grid;gap:8px;font-size:14.5px}
+.dir dt{font:600 12.5px var(--f-head);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.dir dd{margin:0}
+.mode{display:flex;gap:6px}
+.mode button{font:600 13px var(--f-body);border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:999px;padding:6px 12px;cursor:pointer}
+.mode button[aria-pressed="true"]{background:var(--fg);color:var(--bg);border-color:transparent}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* ---------- cadre téléphone commun ---------- */
+.phone{width:100%;max-width:330px;aspect-ratio:330/690;border-radius:46px;padding:10px;background:#0B0C0D;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);margin:0 auto;position:relative}
+.scr{position:relative;width:100%;height:100%;border-radius:37px;overflow:hidden;container-type:inline-size}
+.isl{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:31%;height:7.4cqw;max-height:26px;border-radius:20px;background:#000;z-index:9}
+.sb{position:absolute;top:0;left:0;right:0;height:13cqw;display:flex;justify-content:space-between;align-items:center;padding:0 8cqw;font:600 4.4cqw var(--f-body);z-index:8}
+.exm{position:absolute;bottom:2.4cqw;left:0;right:0;text-align:center;font:500 2.8cqw var(--f-mono);letter-spacing:.08em;text-transform:uppercase;opacity:.45;z-index:8}
+
+/* ---------- A. Ciel ---------- */
+.ciel{--sky1:#5E9BD6;--sky2:#A9CBEA;--sky3:#F4D6B6;--ink:#0E2238;--soft:rgba(14,34,56,.62);--glass:rgba(255,255,255,.38);--edge:rgba(255,255,255,.6);--sun:#FFF6DA;color:var(--ink);font-family:var(--f-body)}
+.ciel.night{--sky1:#070B1C;--sky2:#17204A;--sky3:#3B2C5C;--ink:#EEF1FF;--soft:rgba(238,241,255,.66);--glass:rgba(255,255,255,.08);--edge:rgba(255,255,255,.16);--sun:#DDE4FF}
+.ciel .scr{background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 55%,var(--sky3) 100%);transition:background .6s}
+.ciel .glow{position:absolute;width:70cqw;height:70cqw;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--sun) 70%,transparent),transparent 65%);top:12cqw;left:52cqw;animation:breathe 7s ease-in-out infinite}
+.ciel .time{position:absolute;top:19cqw;left:7cqw;font:400 25cqw/0.9 "Instrument Serif",Georgia,serif;letter-spacing:-.02em}
+.ciel .say{position:absolute;top:47cqw;left:7cqw;right:7cqw;font:400 6.6cqw/1.22 "Instrument Serif",Georgia,serif}
+.ciel .say em{font-style:italic;opacity:.75}
+.ciel svg.arc{position:absolute;left:0;top:84cqw;width:100%;height:auto;overflow:visible}
+.ciel .chips{position:absolute;left:6cqw;right:6cqw;top:136cqw;display:grid;grid-template-columns:1fr 1fr 1fr;gap:2.4cqw}
+.ciel .chips div{background:var(--glass);border:1px solid var(--edge);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:5cqw;padding:3cqw 3.2cqw;font-size:3.3cqw;color:var(--soft)}
+.ciel .chips b{display:block;font:600 4.6cqw var(--f-body);color:var(--ink);margin-top:.6cqw}
+.ciel .hold{position:absolute;left:6cqw;right:6cqw;bottom:13cqw;height:16cqw;border-radius:9cqw;background:var(--ink);color:var(--sky2);display:flex;align-items:center;justify-content:center;gap:2.4cqw;font:600 4.6cqw var(--f-body);overflow:hidden}
+.ciel.night .hold{color:#10163A}
+.ciel .hold i{position:absolute;left:0;top:0;bottom:0;width:38%;background:color-mix(in srgb,var(--sky3) 22%,transparent);animation:fill 3.2s ease-in-out infinite}
+.ciel .hold span{position:relative}
+.ciel .sb,.ciel .exm{color:var(--ink)}
+
+/* ---------- B. Carnet ---------- */
+.carnet{--paper:#E9ECE6;--ink:#122A22;--soft:#55665E;--rule:rgba(18,42,34,.14);--mark:#C8DCC9;--hi:#1F5E46;color:var(--ink)}
+.carnet.night{--paper:#121614;--ink:#E4EAE5;--soft:#93A39A;--rule:rgba(228,234,229,.12);--mark:#24412F;--hi:#8FD1AE}
+.carnet .scr{background:var(--paper);transition:background .5s}
+.carnet .head{position:absolute;top:15cqw;left:7cqw;right:7cqw;display:flex;justify-content:space-between;align-items:flex-end;border-bottom:1.5px solid var(--ink);padding-bottom:2cqw}
+.carnet .day{font:800 20cqw/0.82 "Archivo",sans-serif;font-stretch:62%;letter-spacing:-.01em;text-transform:uppercase}
+.carnet .meta{font:500 3.1cqw/1.35 var(--f-mono);text-align:right;color:var(--soft);text-transform:uppercase;letter-spacing:.05em}
+.carnet .page{position:absolute;top:62cqw;left:7cqw;right:7cqw;font:400 6.1cqw/1.42 "Newsreader",Georgia,serif;font-style:italic}
+.carnet .page u{text-decoration:none;background:linear-gradient(var(--mark),var(--mark)) 0 88%/0 38% no-repeat;font-style:normal;font-family:var(--f-body);font-weight:600;font-size:.86em;animation:ink 1.4s .3s ease-out forwards}
+.carnet .page u:nth-of-type(2){animation-delay:.6s}.carnet .page u:nth-of-type(3){animation-delay:.9s}.carnet .page u:nth-of-type(4){animation-delay:1.2s}
+.carnet .margin{position:absolute;left:7cqw;right:7cqw;top:136cqw;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--rule)}
+.carnet .margin div{padding:3cqw 0;font:500 2.9cqw var(--f-mono);text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.carnet .margin b{display:block;font:800 7cqw/1 "Archivo",sans-serif;font-stretch:75%;color:var(--ink);margin-top:1.4cqw;letter-spacing:0;text-transform:none}
+.carnet .margin div+div{padding-left:3cqw;border-left:1px solid var(--rule)}
+.carnet .write{position:absolute;left:7cqw;right:7cqw;bottom:13cqw;border-bottom:1.5px solid var(--ink);padding:0 0 2.6cqw;display:flex;justify-content:space-between;align-items:center;font:400 5.2cqw "Newsreader",Georgia,serif;font-style:italic;color:var(--soft)}
+.carnet .write span:last-child{font:600 3.4cqw var(--f-mono);color:var(--hi);font-style:normal;letter-spacing:.06em}
+.carnet .write .caret{display:inline-block;width:1.5px;height:5cqw;background:var(--hi);vertical-align:-1cqw;margin-left:1cqw;animation:blink 1.1s steps(1) infinite}
+.carnet .sb,.carnet .exm{color:var(--ink)}
+
+/* ---------- C. Cadran ---------- */
+.cadran{--case:#141617;--face:#1C1F21;--ink:#ECEEEA;--soft:#8C9390;--track:#2B2F31;--lit:#F2B43A;--ev:#7FB7FF;--sport:#FF7A59;color:var(--ink);font-family:var(--f-body)}
+.cadran.day{--case:#E4E5E1;--face:#F1F2EE;--ink:#151719;--soft:#5D6461;--track:#D4D6D1;--lit:#B9780C;--ev:#2D6FD8;--sport:#D5492A}
+.cadran .scr{background:var(--case);transition:background .5s}
+.cadran .top{position:absolute;top:15cqw;left:7cqw;right:7cqw;display:flex;justify-content:space-between;font:500 3.2cqw var(--f-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--soft)}
+.cadran svg.dial{position:absolute;left:7cqw;width:86cqw;top:23cqw;height:auto}
+.cadran .ctr{position:absolute;left:0;right:0;top:46cqw;text-align:center}
+.cadran .ctr small{display:block;font:500 3cqw var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.cadran .ctr b{display:block;font:500 13cqw/1 var(--f-mono);letter-spacing:-.03em;margin:1.6cqw 0}
+.cadran .ctr span{font-size:3.4cqw;color:var(--soft)}
+.cadran .gauges{position:absolute;left:7cqw;right:7cqw;top:117cqw;display:grid;grid-template-columns:repeat(3,1fr);gap:3cqw}
+.cadran .g small{display:flex;justify-content:space-between;font:500 2.9cqw var(--f-mono);text-transform:uppercase;letter-spacing:.04em;color:var(--soft)}
+.cadran .g .seg{display:grid;grid-template-columns:repeat(10,1fr);gap:.7cqw;margin-top:1.6cqw}
+.cadran .g .seg i{height:3.2cqw;border-radius:.6cqw;background:var(--track)}
+.cadran .g .seg i.on{background:var(--ink)}
+.cadran .knob{position:absolute;left:50%;bottom:11cqw;transform:translateX(-50%);width:20cqw;height:20cqw;border-radius:50%;background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--face) 60%,#fff),var(--face) 60%);border:1px solid var(--track);box-shadow:0 1.5cqw 4cqw rgba(0,0,0,.35),inset 0 0 0 2.4cqw var(--case)}
+.cadran .knob::after{content:"";position:absolute;left:50%;top:3.6cqw;width:1.2cqw;height:4cqw;margin-left:-.6cqw;border-radius:1cqw;background:var(--lit)}
+.cadran .kl{position:absolute;left:0;right:0;bottom:6cqw;text-align:center;font:500 2.8cqw var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.cadran .hand{transform-origin:130px 130px;animation:sweep 24s linear infinite}
+.cadran .sb{color:var(--ink)} .cadran .exm{display:none}
+
+@keyframes breathe{50%{transform:scale(1.08);opacity:.85}}
+@keyframes fill{0%,20%{width:0}75%{width:100%;opacity:1}100%{width:100%;opacity:0}}
+@keyframes ink{to{background-size:100% 38%}}
+@keyframes blink{50%{opacity:0}}
+@keyframes sweep{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.carnet .page u{background-size:100% 38%}}
+@media (max-width:420px){.bar{grid-template-columns:110px 1fr 24px}}
+</style>
+
+<div class="wrap">
+  <header class="read">
+    <span class="step">Rythme · proposition du 30 novembre</span>
+    <h1 style="margin-top:10px">La refonte de Rythme</h1>
+    <p class="lead">Étapes 1 à 5 : ton usage, trois directions artistiques à choisir, les nouvelles façons de vivre l'app, l'ergonomie, la technique et le plan. Rien n'est codé : tu choisis, puis on valide phase par phase.</p>
+  </header>
+
+  <!-- ===================== ÉTAPE 1 ===================== -->
+  <section class="read">
+    <span class="step">Étape 1</span>
+    <h2>Ce que tu utilises vraiment</h2>
+    <p class="flag">Rythme n'a jamais noté quels écrans tu ouvres ni à quelle heure. L'analyse ci-dessous s'appuie sur ce qui existe : les 42 versions publiées depuis le 27 octobre (chacune répond à une de tes demandes) et les réglages que tu as faits, comme les rappels de pointage. Ce sont des hypothèses solides, pas une mesure. La phase 1 du plan ajoute un journal d'usage local pour les vérifier en deux semaines.</p>
+    <div class="box">
+      <h3 style="margin-bottom:12px">Versions qui touchent chaque domaine</h3>
+      <div class="bars" id="bars"></div>
+      <p class="note" style="margin-top:12px">Compté dans le journal des versions, du 27/10 au 30/11. Une version peut toucher deux domaines.</p>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>Quand tu l'ouvres</h3>
+        <ul class="note" style="color:var(--fg)">
+          <li><b>7 h, 12 h, 13 h, 17 h en semaine</b> : tes rappels de pointage. C'est le rendez-vous le plus régulier.</li>
+          <li><b>Chaque jour</b> : les pas arrivent seuls du raccourci iPhone.</li>
+          <li><b>Le soir et le week-end</b> (hypothèse) : planning de la semaine, séances, argent.</li>
+          <li><b>Une fois par mois</b> : fiche de paie, relevé Revolut.</li>
+        </ul></div>
+      <div class="box"><h3>Ce que tu n'ouvres presque jamais</h3>
+        <ul class="note" style="color:var(--fg)">
+          <li>Simulateur immobilier et intérêts composés : aucune demande depuis leur création.</li>
+          <li>Profils multiples : l'app n'a qu'un utilisateur, toi.</li>
+          <li>Six ambiances au choix : tu as surtout demandé une seule identité forte.</li>
+          <li>Le jeu, les amis, le bouton Écouter : déjà retirés à ta demande.</li>
+        </ul></div>
+    </div>
+    <div class="verd">
+      <div class="box"><span class="tag">En avant</span><h3 style="margin-top:8px">Sur l'écran d'accueil</h3><ul><li>Boulot : pointer, départ conseillé</li><li>La journée : prochain événement</li><li>Bouger : pas et séance du jour</li></ul></div>
+      <div class="box"><span class="tag">À un geste</span><h3 style="margin-top:8px">Un glisser ou un toucher</h3><ul><li>Planning de la semaine</li><li>Max et séances</li><li>Poids et nutrition du jour</li><li>Revenus et fiches de paie</li></ul></div>
+      <div class="box"><span class="tag">Rangé</span><h3 style="margin-top:8px">Dans « Outils »</h3><ul><li>Placements et import Revolut</li><li>Simulateur immo, intérêts composés</li><li>Calcul de course</li><li>Imports Excel</li></ul></div>
+      <div class="box"><span class="tag">Disparaît</span><h3 style="margin-top:8px">Avec ses données archivées</h3><ul><li>Profils multiples</li><li>Choix entre six ambiances</li><li>Statistiques en tableaux</li></ul></div>
+    </div>
+  </section>
+
+  <!-- ===================== ÉTAPE 2 ===================== -->
+  <section>
+    <div class="read">
+      <span class="step">Étape 2</span>
+      <h2>Trois directions artistiques</h2>
+      <p class="lead">Chacune est une identité complète avec sa sensation, sa typographie, son mouvement, ses sons et ses vibrations. Les maquettes montrent l'écran d'accueil un lundi à 14 h 20, avec des données d'exemple. Le bouton sous chaque téléphone bascule entre clair et sombre.</p>
+    </div>
+    <div class="grid3">
+
+      <article class="dir">
+        <div class="phone ciel" id="pA"><div class="scr">
+          <div class="isl"></div><div class="sb"><span>14:20</span><span>100 %</span></div>
+          <div class="glow"></div>
+          <div class="time">14:20</div>
+          <p class="say">Encore <em>2 h 28</em> de boulot.<br>Réunion à 15 h, padel à 18 h 30.</p>
+          <svg class="arc" viewBox="0 0 330 150" aria-hidden="true" id="sunArc"></svg>
+          <div class="chips"><div>Boulot<b>5 h 20</b></div><div>Pas<b>6 420</b></div><div>Semaine<b>3 / 4</b></div></div>
+          <div class="hold"><i></i><span>Maintenir pour pointer le départ</span></div>
+          <div class="exm">Exemple</div>
+        </div></div>
+        <div class="mode" data-for="pA" data-alt="night"><button aria-pressed="true">Jour</button><button aria-pressed="false">Nuit</button></div>
+        <h3>A · Ciel</h3>
+        <p>L'écran est le ciel du moment. Il pâlit à l'aube, devient doré en fin de journée, puis bleu nuit. Ta journée est posée sur la course du soleil : tu sais où tu en es sans lire un chiffre.</p>
+        <dl>
+          <dt>Sensation</dt><dd>Calme, lumière, une fenêtre ouverte.</dd>
+          <dt>Typographie</dt><dd>Grande heure en serif fine, une seule phrase qui résume, chiffres en sans-serif.</dd>
+          <dt>Mouvement</dt><dd>Le ciel change de teinte au fil des heures ; ouvrir un domaine fait lever une carte en verre depuis l'horizon.</dd>
+          <dt>Son et vibration</dt><dd>Un accord doux à l'arrivée et au départ ; une montée de vibration quand tu maintiens pour pointer.</dd>
+          <dt>Références</dt><dd><a href="https://www.apple.com/fr/ios/">Météo d'Apple</a> (ciels animés), <a href="https://endel.io">Endel</a> (ambiance qui suit l'heure), <a href="https://www.risescience.com">Rise</a> (énergie au fil de la journée), <a href="https://ouraring.com">Oura</a> (calme des données), <a href="https://immersive-g.com">Immersive Garden</a>, studio parisien de lumière et de profondeur.</dd>
+        </dl>
+      </article>
+
+      <article class="dir">
+        <div class="phone carnet" id="pB"><div class="scr">
+          <div class="isl"></div><div class="sb"><span>14:20</span><span>100 %</span></div>
+          <div class="head"><div class="day">Lundi<br>30</div><div class="meta">Novembre<br>Semaine 49<br>14 h 20</div></div>
+          <p class="page">Tu es arrivé à <u>8 h 05</u>. Il te reste <u>2 h 28</u>, départ vers 16 h 48. Ensuite <u>padel à 18 h 30</u> : mange des glucides vers 15 h. Ta semaine est déjà à <u>3 séances sur 4</u>.</p>
+          <div class="margin"><div>Boulot<b>5 h 20</b></div><div>Pas<b>6 420</b></div><div>Poids<b>74,2</b></div></div>
+          <div class="write"><span>Noter quelque chose<i class="caret"></i></span><span>Glisser ↓</span></div>
+          <div class="exm">Exemple</div>
+        </div></div>
+        <div class="mode" data-for="pB" data-alt="night"><button aria-pressed="true">Clair</button><button aria-pressed="false">Sombre</button></div>
+        <h3>B · Carnet</h3>
+        <p>La journée s'écrit comme une page de carnet. L'app te parle en phrases, et chaque chiffre souligné s'ouvre d'un toucher. Hier et demain se tournent comme des pages.</p>
+        <dl>
+          <dt>Sensation</dt><dd>Maîtrise, lecture posée, un objet personnel.</dd>
+          <dt>Typographie</dt><dd>Gros titres très étroits, phrases en italique éditorial, notes de marge en chasse fixe.</dd>
+          <dt>Mouvement</dt><dd>Les soulignés se tracent comme à l'encre ; glisser à gauche tourne la page vers demain.</dd>
+          <dt>Son et vibration</dt><dd>Un léger froissement de page, un clic net quand une note est rangée.</dd>
+          <dt>Références</dt><dd><a href="https://culturedcode.com/things/">Things 3</a> (clarté), <a href="https://support.apple.com/fr-fr/guide/iphone/iph0e5ef5c4a/ios">Journal d'Apple</a>, <a href="https://readymag.com">Readymag</a> (mise en page éditoriale), <a href="https://www.lemonde.fr/m-le-mag/">M, le magazine du Monde</a>, <a href="https://mymind.com">mymind</a> (second cerveau sans dossiers).</dd>
+        </dl>
+      </article>
+
+      <article class="dir">
+        <div class="phone cadran" id="pC"><div class="scr">
+          <div class="isl"></div><div class="sb"><span>14:20</span><span>100 %</span></div>
+          <div class="top"><span>Lun 30.11</span><span>Sem 49</span></div>
+          <svg class="dial" viewBox="0 0 260 260" aria-hidden="true" id="dial"></svg>
+          <div class="ctr"><small>Départ conseillé</small><b>16:48</b><span>dans 2 h 28</span></div>
+          <div class="gauges">
+            <div class="g"><small><span>Bouger</span><span>64 %</span></small><div class="seg" data-v="6"></div></div>
+            <div class="g"><small><span>Semaine</span><span>3/4</span></small><div class="seg" data-v="8"></div></div>
+            <div class="g"><small><span>Épargne</span><span>+420</span></small><div class="seg" data-v="7"></div></div>
+          </div>
+          <div class="knob"></div><div class="kl">Tourner · temps · Maintenir · pointer</div>
+        </div></div>
+        <div class="mode" data-for="pC" data-alt="day"><button aria-pressed="true">Sombre</button><button aria-pressed="false">Clair</button></div>
+        <h3>C · Cadran</h3>
+        <p>Un instrument de précision. Ta journée tient sur un cadran de 24 heures : boulot, événements et sport y sont des arcs. Tourner la molette fait voyager dans le temps, comme une montre.</p>
+        <dl>
+          <dt>Sensation</dt><dd>Maîtrise, précision, un bel objet technique.</dd>
+          <dt>Typographie</dt><dd>Chasse fixe pour tous les chiffres, libellés courts en capitales.</dd>
+          <dt>Mouvement</dt><dd>Arcs qui se remplissent, aiguille vivante, crans quand on tourne.</dd>
+          <dt>Son et vibration</dt><dd>Un cran sonore et une vibration à chaque heure franchie ; un « clac » mécanique au pointage.</dd>
+          <dt>Références</dt><dd><a href="https://teenage.engineering">Teenage Engineering</a> (objets-instruments), <a href="https://nothing.tech">Nothing</a> (interface en points), <a href="https://www.bevel.health">Bevel</a> (santé lisible), <a href="https://structured.app">Structured</a> (journée en ligne du temps), <a href="https://family.co">Family</a> et <a href="https://rauno.me">Rauno Freiberg</a> (gestes fluides).</dd>
+        </dl>
+      </article>
+    </div>
+    <p class="read note">Mon conseil : <b>A · Ciel</b> pour l'ambiance, avec la clarté des phrases de B. C'est la direction qui donne le plus la sensation de calme que tu demandes, et la seule qui change d'elle-même selon le moment de la journée. C est la plus originale, mais elle demande d'apprendre un geste.</p>
+  </section>
+
+  <!-- ===================== ÉTAPE 3 ===================== -->
+  <section>
+    <div class="read">
+      <span class="step">Étape 3</span>
+      <h2>Vivre l'app autrement</h2>
+      <p class="lead">Les principes du second cerveau (capturer vite, relier, revoir) appliqués à ta vie de tous les jours. Pas de points, pas de badges.</p>
+    </div>
+    <div class="grid2">
+      <div class="box idea"><span class="tag">Moment</span><h3>L'app change avec ta journée</h3><p>Le matin, elle montre la journée et le pointage d'arrivée. Pendant le boulot, le temps restant et le départ conseillé. Le soir, le mouvement et un récap. Le dimanche soir, la revue de la semaine. L'accueil se réorganise seul, rien à régler.</p></div>
+      <div class="box idea"><span class="tag">Capture</span><h3>Une phrase suffit</h3><p>Tu glisses vers le bas et tu tapes ou dictes. L'app comprend et range au bon endroit, sans formulaire.</p><p class="ex">padel jeudi 18h30 → Planning<br>pesée 74,2 → Poids<br>tractions 14 → Max</p></div>
+      <div class="box idea"><span class="tag">Liens</span><h3>Les domaines se parlent</h3><p>Une séance prévue ajuste ta nutrition du jour. Une journée chargée propose une séance courte. Un congé cache le pointage. Ta fiche de paie est comparée à tes heures pointées : tu vois si les heures sup' payées correspondent.</p></div>
+      <div class="box idea"><span class="tag">Revue</span><h3>La revue du dimanche</h3><p>Une seule page, belle, en trois phrases : ce qui s'est passé, ce qui change par rapport à ta normale, et une décision à prendre pour la semaine (« lundi et mardi chargés : séance mercredi plutôt »).</p></div>
+      <div class="box idea"><span class="tag">Contexte</span><h3>Tout ce qui touche un moment</h3><p>Toucher un événement montre ce qui s'y rattache : pour un voyage, les pas, les séances et les jours de congé de ces dates. Comme les liens d'un second cerveau, mais créés tout seuls.</p></div>
+      <div class="box idea"><span class="tag">Visualisation</span><h3>Des formes vivantes</h3><p>La semaine en partition (une ligne par domaine), le mois en tissage de couleurs, l'argent en marée qui monte. Les chiffres restent à un toucher, mais l'œil comprend avant de lire.</p></div>
+      <div class="box idea"><span class="tag">Geste</span><h3>Pointer sans ouvrir l'app</h3><p>Avec l'app Raccourcis, toucher deux fois le dos de l'iPhone (Toucher le dos) ouvre Rythme directement sur le pointage. Gratuit, déjà possible.</p></div>
+    </div>
+  </section>
+
+  <!-- ===================== ÉTAPE 4 ===================== -->
+  <section class="read">
+    <span class="step">Étape 4</span>
+    <h2>Ergonomie : un geste, une main</h2>
+    <div class="tbl"><table style="min-width:520px">
+      <thead><tr><th>Ce que tu fais souvent</th><th>Aujourd'hui</th><th>Après</th></tr></thead>
+      <tbody>
+        <tr><td>Pointer</td><td>Ouvrir, trouver la carte, toucher</td><td>Maintenir le bouton du bas, ou toucher le dos de l'iPhone</td></tr>
+        <tr><td>Ajouter un événement, une pesée, un max</td><td>Onglet, formulaire, champs</td><td>Glisser vers le bas, une phrase</td></tr>
+        <tr><td>Voir demain ou la semaine</td><td>Onglet Planning</td><td>Glisser la journée à gauche ; pincer pour la semaine</td></tr>
+        <tr><td>Revenir à maintenant</td><td>Bouton Aujourd'hui</td><td>Toucher l'heure</td></tr>
+        <tr><td>Sauvegarder</td><td>Réglages, Mes données</td><td>Rappel discret, un toucher</td></tr>
+      </tbody></table></div>
+    <ul>
+      <li>Tout ce qui se touche est dans le tiers bas de l'écran, à portée du pouce. Le haut est fait pour lire.</li>
+      <li>Une barre en bas avec 3 entrées au lieu de 5 : Aujourd'hui, Semaine, Moi (corps, argent, outils).</li>
+      <li>Texte de 16 px minimum, contraste vérifié en clair et en sombre (norme AA), cibles d'au moins 44 px.</li>
+      <li>Chaque direction a sa version claire et sa version sombre, conçues séparément, pas une simple inversion.</li>
+    </ul>
+  </section>
+
+  <!-- ===================== ÉTAPE 5 ===================== -->
+  <section>
+    <div class="read">
+      <span class="step">Étape 5</span>
+      <h2>Technique et plan</h2>
+      <p class="lead">Recommandation : rester une app web installée sur l'iPhone, hébergée sur GitHub Pages, mais la reconstruire sur des bases plus solides.</p>
+    </div>
+    <div class="grid2">
+      <div class="box"><h3>La stack conseillée</h3>
+        <ul style="margin-top:8px">
+          <li><b>Svelte 5 + Vite + TypeScript</b> : composants clairs, animations natives, code compilé très léger. Rapide sur iPhone.</li>
+          <li><b>IndexedDB avec Dexie</b> pour toutes les données : plus de limite de 5 Mo, migrations versionnées et testées, coffre conservé.</li>
+          <li><b>View Transitions</b> (Safari 18) pour les transitions qui racontent quelque chose, <b>Web Audio</b> pour des sons générés, très légers.</li>
+          <li><b>GitHub Actions</b> : construction, tests automatiques (dont « aucune donnée perdue entre deux versions ») et mise en ligne à chaque envoi.</li>
+          <li>La version Claude reste possible : la construction produit aussi un fichier unique.</li>
+        </ul></div>
+      <div class="box"><h3>Pourquoi pas le natif</h3>
+        <p style="margin-top:8px">Une app Swift donnerait les vraies vibrations, les widgets et l'accès direct à Santé. Mais installée avec un compte Apple gratuit, elle s'arrête au bout de 7 jours : il faut la réinstaller depuis le Mac chaque semaine. Sinon, c'est le programme développeur Apple, payant chaque année. Ça sort de ta contrainte « gratuit ».</p>
+        <p class="note" style="margin-top:10px">Limite honnête de la web app : Safari sur iPhone n'autorise pas la vibration libre. Seule piste connue, l'interrupteur natif d'iOS 18 qui vibre quand on le bascule. À tester en phase 3 ; sans vibration, le son et le mouvement prennent le relais.</p></div>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Option</th><th>Gratuit</th><th>Sur iPhone</th><th>Données sur le téléphone</th><th>Effort pour toi</th><th>Verdict</th></tr></thead>
+      <tbody>
+        <tr><td><b>Actuel</b> : JavaScript sans framework, un fichier</td><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td><td>Aucun</td><td>Arrive à sa limite : 360 Ko de code difficile à faire évoluer</td></tr>
+        <tr><td><b>Svelte + Vite</b> sur GitHub Pages (conseillé)</td><td class="yes">Oui</td><td class="yes">Oui</td><td class="yes">Oui</td><td>Aucun</td><td>Même liberté, code beaucoup plus solide</td></tr>
+        <tr><td><b>Swift natif</b> (Xcode)</td><td class="no">7 jours, sinon payant</td><td class="yes">Oui</td><td class="yes">Oui</td><td>Réinstaller chaque semaine</td><td>Meilleure sensation, mais pas gratuit</td></tr>
+        <tr><td><b>Expo / React Native</b></td><td class="no">Même limite qu'Apple</td><td class="yes">Oui</td><td class="yes">Oui</td><td>Réinstaller chaque semaine</td><td>Pas de gain par rapport à Svelte</td></tr>
+        <tr><td><b>Lovable</b> (générateur d'apps par IA)</td><td class="no">Crédits limités</td><td class="yes">Web</td><td class="no">Non, dans leur cloud</td><td>Faible</td><td>Rapide, mais tes fiches de paie partiraient chez eux</td></tr>
+        <tr><td><b>Glide, Adalo, FlutterFlow</b> (sans code)</td><td class="no">Offre gratuite bridée</td><td class="yes">Web</td><td class="no">Non</td><td>Moyen</td><td>Trop génériques pour une app « pour Paul »</td></tr>
+      </tbody></table></div>
+    <div class="box read" style="max-width:none">
+      <h3>Le plan, phase par phase</h3>
+      <p class="note">Chaque phase commence par une copie complète de tes données et se termine par ta validation avant la suivante.</p>
+      <div style="margin-top:8px">
+        <div class="phase"><div class="n">0</div><div><h3>Coffre des données <span class="tag" style="margin-left:6px">fait</span></h3><p>Copies automatiques, contrôle d'intégrité, copie complète avec les PDF.</p></div></div>
+        <div class="phase"><div class="n">1</div><div><h3>Mesurer et choisir</h3><p>Journal d'usage local pendant deux semaines (écran ouvert et heure, rien d'autre). Tu choisis la direction artistique.</p></div></div>
+        <div class="phase"><div class="n">2</div><div><h3>Fondations invisibles</h3><p>Passage à Svelte et IndexedDB, sans changer l'apparence. Test automatique : la copie complète avant et après est identique.</p></div></div>
+        <div class="phase"><div class="n">3</div><div><h3>L'identité</h3><p>Couleurs, typographie, mouvement, sons, vibration. L'écran d'accueil de la direction choisie.</p></div></div>
+        <div class="phase"><div class="n">4</div><div><h3>Aujourd'hui vivant</h3><p>Accueil qui suit le moment de la journée, capture par phrase, gestes.</p></div></div>
+        <div class="phase"><div class="n">5</div><div><h3>Les domaines</h3><p>Boulot, semaine, corps, argent redessinés ; outils rangés.</p></div></div>
+        <div class="phase"><div class="n">6</div><div><h3>Liens et revue</h3><p>Liens entre domaines, contexte d'un moment, revue du dimanche.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="read">
+    <span class="step">À toi</span>
+    <h2>Ce que j'attends de toi pour lancer la phase 1</h2>
+    <ul>
+      <li>La direction artistique : A, B, C, ou un mélange (par exemple A avec les phrases de B).</li>
+      <li>Ton accord pour le journal d'usage local de deux semaines.</li>
+      <li>Ton accord sur la stack (Svelte, gratuit, toujours sur GitHub).</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+(function(){
+  // domaines touchés par les versions du journal (27/10 → 30/11)
+  const B=[['Sport, pas, max',12],['Apparence et confort',11],['Boulot et pointage',6],['Planning',4],['Argent',4],['Nutrition et poids',2]];
+  const mx=Math.max(...B.map(b=>b[1]));
+  document.getElementById('bars').innerHTML=B.map(([n,v])=>`<div class="bar"><span>${n}</span><i style="width:${v/mx*100}%"></i><b>${v}</b></div>`).join('');
+
+  // A : course du soleil (exemple : lever 8 h 15, coucher 17 h 15) et journée posée dessus
+  const sa=document.getElementById('sunArc'),cx=165,cy=130,r=140,h0=8.25,h1=17.25;
+  const pt=h=>{const t=Math.min(Math.max((h-h0)/(h1-h0),0),1),a=Math.PI*(1-t);return [cx+r*Math.cos(a),cy-r*Math.sin(a)*.62];};
+  const ev=[[8.08,'8 h 05'],[15,'Réunion'],[16.8,'Départ']];
+  let s=`<path d="M${cx-r} ${cy} A ${r} ${r*.62} 0 0 1 ${cx+r} ${cy}" fill="none" stroke="currentColor" stroke-opacity=".28" stroke-width="1.5" stroke-dasharray="2 5"/>`;
+  s+=`<line x1="8" y1="${cy}" x2="322" y2="${cy}" stroke="currentColor" stroke-opacity=".22"/>`;
+  ev.forEach(([h,l])=>{const [x,y]=pt(h);s+=`<circle cx="${x}" cy="${y}" r="3.5" fill="currentColor" fill-opacity=".7"/><text x="${x}" y="${y+16}" font-size="10.5" text-anchor="middle" fill="currentColor" fill-opacity=".7" font-family="Inter,sans-serif">${l}</text>`;});
+  const [sx,sy]=pt(14.33);s+=`<circle cx="${sx}" cy="${sy}" r="15" fill="var(--sun)" fill-opacity=".45"/><circle cx="${sx}" cy="${sy}" r="8" fill="var(--sun)"/>`;
+  s+=`<text x="14" y="${cy+32}" font-size="10" fill="currentColor" fill-opacity=".55" font-family="IBM Plex Mono,monospace">LEVER 8:15</text><text x="316" y="${cy+32}" font-size="10" text-anchor="end" fill="currentColor" fill-opacity=".55" font-family="IBM Plex Mono,monospace">COUCHER 17:15</text>`;
+  sa.innerHTML=s;sa.style.color='var(--ink)';
+
+  // C : cadran de 24 h, minuit en bas, midi en haut
+  const d=document.getElementById('dial'),C=130,R=112;
+  const ang=h=>(h/24)*2*Math.PI+Math.PI/2,P=(h,rr)=>[C+rr*Math.cos(ang(h)),C+rr*Math.sin(ang(h))];
+  const arc=(a,b,rr)=>{const [x1,y1]=P(a,rr),[x2,y2]=P(b,rr);return `M${x1.toFixed(1)} ${y1.toFixed(1)} A ${rr} ${rr} 0 ${(b-a)>12?1:0} 1 ${x2.toFixed(1)} ${y2.toFixed(1)}`;};
+  let g=`<circle cx="${C}" cy="${C}" r="${R}" fill="none" stroke="var(--track)" stroke-width="14"/>`;
+  for(let h=0;h<24;h++){const [a1,b1]=P(h,R+12),[a2,b2]=P(h,R+(h%6?16:20));g+=`<line x1="${a1}" y1="${b1}" x2="${a2}" y2="${b2}" stroke="var(--soft)" stroke-width="${h%6?1:1.6}"/>`;}
+  [[0,'0'],[6,'6'],[12,'12'],[18,'18']].forEach(([h,l])=>{const [x,y]=P(h,R-24);g+=`<text x="${x}" y="${y+3.5}" font-size="10" text-anchor="middle" fill="var(--soft)" font-family="IBM Plex Mono,monospace">${l}</text>`;});
+  g+=`<path d="${arc(0,7.2,R)}" fill="none" stroke="var(--soft)" stroke-opacity=".35" stroke-width="14"/>`;
+  g+=`<path d="${arc(8.08,16.8,R)}" fill="none" stroke="var(--lit)" stroke-opacity=".3" stroke-width="14"/>`;
+  g+=`<path d="${arc(8.08,14.33,R)}" fill="none" stroke="var(--lit)" stroke-width="14"/>`;
+  g+=`<path d="${arc(15,16,R-20)}" fill="none" stroke="var(--ev)" stroke-width="5" stroke-linecap="round"/>`;
+  g+=`<path d="${arc(18.5,20,R-20)}" fill="none" stroke="var(--sport)" stroke-width="5" stroke-linecap="round"/>`;
+  const [hx,hy]=P(14.33,R+22),[ix,iy]=P(14.33,R-10);g+=`<g class="hand"><line x1="${ix}" y1="${iy}" x2="${hx}" y2="${hy}" stroke="var(--ink)" stroke-width="1.6"/><circle cx="${hx}" cy="${hy}" r="3.2" fill="var(--ink)"/></g>`;
+  d.innerHTML=g;
+  document.querySelectorAll('.seg').forEach(e=>{const v=+e.dataset.v;e.innerHTML=Array.from({length:10},(_,i)=>`<i class="${i<v?'on':''}"></i>`).join('');});
+
+  // bascule clair / sombre de chaque maquette
+  document.querySelectorAll('.mode').forEach(m=>{const ph=document.getElementById(m.dataset.for),alt=m.dataset.alt,bs=m.querySelectorAll('button');
+    bs.forEach((b,i)=>b.addEventListener('click',()=>{ph.classList.toggle(alt,i===1);bs.forEach((x,j)=>x.setAttribute('aria-pressed',String(i===j)));}));});
+})();
+</script>
