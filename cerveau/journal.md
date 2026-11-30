@@ -10,6 +10,7 @@ Chaque mise en ligne sur GitHub, de la plus récente à la plus ancienne. Le cod
 
 | Date | Version | Changement |
 |---|---|---|
+| 2026-11-30 | [`58df1f3`](https://github.com/paullerouxlarre-debug/rythme/commit/58df1f3) | Coffre (Réglages > Mes données) : copie complète avec les PDF des fiches, copies automatiques chaque jour et avant chaque mise à jour, contrôle d'intégrité à l'ouverture, alerte si stockage plein, PDF orphelins récupérables ; données du jeu rangées dans les archives |
 | 2026-11-29 | [`9240d8d`](https://github.com/paullerouxlarre-debug/rythme/commit/9240d8d) | Planning v7 : Miroir de la journée (verdict, événements, temps réservé et semaine situés dans ta normale, récap du jour) ; calendrier continu depuis la semaine en cours (semaines à cheval sur deux mois, en-tête de mois collant, jour ouvert sous sa semaine, semaines passées et 3 mois de plus) |
 | 2026-11-29 | [`5ec5b86`](https://github.com/paullerouxlarre-debug/rythme/commit/5ec5b86) | Bandeau du haut en voile givré couleur du fond (plus de bloc saturé) ; Planning : jour choisi, jour courant et plage aux couleurs de l'ambiance, types d'événements aux couleurs Apple, légende limitée aux types du mois |
 | 2026-11-29 | [`a9efd50`](https://github.com/paullerouxlarre-debug/rythme/commit/a9efd50) | Placements : import du relevé personnalisé Revolut (PDF) — achats d'actions et d'ETF moins les ventes, Robo-Advisor regroupé, cryptos à leur valeur au relevé ; tout reste dans le téléphone |
