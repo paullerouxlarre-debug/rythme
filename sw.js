@@ -1,7 +1,7 @@
 /* Rythme : fonctionne hors ligne. Les données restent dans le téléphone (localStorage).
    Stratégie : réseau d'abord (toujours la dernière version), cache en secours hors connexion.
    Exception : vendor/ (fichiers dont le nom porte la version, donc jamais modifiés) est lu d'abord dans son cache. */
-const C='rythme-1796107374';
+const C='rythme-1796113723';
 const V='rythme-vendor',VEND=['./vendor/three-0.149.0.min.js'];
 const CORE=['./','./index.html','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(CORE.map(u=>fetch(new Request(u,{cache:'reload'})).then(r=>r.ok&&c.put(u,r)).catch(()=>{})))).then(()=>self.skipWaiting()));
