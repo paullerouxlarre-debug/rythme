@@ -24,7 +24,7 @@ function sheetInner(){
   <div class="sublabel">Confort</div>
   <div class="card">
     <div class="field" style="margin:0"><label>Taille du texte</label>
-      <div class="fsprev" style="--fsp:${pf.fs||1}"><b>Aa</b><span>${{1:'Standard',1.1:'Grand',1.2:'Très grand',1.32:'Maxi'}[pf.fs||1]}</span></div>
+      <div class="fsprev" style="--fsp:${pf.fs||1}"><b>Aa</b><span>${pf.fs>=1.3?'Maxi':pf.fs>=1.2?'Très grand':pf.fs>=1.1?'Grand':'Standard'}</span></div>
       <div class="seg" style="margin:0">${[[1,'A'],[1.1,'A+'],[1.2,'A++'],[1.32,'A+++']].map(([k,l])=>`<button class="${(pf.fs||1)===k?'on':''}" data-act="fs" data-id="${k}" aria-pressed="${(pf.fs||1)===k}" aria-label="Taille ${l}">${l}</button>`).join('')}</div></div>
     <div style="margin-top:12px">${[['hc','Contraste renforcé','Panneaux opaques, textes et bords plus nets.',pf.hc],['rmt','Réduire les animations','Coupe les mouvements et les effets.',pf.rm==='reduce'],['warm','Lumière douce le soir','Voile chaud de 21 h à 6 h, plus reposant pour les yeux.',pf.warm],['snd','Sons discrets','Crans du cadran et pointage. Suit le mode silencieux.',pf.snd],['hap','Vibrations','Si ton iPhone le permet.',pf.hap],['use','Journal d\'usage','Note l\'écran ou le bouton et l\'heure, jamais le contenu. Couper efface le journal.',pf.use!==0]].map(([k,l,s,on])=>`<div class="tglrow"><div class="tx"><b>${l}</b><small>${s}</small></div><button class="tgl" role="switch" aria-checked="${!!on}" aria-label="${l}" data-act="pref" data-id="${k}"></button></div>`).join('')}</div></div>
 
@@ -53,7 +53,7 @@ function sheetInner(){
     ${S.stepsSyncAt?`<p class="note" style="margin:4px 0 0">Dernière synchro : ${new Date(S.stepsSyncAt).toLocaleString('fr-FR',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</p>`:''}
     <div class="field" style="margin-top:10px"><label>Part des pas dans l'objectif sport (%)</label><input type="number" inputmode="numeric" value="${stepPct()}" data-steppct="1"></div><p class="note" style="margin:4px 0 0">Atteindre ton objectif de pas remplit ce pourcentage de tes ${S.goals.dayMin} min de sport du jour.</p>
     <div class="field" style="margin-top:10px"><label>Objectif de pas par jour</label><input type="number" inputmode="numeric" value="${S.stepGoal||10000}" data-stepgoal="1"></div>
-    <div class="field" style="margin-top:10px"><label>Pas de mes courses</label><select data-runmode="1"><option value="in"${runMode()==='in'?' selected':''}>Je cours avec mon iPhone</option><option value="add"${runMode()==='add'?' selected':''}>Je cours sans iPhone : les ajouter</option></select></div><p class="note" style="margin:4px 0 0">Avec l'iPhone, Rythme isole la course dans tes pas (environ 160 pas par minute) : seule la marche remplit la part pas de ton objectif sport. Sans iPhone, l'estimation s'ajoute à tes pas du jour.</p></div>
+    <div class="field" style="margin-top:10px"><label>Pas de mes courses</label><select data-runmode="1"><option value="in"${runMode()==='in'?' selected':''}>Je cours avec mon iPhone</option><option value="add"${runMode()==='add'?' selected':''}>Je cours sans iPhone : les ajouter</option></select></div><p class="note" style="margin:4px 0 0">Avec l'iPhone, Grain isole la course dans tes pas (environ 160 pas par minute) : seule la marche remplit la part pas de ton objectif sport. Sans iPhone, l'estimation s'ajoute à tes pas du jour.</p></div>
 
   </details>
 
@@ -66,11 +66,11 @@ function sheetInner(){
     <p class="note" style="margin:6px 0 0">Rappel 30 min avant chaque événement à venir. Sur l'iPhone, choisis « Calendrier » puis « Tout ajouter ».</p></div>
 
   <div class="sublabel">Sur ton iPhone</div>
-  <div class="card"><p class="note" style="margin:0">${(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'Rythme est installée comme une app sur cet appareil. Tes données restent sur le téléphone.'+'<br>Version du '+BUILD+'. <button class="chip" style="margin-top:8px" data-act="appupd">Rechercher une mise à jour</button>':'Pour une vraie app (icône, plein écran, hors ligne), installe la version autonome de Rythme depuis Safari : Partager, puis <b>Sur l\'écran d\'accueil</b>. Pour passer tes données, utilise « Enregistrer une copie » ici puis « Restaurer » dans l\'app.'}</p></div>
+  <div class="card"><p class="note" style="margin:0">${(navigator.standalone||matchMedia('(display-mode: standalone)').matches)?'Grain est installée comme une app sur cet appareil. Tes données restent sur le téléphone.'+'<br>Version du '+BUILD+'. <button class="chip" style="margin-top:8px" data-act="appupd">Rechercher une mise à jour</button>':'Pour une vraie app (icône, plein écran, hors ligne), installe la version autonome de Grain depuis Safari : Partager, puis <b>Sur l\'écran d\'accueil</b>. Pour passer tes données, utilise « Enregistrer une copie » ici puis « Restaurer » dans l\'app.'}</p></div>
 
   </details>
 
-  <details class="setg danger" data-keep="sgdel" ${ui.open.sgdel?'open':''}><summary><span><b>Effacer les données</b><small>Profil ou tout Rythme</small></span></summary>
+  <details class="setg danger" data-keep="sgdel" ${ui.open.sgdel?'open':''}><summary><span><b>Effacer les données</b><small>Profil ou tout Grain</small></span></summary>
   <div class="card"><p class="note" style="margin:0 0 10px">Pense à enregistrer une copie avant. Ce qui est effacé ne peut pas être récupéré.</p>
     <button class="btn btn-ghost danger" style="width:100%" data-act="wipeprof">Remettre ce profil à zéro</button>
     <button class="btn danger" style="width:100%;margin-top:10px;background:var(--negative);color:#fff" data-act="wipeall">Tout effacer (tous les profils)</button></div>
@@ -111,7 +111,7 @@ function doWipe(k){
 /* ---- rappels dans le Calendrier de l'iPhone (.ics, notifications natives, 100 % local) ---- */
 const icsD=(k,t)=>k.replace(/-/g,'')+'T'+t.replace(':','')+'00';
 const icsEsc=s=>String(s||'').replace(/[\\;,]/g,m=>'\\'+m).replace(/\n/g,'\\n');
-function icsWrap(evs){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Rythme//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Rythme'].concat(evs,['END:VCALENDAR']).join('\r\n');}
+function icsWrap(evs){return ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Grain//FR','CALSCALE:GREGORIAN','METHOD:PUBLISH','X-WR-CALNAME:Grain'].concat(evs,['END:VCALENDAR']).join('\r\n');}
 function icsPointage(){
   let k=todayK();while(new Date(k+'T12:00').getDay()!==1)k=addD(k,1);
   const offs=[];for(let i=0;i<400;i++){const d=addD(todayK(),i);if(evOn(d).some(e=>e.kind==='Congé'))offs.push(d);}
@@ -119,7 +119,7 @@ function icsPointage(){
   return icsWrap([['in','07:00','Pointer ton arrivée'],['lo','12:00','Pointer ta pause déjeuner'],['li','13:00','Pointer ton retour'],['out','17:00','Pointer ton départ']].map(([id,t,txt])=>{
     const e=t.split(':'),end=pad(+e[0])+':'+pad(+e[1]+5);
     return ['BEGIN:VEVENT','UID:rythme-'+id+'@rythme','DTSTAMP:'+icsD(todayK(),'00:00')+'Z','DTSTART:'+icsD(k,t),'DTEND:'+icsD(k,end),'RRULE:FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR',
-      ...(offs.length?['EXDATE:'+offs.map(d=>icsD(d,t)).join(',')]:[]),'SUMMARY:'+icsEsc(txt),'DESCRIPTION:Ouvre Rythme pour pointer.','TRANSP:TRANSPARENT',
+      ...(offs.length?['EXDATE:'+offs.map(d=>icsD(d,t)).join(',')]:[]),'SUMMARY:'+icsEsc(txt),'DESCRIPTION:Ouvre Grain pour pointer.','TRANSP:TRANSPARENT',
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(txt),'TRIGGER:PT0M','END:VALARM','END:VEVENT'].join('\r\n');}));
 }
 function icsPlanning(){
@@ -136,7 +136,7 @@ function icsPlanning(){
 function openIcs(name,txt){
   const blob=new Blob([txt],{type:'text/calendar;charset=utf-8'});
   if(window.claude&&window.claude.use){toast('À faire depuis l\'app installée sur ton iPhone');return;}
-  try{const f=new File([blob],name,{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Rythme'}).catch(()=>{});return;}}catch(e){}
+  try{const f=new File([blob],name,{type:'text/calendar'});if(navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:'Grain'}).catch(()=>{});return;}}catch(e){}
   const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000);
 }
 function saveFile(name,data){
@@ -229,6 +229,24 @@ const qkFocus=()=>{const c=$('.qk .chip.on'),r=c&&c.parentElement;if(r)r.scrollL
 const monthOff=k=>{const t=new Date(),d=new Date(k+'T12:00');return (d.getFullYear()-t.getFullYear())*12+d.getMonth()-t.getMonth();};
 function afterProfile(){useProfile();resetUi();save();renderSheet();render();}
 
+/* imports et restauration : la même logique pour l'écran classique et l'interface 3D ; chaque fonction rend le message à afficher */
+function impHours(f){return loadXLSX().then(X=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsArrayBuffer(f);}).then(buf=>{
+      /* CSV en UTF-8 sans marque : on l'ajoute, sinon « Début » est mal lu */
+      if(/\.csv$/i.test(f.name)){const u=new Uint8Array(buf);if(u[0]!==0xEF)try{new TextDecoder('utf-8',{fatal:true}).decode(u);const w=new Uint8Array(u.length+3);w.set([0xEF,0xBB,0xBF]);w.set(u,3);buf=w.buffer;}catch(e){}}
+      const wb=X.read(buf,{type:'array'});const d1904=!!(wb.Workbook&&wb.Workbook.WBProps&&wb.Workbook.WBProps.date1904);
+      const r={added:0,dup:0,bad:0,tot:0,off:0,conge:0,cols:''};let seen=0;
+      wb.SheetNames.forEach(n=>{const rows=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});
+        if(!rows.slice(0,15).some(x=>(x||[]).some(c=>/^(date|jour)\b/i.test(String(c).trim()))))return;
+        seen++;const q=importHours(rows,{d1904});['added','dup','bad','tot','off','conge'].forEach(k=>r[k]+=q[k]||0);});
+      if(!seen){const q=importHours(X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''}),{d1904});Object.assign(r,q);}
+      const m=(r.added||r.conge)?(r.added+' jour'+(r.added>1?'s':'')+' importé'+(r.added>1?'s':'')+' · '+fmtH(r.tot)+' au total'+(r.dup?', '+r.dup+' déjà pointé'+(r.dup>1?'s':''):'')+(r.conge?', '+r.conge+' jour'+(r.conge>1?'s':'')+' de congé ajouté'+(r.conge>1?'s':'')+' au planning':r.off?', congés déjà dans le planning':'')+(r.bad?', '+r.bad+' ligne'+(r.bad>1?'s':'')+' illisible'+(r.bad>1?'s':''):'')+'.'+(r.cols?' Fichier '+r.cols+'.':'')):(r.dup||r.off?'Rien de nouveau : '+(r.dup?r.dup+' jour'+(r.dup>1?'s':'')+' déjà pointé'+(r.dup>1?'s':''):'')+(r.dup&&r.off?', ':'')+(r.off?'congés déjà dans le planning':'')+'.':'Aucun jour trouvé. Vérifie les colonnes Date, Début et Fin.');
+      if(r.added||r.conge)save();return m;})).catch(()=>'Lecture impossible. Vérifie ta connexion et le format du fichier.');}
+function impStrava(f){return readText(f).then(t=>{const r=importStrava(t);if(r.err)return r.err;save();return r.added+' sortie'+(r.added>1?'s':'')+' importée'+(r.added>1?'s':'')+(r.dup?', '+r.dup+' déjà présente'+(r.dup>1?'s':''):'')+(r.skip?', '+r.skip+' ignorée'+(r.skip>1?'s':'')+' (autre sport ou trop courte)':'')+(r.bad?', '+r.bad+' avec une date illisible':'')+'.';}).catch(()=>'Lecture du fichier impossible.');}
+function impHealth(f,cb){return parseHealthXml(f,cb||(()=>{})).then(o=>{mergeSteps(o);const k=Object.keys(o).length;save();return k?k+' jours de pas importés.':'Aucun pas trouvé dans ce fichier.';}).catch(()=>'Lecture impossible.');}
+function impRestore(f){return readText(f).then(t=>restoreObj(JSON.parse(t),'restauration d\'un fichier')).then(()=>'Données restaurées',()=>{throw 'Ce fichier n\'est pas une copie valide';});}
+function stepSyncMsg(){if(!gistApi(S.stepsSync))return Promise.resolve('Colle d\'abord le lien de ton Gist.');if(window.claude&&window.claude.use)return Promise.resolve('La synchro marche depuis l\'app installée sur ton iPhone.');
+  return syncSteps(true).then(k=>k>0?k+' jours de pas synchronisés.':k===0?'Le Gist ne contient pas encore de pas : lance le raccourci une fois.':'Impossible de lire le Gist. Vérifie le lien.');}
+
 document.addEventListener('click',e=>{
   const el=e.target.closest('[data-act]');
   if(!el)return;
@@ -260,29 +278,17 @@ document.addEventListener('click',e=>{
   if(a==='addprof'){const n=val('pr-new').trim();if(!n)return;const p={id:uid(),name:n,data:blank()};R.profiles.push(p);R.active=p.id;ui.tab='today';afterProfile();return;}
   if(a==='wipeprof'||a==='wipeall'){askConfirm(a);return;}
   if(a==='cfno'){closeConfirm();return;}
-  if(a==='cfyes'){const k=ui.cf;if(!k)return;if(k==='wipeall'&&ui.cfstep!==2){ui.cfstep=2;renderConfirm();return;}closeConfirm();snapshot('Avant effacement');doWipe(k);return;}
+  if(a==='cfyes'){const k=ui.cf;if(!k)return;if(k==='wipeall'&&ui.cfstep!==2){ui.cfstep=2;renderConfirm();return;}closeConfirm();snapshot('Avant effacement').then(()=>{doWipe(k);window.__n3.after();});return;}
   if(a==='delprof'){if(!ui.open.delp){ui.open.delp=true;renderSheet();return;}snapshot('Avant suppression d\'un profil');R.profiles=R.profiles.filter(p=>p.id!==R.active);R.active=R.profiles[0].id;afterProfile();return;}
   if(a==='backup'){saveFile('rythme-sauvegarde.json',JSON.stringify(R)).then(()=>{ui.msg='Copie enregistrée.';renderSheet();}).catch(er=>{ui.msg=er&&er.code==='declined'?'Enregistrement annulé.':'L\'enregistrement de fichiers n\'est pas disponible ici.';renderSheet();});return;}
   if(a==='restore'){const f=$('#rs-f')&&$('#rs-f').files[0];if(!f){toast('Choisis d\'abord un fichier de copie');return;}
-    readText(f).then(t=>restoreObj(JSON.parse(t),'restauration d\'un fichier')).then(()=>{toast('Données restaurées');ui.diag=null;renderSheet();render();runDiag();}).catch(()=>toast('Ce fichier n\'est pas une copie valide'));return;}
+    impRestore(f).then(m=>{toast(m);ui.diag=null;renderSheet();render();runDiag();},m=>toast(m));return;}
   if(a==='hrimport'){
     const f=$('#hr-f')&&$('#hr-f').files[0];if(!f){ui.hmsg='Choisis d\'abord un fichier Excel.';renderSheet();return;}
-    ui.hmsg='Lecture du fichier…';renderSheet();
-    loadXLSX().then(X=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(r.result);r.onerror=()=>rej(r.error);r.readAsArrayBuffer(f);}).then(buf=>{
-      const wb=X.read(buf,{type:'array'});const d1904=!!(wb.Workbook&&wb.Workbook.WBProps&&wb.Workbook.WBProps.date1904);
-      const r={added:0,dup:0,bad:0,tot:0,off:0,conge:0,cols:''};let seen=0;
-      wb.SheetNames.forEach(n=>{const rows=X.utils.sheet_to_json(wb.Sheets[n],{header:1,raw:true,defval:''});
-        if(!rows.slice(0,15).some(x=>(x||[]).some(c=>/^(date|jour)\b/i.test(String(c).trim()))))return;
-        seen++;const q=importHours(rows,{d1904});['added','dup','bad','tot','off','conge'].forEach(k=>r[k]+=q[k]||0);});
-      if(!seen){const q=importHours(X.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''}),{d1904});Object.assign(r,q);}
-      ui.hmsg=(r.added||r.conge)?(r.added+' jour'+(r.added>1?'s':'')+' importé'+(r.added>1?'s':'')+' · '+fmtH(r.tot)+' au total'+(r.dup?', '+r.dup+' déjà pointé'+(r.dup>1?'s':''):'')+(r.conge?', '+r.conge+' jour'+(r.conge>1?'s':'')+' de congé ajouté'+(r.conge>1?'s':'')+' au planning':r.off?', congés déjà dans le planning':'')+(r.bad?', '+r.bad+' ligne'+(r.bad>1?'s':'')+' illisible'+(r.bad>1?'s':''):'')+'.'+(r.cols?' Fichier '+r.cols+'.':'')):(r.dup||r.off?'Rien de nouveau : '+(r.dup?r.dup+' jour'+(r.dup>1?'s':'')+' déjà pointé'+(r.dup>1?'s':''):'')+(r.dup&&r.off?', ':'')+(r.off?'congés déjà dans le planning':'')+'.':'Aucun jour trouvé. Vérifie les colonnes Date, Début et Fin.');
-      if(r.added){save();}renderSheet();render();})).catch(()=>{ui.hmsg='Lecture impossible. Vérifie ta connexion et le format du fichier.';renderSheet();});return;}
+    ui.hmsg='Lecture du fichier…';renderSheet();impHours(f).then(m=>{ui.hmsg=m;renderSheet();render();});return;}
   if(a==='svimport'){
     const f=$('#sv-f')&&$('#sv-f').files[0];if(!f){ui.msg='Choisis le fichier activities.csv.';renderSheet();return;}
-    readText(f).then(t=>{const r=importStrava(t);
-      if(r.err)ui.msg=r.err;
-      else{ui.msg=r.added+' sortie'+(r.added>1?'s':'')+' importée'+(r.added>1?'s':'')+(r.dup?', '+r.dup+' déjà présente'+(r.dup>1?'s':''):'')+(r.skip?', '+r.skip+' ignorée'+(r.skip>1?'s':'')+' (autre sport ou trop courte)':'')+(r.bad?', '+r.bad+' avec une date illisible':'')+'.';save();}
-      renderSheet();render();}).catch(()=>{ui.msg='Lecture du fichier impossible.';renderSheet();});return;}
+    impStrava(f).then(m=>{ui.msg=m;renderSheet();render();});return;}
 
   if(a==='mxadd'){const n=val('mx-new');if(!n)return;S.maxCustom=S.maxCustom||[];S.maxCustom.push({k:'c'+uid(),n});save();render();return;}
   if(a==='mxdel'){S.maxCustom=(S.maxCustom||[]).filter(x=>x.k!==id);if(S.maxes)delete S.maxes[id];save();render();return;}
@@ -294,7 +300,7 @@ document.addEventListener('click',e=>{
   if(a==='appupd'){toast('Recherche…');const go=()=>location.reload();if(window.__swr)window.__swr.update().then(go,go);else go();return;}
   if(a==='icspt'){openIcs('rythme-rappels-pointage.ics',icsPointage());return;}
   if(a==='icspl'){openIcs('rythme-planning.ics',icsPlanning());return;}
-  if(a==='stepsynctest'){if(!gistApi(S.stepsSync)){ui.msg='Colle d\'abord le lien de ton Gist.';renderSheet();return;}if(window.claude&&window.claude.use){ui.msg='La synchro marche depuis l\'app installée sur ton iPhone.';renderSheet();return;}ui.msg='Synchronisation…';renderSheet();syncSteps(true).then(k=>{ui.msg=k>0?k+' jours de pas synchronisés.':k===0?'Le Gist ne contient pas encore de pas : lance le raccourci une fois.':'Impossible de lire le Gist. Vérifie le lien.';renderSheet();render();});return;}
+  if(a==='stepsynctest'){ui.msg='Synchronisation…';renderSheet();stepSyncMsg().then(m=>{ui.msg=m;renderSheet();render();});return;}
   if(a==='stepsguide'){showModal(stepsGuide());return;}
   if(a==='stx'){ui.stx=!ui.stx;render();return;}
   if(a==='stepsync'){toast('Synchronisation…');syncSteps(true).then(k=>{toast(k>0?'Pas à jour':k===0?'Le Gist est vide : lance le raccourci':'Gist injoignable');render();});return;}
@@ -303,7 +309,7 @@ document.addEventListener('click',e=>{
   if(a==='stepsok'){importStepsText(val('stp-t'));return;}
   if(a==='stepsxml'){const f=$('#stx-f')&&$('#stx-f').files[0];if(!f){ui.msg='Choisis le fichier export.xml.';renderSheet();return;}
     ui.msg='Lecture du fichier…';renderSheet();
-    parseHealthXml(f,p=>{const n=document.querySelector('#sheet .stxp');if(n)n.textContent=Math.round(p*100)+' %';}).then(o=>{const n=mergeSteps(o),k=Object.keys(o).length;save();ui.msg=k?k+' jours de pas importés.':'Aucun pas trouvé dans ce fichier.';renderSheet();render();}).catch(()=>{ui.msg='Lecture impossible.';renderSheet();});return;}
+impHealth(f,p=>{const n=document.querySelector('#sheet .stxp');if(n)n.textContent=Math.round(p*100)+' %';}).then(m=>{ui.msg=m;renderSheet();render();});return;}
   if(a==='qprog'){const p=myProgs().find(x=>x.k===id);ui.qd=Object.assign(ui.qd||{date:todayK()},{p:id||null,min:p?String(p.min):'',dist:''});render();if(p)scrollTop();return;}
   if(a==='qsave'){const q=ui.qd||{},p=myProgs().find(x=>x.k===q.p);if(!p)return;const mn=num(q.min)>0?num(q.min):p.min;
     const w={id:uid(),date:q.date||td,type:p.t,rpe:6,min:mn,prog:p.k};

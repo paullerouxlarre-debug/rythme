@@ -18,14 +18,14 @@ fs.writeFileSync(path.join(R, 'dist/rythme.html'), html);
 const head = `<meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="Rythme">
+<meta name="apple-mobile-web-app-title" content="Grain">
 <meta name="theme-color" content="#DDD2C0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#17110C" media="(prefers-color-scheme: dark)">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
 `;
-let pwa = html.replace('<title>Rythme</title>', '<title>Rythme</title>\n' + head);
+let pwa = html.replace('<title>Grain</title>', '<title>Grain</title>\n' + head);
 const reg = "<script>if('serviceWorker' in navigator&&location.protocol==='https:'){let rl=false;navigator.serviceWorker.addEventListener('controllerchange',()=>{if(rl)return;rl=true;location.reload();});addEventListener('load',()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{window.__swr=r;r.update();}).catch(()=>{}));document.addEventListener('visibilitychange',()=>{if(!document.hidden&&window.__swr)window.__swr.update();});}</script>\n</body>";
 const i = pwa.lastIndexOf('</body>');
 pwa = pwa.slice(0, i) + reg + pwa.slice(i + 7);

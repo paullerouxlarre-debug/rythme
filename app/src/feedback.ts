@@ -22,7 +22,7 @@ function tone(freq: number, dur: number, vol: number, type: OscillatorType = 'si
 
 /* iOS 18+ : basculer un interrupteur natif fait vibrer. Sans effet ailleurs. */
 let label: HTMLLabelElement | null = null;
-function buzz() {
+export function buzz() {
   if (!prefs().hap) return;
   try {
     if (navigator.vibrate) { navigator.vibrate(8); return; }

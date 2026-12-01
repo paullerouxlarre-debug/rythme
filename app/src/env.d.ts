@@ -5,6 +5,7 @@ declare module '*.svelte' { import type { Component } from 'svelte'; const c: Co
 declare const __STAMP__: string;
 interface Window {
   __n3html?: string;
+  __buzz?: () => void;
   __boot?: { raw: string | null; source: 'idb' | 'local' | 'vide' };
   __persist?: (raw: string) => void;
   __sig?: (s: string) => string;

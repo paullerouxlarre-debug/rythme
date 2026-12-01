@@ -196,6 +196,64 @@ console.log('Interface 3D');
   await c.close();
 }
 
+/* ---------- réglages dans l'interface 3D ---------- */
+console.log('Réglages 3D');
+{
+  const { c, p } = await ctx(true); await seed(p, true);
+  await p.evaluate(() => { const r = JSON.parse(localStorage.getItem('rythme_v4')); delete r.prefs.n3; localStorage.setItem('rythme_v4', JSON.stringify(r)); });
+  await p.clock.resume().catch(() => {});
+  await p.goto(url('/new.html')); await p.clock.runFor(500).catch(() => {});
+  await p.waitForSelector(':root[data-n3]', { state: 'attached', timeout: 45000 });
+  const fr = () => p.frames().find(x => x !== p.mainFrame() && !x.isDetached());
+  const R = () => p.evaluate(() => JSON.parse(localStorage.getItem('rythme_v4'))), D = async () => { const r = await R(); return r.profiles.find(x => x.id === r.active).data; };
+  const ready = async () => { for (let i = 0; i < 60; i++) { await p.waitForTimeout(250); try { if (await fr().evaluate(() => !!window.__R)) return; } catch { /* en cours */ } } throw new Error('3D non prête'); };
+  const open = async k => { await fr().evaluate(k => { const R = __R; Object.assign(R.S, { p: 'set', ms: '', sure: '' }); R.draw(true); document.querySelector('[data-sg=' + k + ']').click(); }, k); await p.waitForTimeout(250); };
+  const set = async (k, v) => { await fr().evaluate(([k, v]) => { const i = document.querySelector('[data-cf=' + k + ']'); i.value = v; i.dispatchEvent(new Event('change', { bubbles: true })); }, [k, v]); await p.waitForTimeout(80); };
+  const tap = async s => { await fr().evaluate(s => document.querySelector(s).click(), s); await p.waitForTimeout(350); };
+  await ready();
+  for (const z of [1, 1.32]) {
+    const bad = await fr().evaluate(z => { const o = []; __R.S.z = z; __R.theme(); for (const k of ['', ...Object.keys(__R.CFG)]) { Object.assign(__R.S, k ? { p: 'cfg', sg: k } : { p: 'set' }); __R.draw(true); const v = document.querySelector('#v'); if (document.documentElement.scrollWidth > innerWidth || v.scrollWidth > v.clientWidth) o.push(k + ' déborde'); if (/undefined|NaN/.test(v.innerText)) o.push(k + ' vide'); v.querySelectorAll('button,.op span,.fi').forEach(e => { const r = e.getBoundingClientRect(); if (r.height < 43.5 || e.scrollWidth > e.clientWidth + 2) o.push(k + ' ' + (e.textContent || e.className).slice(0, 18)); }); document.querySelectorAll('#dock button').forEach(e => { if (e.scrollWidth > e.clientWidth + 1) o.push(k + ' barre'); }); } __R.S.z = 1; __R.theme(); return [...new Set(o)]; }, z);
+    ok(!bad.length, 'pages de réglages lisibles, taille ' + z + ' ' + bad.join(', '));
+  }
+  await open('obj'); for (const [k, v] of [['dayMin', '37'], ['weekSessions', '5'], ['target', '38,5'], ['stepGoal', '8700'], ['stepPct', '22']]) await set(k, v);
+  let d = await D(); ok(d.goals.dayMin === 37 && d.goals.weekSessions === 5 && d.work.target === 38.5 && d.stepGoal === 8700 && d.stepPct === 22, 'objectifs enregistrés');
+  await set('dayMin', ''); await set('target', 'abc'); await set('stepPct', '300'); d = await D(); ok(d.goals.dayMin === 37 && d.work.target === 38.5 && d.stepPct === 22, 'valeurs impossibles refusées');
+  await open('aff'); for (const k of ['hc', 'warm', 'hap']) await tap('[data-tg=' + k + ']');
+  let r = await R(); ok(r.prefs.hc === 1 && r.prefs.warm === 1 && r.prefs.hap === 0 && await fr().evaluate(() => document.documentElement.classList.contains('hc')), 'contraste, lumière douce, vibrations');
+  await fr().evaluate(() => { const i = [...document.querySelectorAll('input[name=z]')].pop(); i.checked = true; i.dispatchEvent(new Event('change', { bubbles: true })); }); await p.waitForTimeout(80);
+  ok((await R()).prefs.fs === 1.32 && await fr().evaluate(() => document.documentElement.style.getPropertyValue('--z') === '1.32'), 'taille Maxi gardée et affichée');
+  await open('app'); await tap('[data-tg=use]'); ok((await R()).prefs.use === 0, 'journal coupé'); await tap('[data-tg=use]'); await tap('#dock [data-sec=sport]'); await p.waitForTimeout(600);
+  ok(/v:3d:/.test(await p.evaluate(() => localStorage.getItem('rythme_usage') || '')), 'journal : gestes de la 3D notés');
+  await open('pas'); await set('stepsSync', 'bonjour'); ok(!(await D()).stepsSync, 'lien de Gist invalide refusé'); await set('stepsSync', 'https://gist.github.com/p/0123456789abcdef0123456789abcdef'); await set('runMode', 'add'); d = await D(); ok(/0123456789abcdef/.test(d.stepsSync) && d.runMode === 'add', 'Gist et mode course enregistrés');
+  await set('stepsSync', '');
+  const nW = (await D()).workouts.length, up = async (k, name, txt) => { await p.frameLocator('#n3').locator('[data-fi=' + k + ']').setInputFiles({ name, mimeType: 'text/plain', buffer: Buffer.from(txt) }); await p.waitForTimeout(900); };
+  await open('imp'); const j0 = Object.keys((await D()).work.days).length; await up('hours', 'heures.csv', 'Date;Début;Fin;Pause\n01/09/2025;08:00;17:00;01:00\n02/09/2025;08:00;17:00;01:00\n'); await p.waitForTimeout(2500); ok(Object.keys((await D()).work.days).length === j0 + 2, 'import des heures ' + await fr().evaluate(() => __R.S.ms));
+  await up('health', 'export.xml', '<HealthData><Record type="HKQuantityTypeIdentifierStepCount" sourceName="iPhone" unit="count" startDate="2026-10-02 08:00:00 +0200" endDate="2026-10-02 08:10:00 +0200" value="4321"/></HealthData>');
+  ok((await D()).steps['2026-10-02'] === 4321, 'import Santé'); 
+  await up('strava', 'activities.csv', 'Activity Date,Activity Type,Moving Time,Distance\n"Oct 3, 2026, 8:00:00 AM",Run,1800,5.2\n'); ok((await D()).workouts.length === nW + 1, 'import Strava ' + await fr().evaluate(() => __R.S.ms));
+  await up('strava', 'activities.csv', 'n\'importe quoi'); ok((await D()).workouts.length === nW + 1, 'fichier illisible : rien ne change');
+  await fr().evaluate(() => { const R = __R; R.go({ p: 'stat', st: R.by('Poids'), cmp: null, mo: 11 }); document.querySelector('[data-a=pin]').click(); }); await p.waitForTimeout(300); ok(JSON.stringify((await D()).suivis) === '["Poids"]', 'chiffre suivi enregistré');
+  const full = JSON.stringify(await R());
+  await open('sauv'); await p.waitForTimeout(500); await tap('[data-c=snap]'); await p.waitForTimeout(500);
+  const id = await fr().evaluate(() => document.querySelector('[data-sn]').dataset.sn);
+  await open('sauv'); const dl = p.waitForEvent('download', { timeout: 8000 }); await tap('[data-c=full]'); const cp = path.join(OUT, 'copie-3d.json'); await (await dl).saveAs(cp);
+  ok(JSON.parse(fs.readFileSync(cp, 'utf8')).rythme === 'copie-complete', 'copie complète depuis la 3D');
+  await open('obj'); await set('dayMin', '99');
+  await open('sauv'); await p.waitForTimeout(400); await tap(`[data-sn="${id}"]`); ok((await D()).goals.dayMin === 99, 'restaurer demande une confirmation'); await tap(`[data-sn="${id}"]`); await p.waitForTimeout(800); await ready();
+  ok((await D()).goals.dayMin === 37 && (await D()).workouts.length === nW + 1, 'copie automatique restaurée'); ok(await fr().evaluate(() => __R.S.pins[0] === 'Poids'), 'chiffres suivis retrouvés');
+  await open('obj'); await set('dayMin', '98'); await open('sauv'); await p.frameLocator('#n3').locator('[data-fi=restore]').setInputFiles({ name: 'x.json', mimeType: 'application/json', buffer: Buffer.from('{"a":1}') }); await p.waitForTimeout(700); ok((await D()).goals.dayMin === 98, 'mauvais fichier de copie refusé');
+  await p.frameLocator('#n3').locator('[data-fi=restore]').setInputFiles(cp); await p.waitForTimeout(1200); await ready(); ok((await D()).goals.dayMin === 37, 'copie complète restaurée');
+  await open('prof'); await fr().evaluate(() => { document.querySelector('#c-new').value = 'Essai'; }); await tap('[data-c=padd]'); await p.waitForTimeout(600); await ready(); r = await R(); ok(r.profiles.length === 2 && (await D()).workouts.length === 0, 'profil créé, données séparées');
+  await open('prof'); await set('name', 'Essai 2'); ok((await R()).profiles.some(x => x.name === 'Essai 2'), 'profil renommé');
+  await open('prof'); await tap('[data-c=pdel]'); ok((await R()).profiles.length === 2, 'supprimer demande une confirmation'); await tap('[data-c=pdel]'); await p.waitForTimeout(800); await ready(); ok((await R()).profiles.length === 1 && (await D()).workouts.length === nW + 1, 'profil supprimé, l\'autre intact');
+  await open('eff'); await tap('[data-c=wipeprof]'); ok(await p.evaluate(() => !!document.querySelector('#cfm [data-act=cfyes]')) && (await D()).workouts.length === nW + 1, 'effacer demande une confirmation'); await p.evaluate(() => document.querySelector('#cfm [data-act=cfno]').click()); await p.waitForTimeout(400); ok((await D()).workouts.length === nW + 1, 'effacement annulé : rien ne change');
+  ok(JSON.parse(full).prefs.fs === (await R()).prefs.fs, 'réglages d\'affichage gardés après restauration');
+  await open('imp'); await tap('[data-o="money:rv"]'); ok(await p.evaluate(() => !!document.querySelector('#rv-f')), 'relevé Revolut ouvert'); await p.evaluate(() => document.querySelector('#n3back').click());
+  ok(!p.errs.length, 'aucune erreur ' + p.errs.join(' | '));
+  for (const k of ['set', 'aff', 'obj', 'sauv', 'imp', 'pas', 'prof', 'app']) { await fr().evaluate(k => { __R.S.z = 1; __R.S.hc = false; __R.theme(); Object.assign(__R.S, k === 'set' ? { p: 'set' } : { p: 'cfg', sg: k, ms: '' }); __R.draw(true); }, k); await p.waitForTimeout(250); await p.screenshot({ path: path.join(OUT, 'reglages-' + k + '.png') }); }
+  await c.close();
+}
+
 /* ---------- 3. compatibilité ancienne → nouvelle version ---------- */
 if (BASE) {
   console.log('Passage de l\'ancienne à la nouvelle version');

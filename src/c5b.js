@@ -137,7 +137,7 @@ function parseRevolut(lines){
 function revolutPanel(){
   const p=ui.rv,tot=p&&p.lines?sum(p.lines.map(l=>l.amt)):0;
   return `<div class="form-panel rvp"><div class="row-title" style="margin-bottom:4px">Importer un relevé Revolut</div>
-    <p class="note" style="margin:0 0 10px">Dans Revolut : ta photo › Documents › Relevé personnalisé (PDF). Rythme lit tes achats d'actions et d'ETF, retire ce qui a été vendu, regroupe le Robo-Advisor et prend tes cryptos à leur valeur du jour du relevé. Le fichier reste dans ton téléphone.</p>
+    <p class="note" style="margin:0 0 10px">Dans Revolut : ta photo › Documents › Relevé personnalisé (PDF). Grain lit tes achats d'actions et d'ETF, retire ce qui a été vendu, regroupe le Robo-Advisor et prend tes cryptos à leur valeur du jour du relevé. Le fichier reste dans ton téléphone.</p>
     ${p&&p.lines?`<div class="row-list" style="box-shadow:none;margin-bottom:8px">${p.lines.map(l=>`<div class="row"><div class="row-title"><span class="dot" style="background:${CCOL[l.cls]}"></span> ${esc(l.name)}</div><div class="row-value">${fmt(l.amt)}</div></div>`).join('')}</div>
       <p class="note" style="margin:0 0 4px">Total ${fmt(tot)}${p.date?' · relevé du '+esc(p.date):''}. Actions et ETF au montant investi, cryptos à leur valeur au relevé${p.small?' (poussières de moins d\'1 € ignorées : '+fmt(p.small)+')':''}.</p>
       <p class="note" style="margin:0">Les placements d'un précédent relevé Revolut seront remplacés ; tes lignes saisies à la main restent. Vérifie qu'il n'y a pas de doublon avec elles.</p>

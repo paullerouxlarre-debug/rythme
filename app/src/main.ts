@@ -4,6 +4,7 @@ import { initStore } from './store';
 import { start } from 'virtual:legacy';
 import n3html from 'virtual:n3';
 import Cadran from './ui/Cadran.svelte';
+import { buzz } from './feedback';
 
 /* les écrans Svelte vivent dans les vues actuelles : render() prévient avant de redessiner */
 let inst: Record<string, unknown> | null = null, seen = false;
@@ -25,4 +26,5 @@ window.__cadran = {
 };
 
 window.__n3html = n3html;
+window.__buzz = buzz;
 initStore().catch(() => { /* sans IndexedDB, l'app lit localStorage comme avant */ }).finally(() => start());

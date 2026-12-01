@@ -55,7 +55,7 @@ function stepStats(){
 function stepsCard(){
   const st=S.steps||{},keys=Object.keys(st).sort();
   if(!keys.length&&!lastDays(7).some(k=>runSteps(k)>0))return `<div class="section-head"><h2 class="section-title">Pas</h2></div>
-    <div class="card"><p class="note" style="margin:0 0 10px">Relie tes pas de l'app Santé : un raccourci iPhone les copie, Rythme les colle.</p><button class="btn btn-ghost" style="width:100%" data-act="stepsguide">Configurer</button></div>`;
+    <div class="card"><p class="note" style="margin:0 0 10px">Relie tes pas de l'app Santé : un raccourci iPhone les copie, Grain les colle.</p><button class="btn btn-ghost" style="width:100%" data-act="stepsguide">Configurer</button></div>`;
   const td=todayK(),g=STEPGOAL(),hasT=daySteps(td)!=null,last=hasT?td:(keys[keys.length-1]||td),v=daySteps(last)||0,h=st[last]>0?st[last]:0,r=runSteps(last);
   const days=lastDays(7),bars=days.map(k=>({l:new Date(k+'T12:00').toLocaleDateString('fr-FR',{weekday:'narrow'}),v:daySteps(k)||0,c:k===last?'var(--accent)':'var(--surface-3)'}));
   const S7=stepStats(),gist=!!gistApi(S.stepsSync);
@@ -91,15 +91,15 @@ function stepsCard(){
 }
 function stepsGuide(){
   return `<div class="cfbox stepg" role="dialog" aria-modal="true"><h3>Relier l'app Santé</h3>
-  <p>Une page web ne peut pas lire Santé directement. Un raccourci iPhone copie tes pas, puis Rythme les colle. À créer une seule fois :</p>
+  <p>Une page web ne peut pas lire Santé directement. Un raccourci iPhone copie tes pas, puis Grain les colle. À créer une seule fois :</p>
   <ol>
     <li>Ouvre l'app <b>Raccourcis</b>, touche <b>+</b>, puis nomme le raccourci « Pas Rythme ».</li>
     <li>Ajoute <b>Rechercher des échantillons de santé</b> : type <b>Nombre de pas</b>, date de début <b>dans les 30 derniers jours</b>, <b>regrouper par jour</b>.</li>
     <li>Ajoute <b>Répéter avec chacun</b>. Dedans : <b>Formater la date</b> (date de début de l'élément, format personnalisé <code>yyyy-MM-dd</code>), puis <b>Texte</b> : la date formatée, un point-virgule, la <b>valeur</b> de l'élément.</li>
     <li>Après la boucle : <b>Combiner le texte</b> (retour à la ligne), puis <b>Copier dans le presse-papiers</b>.</li>
   </ol>
-  <p><b>Pour l'automatiser :</b> Raccourcis > Automatisation > <b>+</b> > Heure de la journée (par ex. 8:00, 12:30 et 20:00), choisis <b>Exécuter immédiatement</b>, puis le raccourci « Pas Rythme ». Tes pas sont alors copiés tout seuls ; à l'ouverture, Rythme te propose de les coller d'un geste.</p><p> Tu peux aussi importer tout l'historique : dans Santé, ta photo > Exporter toutes les données, ouvre le zip dans Fichiers, puis choisis <b>export.xml</b> dans Réglages.</p>
-  <p><b>Sans aucun geste :</b> le raccourci peut aussi envoyer tes pas dans un Gist GitHub privé que Rythme lit à chaque ouverture (lien à coller dans Réglages > Pas).</p>
+  <p><b>Pour l'automatiser :</b> Raccourcis > Automatisation > <b>+</b> > Heure de la journée (par ex. 8:00, 12:30 et 20:00), choisis <b>Exécuter immédiatement</b>, puis le raccourci « Pas Rythme ». Tes pas sont alors copiés tout seuls ; à l'ouverture, Grain te propose de les coller d'un geste.</p><p> Tu peux aussi importer tout l'historique : dans Santé, ta photo > Exporter toutes les données, ouvre le zip dans Fichiers, puis choisis <b>export.xml</b> dans Réglages.</p>
+  <p><b>Sans aucun geste :</b> le raccourci peut aussi envoyer tes pas dans un Gist GitHub privé que Grain lit à chaque ouverture (lien à coller dans Réglages > Pas).</p>
   <button class="btn btn-primary" style="width:100%" data-act="stepspaste">Coller mes pas maintenant</button>
   <button class="btn" style="width:100%;margin-top:8px" data-act="cfno">Fermer</button></div>`;
 }

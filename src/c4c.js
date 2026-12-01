@@ -36,7 +36,7 @@ function mirrorRows(){
 /* verdict du jour, en mots */
 function mirrorVerdict(rows){
   const h=new Date().getHours(),t=rows.map(r=>r.t).filter(x=>x!=='new');
-  if(!t.length)return ['Ton miroir se règle','Quelques jours de données et Rythme te situera dans ta normale.'];
+  if(!t.length)return ['Ton miroir se règle','Quelques jours de données et Grain te situera dans ta normale.'];
   const up=t.filter(x=>x==='up').length,ok=t.filter(x=>x==='ok').length,low=t.filter(x=>x==='low').length;
   if(up&&!low)return ['Grosse journée','Tu dépasses ta normale sur '+(up>1?up+' plans':'un plan')+'.'];
   if(up+ok===t.length)return ['Dans ton rythme','Tout est dans ta normale.'];
@@ -111,7 +111,7 @@ function mWord(v,q,early,rest){
 }
 function mVerdict(rows,early,words){
   const t=rows.map(r=>r.t).filter(x=>x!=='new');
-  if(!t.length)return ['Ton miroir se règle','Quelques semaines de données et Rythme te situera.'];
+  if(!t.length)return ['Ton miroir se règle','Quelques semaines de données et Grain te situera.'];
   const up=t.filter(x=>x==='up').length,low=t.filter(x=>x==='low').length,soon=t.filter(x=>x==='soon').length;
   if(up&&!low&&!soon)return words.up;
   if(!low&&!soon)return words.ok;
@@ -163,7 +163,7 @@ function moneyMirror(){
   const q=qrt(ms.map(tot)),w=mWord(v,q,false,x=>fmtK(x));
   const rows=[Object.assign({k:'Revenus de '+md.toLocaleDateString('fr-FR',{month:'long'}),v:fmtK(v),x:v,q,rel:1},w)];
   const mn=off?'Le mois dernier':'Ce mois-ci';
-  const verdict=!q?['Ton miroir se règle','Quelques mois de revenus et Rythme te situera.']:w.t==='up'?['Beau mois',mn+', au-dessus de tes revenus habituels.']:w.t==='ok'?['Mois dans ton rythme',mn+', comme tes mois habituels.']:['Mois plus léger',mn+', en dessous de tes revenus habituels.'];
+  const verdict=!q?['Ton miroir se règle','Quelques mois de revenus et Grain te situera.']:w.t==='up'?['Beau mois',mn+', au-dessus de tes revenus habituels.']:w.t==='ok'?['Mois dans ton rythme',mn+', comme tes mois habituels.']:['Mois plus léger',mn+', en dessous de tes revenus habituels.'];
   return mirrorPanel(off?'Miroir du mois dernier':'Miroir du mois',verdict,rows,'les 12 mois précédents');
 }
 
